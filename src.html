@@ -30,36 +30,32 @@ h1 svg{width:20px;height:17.4px;flex:none}
 #st{font-size:clamp(26px,8vw,31px);line-height:1.1;font-weight:650;letter-spacing:-.5px;color:var(--faint);white-space:nowrap}
 #st.in{color:var(--good)}#st.out{color:#3a3f47}
 #sub{font-size:14.5px;color:var(--mute);margin-top:3px}
-#note{font-size:13px;font-weight:600;color:var(--warn);padding-top:9px;white-space:nowrap}#note.ok{color:var(--good)}#note small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
+.big.calm:disabled{background:none;color:var(--good)}
 </style>
 <header>
   <h1><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h1>
   <button id="link" aria-label="Boîtier"><i id="dot"></i><span id="lk">Hors ligne</span><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="#9ba0a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </header>
-<div class="state"><div><div id="st" role="status">Pas de mesure</div><div id="sub">&nbsp;</div></div><div id="note"></div></div>
+<div class="state"><div><div id="st" role="status">Pas de mesure</div><div id="sub">&nbsp;</div></div></div>
 
 <style>
-#stage{position:relative;flex:1;min-height:170px;margin:0 -6px;touch-action:none;cursor:ns-resize}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{position:relative;flex:1;min-height:170px;margin:0 -22px;touch-action:none;cursor:ns-resize}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 #scene text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 </style>
 <div id="stage"><svg id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée, à l'échelle"><defs><g id="truck" stroke-linejoin="round" stroke-linecap="round"><path d="M190 -64H200V-16H190Z" fill="#23272e"/><path d="M199 -67Q199 -69 201 -69H203.500Q205.500 -69 205.500 -67V-13Q205.500 -8.500 210 -8.300L314 -5Q317 -3.500 314 -2H209Q199 -2 199 -12Z" fill="#23272e"/><rect x="177" y="-209" width="13" height="201" rx="2.500" fill="#23272e"/>
 <path d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#fff" stroke="#fff" stroke-width="4"/><path d="M158 -65.700L180 -74.600" stroke="#23272e" stroke-width="5"/>
 <path d="M24 -102C28 -150 36 -186 46 -203M146 -203C153 -172 157 -138 160 -104" fill="none" stroke="#23272e" stroke-width="6.500"/><path d="M43 -204.500H151" stroke="#23272e" stroke-width="9"/>
-<path d="M54 -156L64 -116H92" fill="none" stroke="#23272e" stroke-width="12"/><circle cx="159" cy="-26" r="30.500" fill="#fff"/><path d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#23272e"/><circle cx="46" cy="-24" r="24" fill="#23272e"/><circle cx="46" cy="-24" r="9" fill="#fff"/><circle cx="159" cy="-26" r="26" fill="#23272e"/><circle cx="159" cy="-26" r="10" fill="#fff"/><rect x="83" y="-219" width="30" height="9" rx="2.500" fill="currentColor"/><path d="M80 -231A25 25 0 0 1 116 -231M66 -245A45 45 0 0 1 130 -245" fill="none" stroke="currentColor" stroke-width="6.500" style="opacity:var(--w)"/></g></defs><g id="draw"></g></svg><div id="cells"></div></div>
+<path d="M54 -156L64 -116H92" fill="none" stroke="#23272e" stroke-width="12"/><path d="M152 -104L134 -133" fill="none" stroke="#23272e" stroke-width="5"/><path d="M123.500 -126.500L144.500 -139.500" fill="none" stroke="#23272e" stroke-width="6.500"/><circle cx="159" cy="-26" r="30.500" fill="#fff"/><path d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#23272e"/><circle cx="46" cy="-24" r="24" fill="#23272e"/><circle cx="46" cy="-24" r="9" fill="#fff"/><circle cx="159" cy="-26" r="26" fill="#23272e"/><circle cx="159" cy="-26" r="10" fill="#fff"/><rect x="83" y="-219" width="30" height="9" rx="2.500" fill="currentColor"/><path d="M80 -231A25 25 0 0 1 116 -231M66 -245A45 45 0 0 1 130 -245" fill="none" stroke="currentColor" stroke-width="6.500" style="opacity:var(--w)"/></g></defs><g id="draw"></g></svg><div id="cells"></div></div>
 
 <style>
-.cell{position:absolute;right:6px;top:0;height:48px;width:48px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
-.cell svg{display:block;width:48px;height:48px;padding:14px 0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #cfd3d8;color:#8a8f97}
-.cell span{position:absolute;right:62px;top:0;transform:translateY(calc(var(--t,0px) - 50%));text-align:right;font-size:14px;line-height:1.25;pointer-events:none}
-.cell b{display:block;font-size:44px;line-height:1.05;font-weight:650;color:var(--ink);letter-spacing:-1.2px}.cell small{font-size:22px;font-weight:450;margin-left:4px;letter-spacing:0}
-.cell[aria-pressed=true] svg{background:var(--acc);box-shadow:none;color:#fff}.cell[aria-pressed=true] b{color:#0064d2}
-.cell[data-k=mast][aria-pressed=true] svg{background:var(--ink)}.cell[data-k=mast][aria-pressed=true] b{color:var(--ink)}
-.cell[aria-pressed=false] small{font-size:14px;margin-left:3px}.cell[aria-pressed=false] i{display:none}.cell i{font-style:normal}
-.cell[data-k=mast][aria-pressed=false]{right:auto;left:0}.cell[aria-pressed=false]{width:auto;height:44px;padding:0 10px;cursor:pointer}.cell[aria-pressed=false] svg{display:none}
-.cell[aria-pressed=false] span{position:static;transform:none;display:flex;align-items:center;gap:6px;font-size:14px}.cell[aria-pressed=false] b{font-size:16px;display:inline;letter-spacing:-.2px;font-weight:600}.cell[aria-pressed=false] span:after{content:"";width:7px;height:7px;border:solid #9ba0a7;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
-#ruler{display:block;width:calc(100% + 44px);margin:0 -22px;height:88px;touch-action:none;cursor:ew-resize}
+.cell{position:absolute;right:22px;top:0;height:48px;width:48px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
+.cell svg{display:block;width:48px;height:48px;padding:14px 0;border-radius:50%;background:var(--acc);color:#fff}.cell[data-k=mast]{right:auto;left:22px}.cell[data-k=mast] svg{background:var(--ink)}
+.cell span{position:absolute;right:62px;top:0;transform:translateY(calc(var(--t,0px) - 50%));text-align:right;font-size:14px;line-height:1.25;pointer-events:none}.cell i{font-style:normal}
+.cell b{display:block;font-size:44px;line-height:1.05;font-weight:650;color:#0064d2;letter-spacing:-1.2px}.cell small{font-size:22px;font-weight:450;margin-left:4px;letter-spacing:0}
+.cell[data-k=mast] span{right:auto;left:2px;top:auto;bottom:54px;transform:none;text-align:left}.cell[data-k=mast] b{font-size:32px;color:var(--ink);letter-spacing:-.8px}.cell[data-k=mast] small{font-size:18px;margin-left:3px}.cell[data-k=mast] i{display:none}.cell.serre span{font-size:0;bottom:50px}
+
 </style>
-<canvas id="ruler" role="slider" tabindex="0" aria-label="Valeur active, en mètres"></canvas>
+
 
 <style>
 .min{display:grid;grid-template-columns:1fr auto;gap:6px 0;font-size:13px;color:var(--mute)}.min b{font-weight:600;color:var(--ink)}
@@ -84,7 +80,7 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.1</small></h2><p id="boxName"></p>
+<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.2</small></h2><p id="boxName"></p>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button><button class="big alt" data-close>Annuler</button></div></div>
 <div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
@@ -110,9 +106,9 @@ let mast = pose('mast', 2.2), edit = { ...radar.p }, start = { ...edit, mast }, 
 function load(p, preset) {
   const was = pose('mast', 2.2); mast = pose('pose', was); radar.p = { ...p }; start = { ...p, mast: was };
   if (preset) { start.zone = 3; start.sens = 10; start.dist = Math.max(r1(Math.ceil(r1(was + GAP)) - was), start.dist); }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
-  edit = { ...start, dist: r1(clamp(start.dist + was - mast, GAP, 25)) }; act = 'max'; ok = true; keep = null; note = ''; draw();
+  edit = { ...start, dist: r1(clamp(start.dist + was - mast, GAP, 25)) }; act = 'max'; ok = true; keep = null; draw();
 }
-let live = null, busy = false, noteOk = true, note = '';
+let live = null, busy = false;
 const hist = [];
 const val = k => k === 'mast' ? mast : r1(edit.dist + mast);
 const GAP = 2;                                                           // le plafond réglé reste au moins 2 m au-dessus du radar
@@ -131,112 +127,73 @@ function set(k, v) {
     if (!keep) hold();
     mast = v; edit.dist = r1(clamp(keep.max - mast, GAP, 25)); store.set('pose', mast);
   } else edit.dist = r1(v - mast);
-  note = ''; try { navigator.vibrate && navigator.vibrate(Number.isInteger(v) ? 14 : 5); } catch { }
+  try { navigator.vibrate && navigator.vibrate(Number.isInteger(v) ? 14 : 5); } catch { }
   draw(); return true;
 }
-const step = d => { keep = null; pos = null; set(act, act === 'max' ? d > 0 ? Math.floor(val(act) + 1.001) : Math.ceil(val(act) - 1.001) : val(act) + d); keep = null; };
+const step = d => { keep = null; set(act, act === 'max' ? d > 0 ? Math.floor(val(act) + 1.001) : Math.ceil(val(act) - 1.001) : val(act) + d); keep = null; };
 
 // ---------- scène à l'échelle ----------
 const scene = $('scene'), stage = $('stage'), g = $('draw');
 let R = 6.5, dragS = null, raf = 0;
-const goal = () => { const m = Math.max(6.3, mast * 2.9); if (act === 'mast') return Math.max(6, mast * 2.75); return !ok ? m : clamp((edit.dist + mast) * 1.1, m, mast + 25); };
-function geo() { const w = scene.clientWidth, h = scene.clientHeight, top = 34, gnd = h - 5; return { w, h, top, gnd, px: (gnd - top) / R, x0: 46, x1: w - 6 }; }
+// chariot jamais plus petit que 96 points, même sous un plafond très haut : il reste bien plus grand que la poignée
+// une seule vue : le chariot au centre, le radar se règle à gauche, le plafond à droite ; l'échelle laisse toujours la place aux deux poignées
+const geoH = () => scene.clientHeight - 39, goal = () => { const m = Math.max(5.6, geoH() * mast * 1.434 / (scene.clientWidth - 188)); return !ok ? m : clamp((edit.dist + mast) * 1.1, m, Math.max(m, mast + 25)); };
+function geo() { const w = scene.clientWidth, h = scene.clientHeight, top = 34, gnd = h - 5; return { w, h, top, gnd, px: (gnd - top) / R, x0: 0, x1: w }; }
 function drawScene() {
-  const { w, top, gnd, px, x0, x1 } = geo(), Y = v => gnd - v * px, dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
-  const c = live && !ch ? '#1c7f43' : '#007aff', yM = Y(mast), y1 = Y(edit.dist + mast), k = px * mast / 219, xP = yM + 6 > gnd - 54 ? x1 - 178 : x1;   // xP : la ligne du radar s'arrête avant sa valeur quand elle passerait dessus
-  let s = '';
-  for (let v = 0; Y(v) >= 6; v++) { const m = v % 5 === 0; s += `<path d="M${m ? x0 - 19 : x0 - 15} ${Y(v)}H${x0 - 10}" stroke="${m ? '#8a8f97' : '#cdd1d6'}"/>`; if (m) s += `<text x="${x0 - 25}" y="${Y(v) + 4}" text-anchor="end" fill="#6b7079">${v}</text>`; }
-  // le local, du sol au plafond réglé ; la cote part du sol, pas du radar
-  const on = act === 'mast' ? yM : y1, xc = x1 - 24, cc = act === 'mast' ? '#16181c' : '#007aff';
-  const roof = ok && act === 'max';                                      // réglage du radar : vue rapprochée du chariot, sans le plafond
-  if (roof) s += `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${Math.max(0, gnd - y1)}" fill="${c}" opacity=".09"/>`;
-  s += `<use href="#truck" transform="translate(${x0 + 8} ${gnd - .7}) scale(${k})" style="color:${live ? '#1c7f43' : '#98a0aa'};--w:${live == null ? 0 : 1}"/><path d="M${x0} ${gnd}H${x1}" stroke="#16181c" stroke-width="2"/>`;
-  if (roof) s += `<path d="M${x0} ${y1}H${x1}" stroke="${c}" stroke-width="5"/>`;
-  if (act === 'mast') s += `<path d="M${x0} ${yM}H${x1}" stroke="#16181c" stroke-width="2.500"/>`;
-  if (ok || act === 'mast') s += `<path d="M${xc} ${on + 24}V${gnd - 3}M${xc - 5} ${gnd - 9}L${xc} ${gnd - 3}L${xc + 5} ${gnd - 9}" fill="none" stroke="${cc}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // valeur le long de sa cote ; le radar, réglé une fois pour toutes, n'est qu'un petit texte à côté du chariot
-  const [cM, cP] = $('cells').children, mid = y => Math.max(30, Math.min((gnd - y) / 2, gnd - y - (act === 'max' ? px * mast + 44 : 34))) + 24;
-  if (act === 'max') { cP.style.transform = `translateY(${y1 - 24}px)`; cP.style.setProperty('--t', mid(y1) + 'px'); } else cP.style.transform = 'translateY(-8px)';
-  if (act === 'mast') { cM.style.transform = `translateY(${yM - 24}px)`; cM.style.setProperty('--t', (gnd - yM) / 2 + 24 + 'px'); }
-  else cM.style.transform = `translate(${x0 + 8 + 205 * k}px, ${Math.min(yM - 10, gnd - 46)}px)`;
+  const { gnd, px, x0, x1 } = geo(), Y = v => gnd - v * px, dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
+  const c = live && !ch ? '#1c7f43' : '#007aff', yM = gnd - Math.max(px * mast, 88 + 8 * mast), y1 = Y(edit.dist + mast), hM = Math.max(px * mast, 88 + 8 * mast), k = hM / 219, xT = (x0 + x1) / 2 - 157 * k, xR = xT + 98 * k, a = x0 + 46, b = x1 - 46;
+  const cote = (x, y, col) => `<path d="M${x} ${y + 24}V${gnd - 3}M${x - 5} ${gnd - 9}L${x} ${gnd - 3}L${x + 5} ${gnd - 9}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let s = ok ? `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${Math.max(0, gnd - y1)}" fill="${c}" opacity=".09"/>` : '';
+  s += `<path d="M${a} ${yM}H${xR}" stroke="#16181c" stroke-width="2.500"/><use href="#truck" transform="translate(${xT} ${gnd - .7}) scale(${k})" style="color:${live ? '#1c7f43' : '#98a0aa'};--w:${live == null ? 0 : 1}"/><path d="M${x0} ${gnd}H${x1}" stroke="#16181c" stroke-width="2"/>` + cote(a, yM, '#16181c');
+  if (ok) s += `<path d="M${x0} ${y1}H${x1}" stroke="${c}" stroke-width="5"/>` + cote(b, y1, '#007aff');
+  const [cM, cP] = $('cells').children; cM.style.transform = `translateY(${yM - 24}px)`; cM.classList.toggle('serre', ok && yM - y1 < 92); cP.style.transform = `translateY(${y1 - 24}px)`;
+  cP.style.setProperty('--t', 24 + Math.max(52, Math.min((gnd - y1) / 2, gnd - y1 - hM - 56)) + 'px');
   g.innerHTML = s;
 }
 // le doigt peut partir de n'importe où : c'est la ligne la plus proche qui bouge
 stage.addEventListener('pointerdown', e => {
-  const y = e.clientY - scene.getBoundingClientRect().top, c = e.target.closest('.cell');
-  if (c) act = c.dataset.k; else if (!ok && act === 'max') return;         // ailleurs : le doigt déplace le réglage en cours
+  const r = scene.getBoundingClientRect(), y = e.clientY - r.top, c = e.target.closest('.cell');
+  act = c ? c.dataset.k : ok && e.clientX - r.left > r.width / 2 ? 'max' : 'mast';                      // ailleurs : moitié gauche, le radar ; moitié droite, le plafond
   stage.setPointerCapture(e.pointerId); keep = null; if (act === 'mast') hold();
-  dragS = { y, v: val(act), now: y, moved: false }; pos = null; draw();
+  dragS = { y, v: val(act), now: y, moved: false, h: [[e.timeStamp, y]] }; draw();
 });
-stage.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.clientY - scene.getBoundingClientRect().top; if (Math.abs(dragS.now - dragS.y) > 4) dragS.moved = true; kick(); });
-const endS = () => { dragS = null; keep = null; kick(); };
+stage.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.clientY - scene.getBoundingClientRect().top; dragS.h.push([e.timeStamp, dragS.now]); if (Math.abs(dragS.now - dragS.y) > 4) dragS.moved = true; kick(); });
+const endS = e => {
+  const d = dragS; dragS = null;
+  if (d && d.moved && act === 'mast') { const q = d.h.filter(p => p[0] <= e.timeStamp - 60).pop(), y = q && Math.abs(q[1] - d.now) < 9 ? q[1] : d.now; set(act, d.v + (d.y - y) / 160); }   // un peu de roulis en levant le doigt : la hauteur d'avant est gardée
+  keep = null; kick();
+};
 stage.addEventListener('pointerup', endS); stage.addEventListener('pointercancel', endS);
 
 let lastT = 0;
 function frame(t) {
   const dt = clamp((t - lastT) / 1000, 0, .05); lastT = t; raf = 0; let more = false;
   if (dragS && dragS.moved) {
-    const { px } = geo(); let v = dragS.v + (dragS.y - dragS.now) / px;
+    const { px } = geo(); let v = act === 'mast' ? dragS.v + (dragS.y - dragS.now) / 160 : dragS.v + (dragS.y - dragS.now) / px;   // radar : 16 points par dixième, quelle que soit l'échelle
     if (act === 'max' && v > R - .01 && R < mast + 25) { R = Math.min(mast + 25, R + 5 * dt); v = R; dragS.v = R - (dragS.y - dragS.now) / geo().px; more = true; }   // tenu en haut : l'échelle s'agrandit, 5 m par seconde
-    set(act, act === 'max' ? Math.round(v) : Math.round(v * 2) / 2);                                       // le dessin dégrossit (plafond au mètre, radar au demi-mètre), la règle affine au dixième
+    set(act, act === 'max' ? Math.round(v) : v);                                       // le dessin dégrossit (plafond au mètre, radar au demi-mètre), la règle affine au dixième
   } else if (!dragS) { const d = goal() - R; if (Math.abs(d) > .01) { R += d * .22; more = true; } else R = goal(); }
-  if (fling) { fling.v *= .94; pos = clamp(pos - fling.v, lo(act), hi(act)); set(act, pos); if (Math.abs(fling.v) < .012) { fling = null; keep = null; } more = true; }
-  else if (!dragR && pos != null) { const d = val(act) - pos; if (Math.abs(d) > .002) { pos += d * .3; more = true; } else pos = null; }
-  drawScene(); drawRuler(); if (more) kick();
+  drawScene(); if (more) kick();
 }
 const kick = () => { raf = raf || requestAnimationFrame(frame); };
 
-// ---------- règle ----------
-const ruler = $('ruler'), PM = 200;                                      // points par mètre : 20 par dixième
-let pos = null, dragR = null, fling = null;
 function fit(c) { const d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h]; }
-function drawRuler() {
-  const [x, w] = fit(ruler), cx = w / 2, p = pos ?? val(act), half = cx / PM, a = Math.round(lo(act) * 10), b = Math.round(hi(act) * 10);
-  x.textAlign = 'center'; x.lineCap = 'round';
-  for (let i = Math.max(a, Math.floor((p - half) * 10)); i <= Math.min(b, Math.ceil((p + half) * 10)); i++) {
-    const X = cx + (i / 10 - p) * PM, m = i % 10 === 0, f = i % 5 === 0;
-    x.globalAlpha = Math.max(.08, 1 - Math.abs(X - cx) / cx * .95); x.strokeStyle = m ? '#16181c' : '#8a8f97'; x.lineWidth = m ? 2 : 1.3;
-    x.beginPath(); x.moveTo(X, 10); x.lineTo(X, m ? 50 : f ? 40 : 30); x.stroke();
-    if (f) { x.fillStyle = m ? '#16181c' : '#6b7079'; x.font = (m ? '600 ' : '') + '16px -apple-system,"Segoe UI",Roboto,sans-serif'; x.fillText(m ? i / 10 : f1(i / 10), X, 76); }
-  }
-  x.globalAlpha = 1; x.strokeStyle = act === 'mast' ? '#16181c' : '#007aff'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx, 4); x.lineTo(cx, 54); x.stroke();
-  ruler.setAttribute('aria-valuemin', lo(act)); ruler.setAttribute('aria-valuemax', hi(act)); ruler.setAttribute('aria-valuenow', val(act)); ruler.setAttribute('aria-valuetext', fm(val(act)));
-}
-ruler.addEventListener('pointerdown', e => { ruler.setPointerCapture(e.pointerId); fling = null; keep = null; if (act === 'mast') hold(); dragR = { x: e.clientX, v: pos ?? val(act), moved: false, lx: e.clientX, lt: e.timeStamp, s: 0, h: [[e.timeStamp, e.clientX]] }; pos = dragR.v; });
-ruler.addEventListener('pointermove', e => {
-  if (!dragR) return; const d = e.clientX - dragR.x; dragR.h.push([e.timeStamp, e.clientX]); if (Math.abs(d) > 3) dragR.moved = true; if (!dragR.moved) return;
-  const dt = e.timeStamp - dragR.lt; if (dt > 0) { dragR.s = .6 * dragR.s + .4 * (e.clientX - dragR.lx) / dt; dragR.lx = e.clientX; dragR.lt = e.timeStamp; }
-  pos = clamp(dragR.v - d / PM, lo(act), hi(act)); set(act, pos); kick();
-});
-const endR = e => {
-  if (!dragR) return; const d = dragR; dragR = null;
-  if (!d.moved && e.type === 'pointerup') { const b = ruler.getBoundingClientRect(); set(act, d.v + (e.clientX - b.left - b.width / 2) / PM); keep = null; }   // toucher un trait l'amène au centre
-  else if (e.timeStamp - d.lt < 60 && Math.abs(d.s) > .35) fling = { v: clamp(d.s, -3, 3) * 16 / PM };
-  else {                                                                 // le doigt roule un peu en se levant : on garde la valeur d'avant ce glissement
-    const q = d.h.filter(p => p[0] <= e.timeStamp - 90).pop(), n = d.h[d.h.length - 1];
-    if (d.moved && q && Math.abs(n[1] - q[1]) < 16) { pos = clamp(d.v - (q[1] - d.x) / PM, lo(act), hi(act)); set(act, pos); }
-    keep = null;
-  }
-  kick();
-};
-ruler.addEventListener('pointerup', endR); ruler.addEventListener('pointercancel', endR);
-ruler.addEventListener('wheel', e => { e.preventDefault(); step((e.deltaY || e.deltaX) < 0 ? .1 : -.1); }, { passive: false });
 stage.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY < 0 ? .1 : -.1); }, { passive: false });
-for (const el of [ruler, $('cells')]) el.addEventListener('keydown', e => { if (e.target.dataset.k) act = e.target.dataset.k; const d = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: 1, PageDown: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+$('cells').addEventListener('keydown', e => { if (e.target.dataset.k) act = e.target.dataset.k; const d = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: 1, PageDown: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
 
 // ---------- textes, cases, boutons ----------
 $('cells').innerHTML = [['mast', 'Radar'], ['max', 'Plafond']].map(([k, n]) => `<button class="cell" data-k="${k}"><span>${n}<b></b><i>depuis le sol</i></span><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M1.500 6L5.500 2L9.500 6M1.500 12L5.500 16L9.500 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('');
 const num = (v, k) => k === 'max' && Number.isInteger(v) ? v : f1(v);
 function draw() {
-  ruler.hidden = act === 'max';                                          // plafond : la poignée suffit, au mètre ; radar : règle au dixième
   for (const c of $('cells').children) { c.setAttribute('aria-pressed', c.dataset.k === act); const on = ok || c.dataset.k === 'mast'; c.hidden = !on; c.querySelector('b').innerHTML = on ? num(val(c.dataset.k), c.dataset.k) + '<small>m</small>' : '—'; }
   const ch = changed().length > 0; const w8 = !ok && box.wait; $('apply').textContent = ok ? 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'; $('apply').disabled = !w8 && busy || ok && (!ch || !!box.wait);
   $('undo').hidden = busy || !ok || !(Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
-  $('note').textContent = note || (ch ? 'Non appliqué' : ''); $('note').className = noteOk && note ? 'ok' : '';
+  // rien à envoyer : le bouton cède la place à l'état du radar ; il ne revient que s'il y a quelque chose à appliquer
+  const calm = ok && !busy && !ch && !box.wait; if (ok && busy && !box.linking) $('apply').textContent = 'Envoi…'; else if (calm) $('apply').textContent = '✓ Enregistré dans le radar'; $('apply').classList.toggle('calm', calm);
   $('boxName').textContent = box.dev && box.dev.name || 'Boîtier CAN'; status(); kick();
 }
-$('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; pos = pos ?? val(act); fling = null; act = c.dataset.k; keep = null; draw(); });
-$('undo').addEventListener('click', () => { mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; pos = null; note = ''; draw(); });
+$('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; act = c.dataset.k; keep = null; draw(); });
+$('undo').addEventListener('click', () => { mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; draw(); });
 
 // ---------- appliquer ----------
 const open = id => $(id).classList.add('on'), shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
@@ -472,7 +429,7 @@ async function why(e, ms, all) {
 async function forget() {
   try { localStorage.removeItem('rl.box'); localStorage.removeItem('rl.kin'); localStorage.removeItem('rl.rate'); localStorage.removeItem('rl.kb'); for (const d of await navigator.bluetooth.getDevices()) if (d !== box.dev && d.forget) await d.forget(); } catch { }
 }
-function drop() { hang(); box.dev = null; forget(); box.wait = null; if (lock) { lock.release().catch(() => {}); lock = null; } ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose('pose', pose('mast', 2.2)); note = ''; draw(); }
+function drop() { hang(); box.dev = null; forget(); box.wait = null; if (lock) { lock.release().catch(() => {}); lock = null; } ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose('pose', pose('mast', 2.2)); draw(); }
 
 $('off').addEventListener('click', () => { shut(); drop(); });
 $('sigC').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('sigT').textContent); $('sigC').textContent = 'Copié ✓'; setTimeout(() => { $('sigC').textContent = 'Copier'; }, 1500); } catch { } });
@@ -483,12 +440,12 @@ async function write() {
   if (!ok || busy || !box.tx) return; busy = true; draw(); const want = { ...edit };
   const p = await ask([0xCC, 0, want.zone, Math.round(want.dist * 10), want.sens, 0, radar.p.baud, 0]);
   busy = false;
-  if (!p) { say('Pas de confirmation', false); return; }
+  if (!p) { say('Pas de réponse du radar', 'Le réglage n\'est peut-être pas passé. Réessaie.'); return; }
   const same = p.zone === want.zone && Math.abs(p.dist - want.dist) < .05 && p.sens === want.sens; radar.p = p;
-  if (same) done(); else { start = { ...p, dist: Math.max(GAP, p.dist), mast: start.mast }; edit = { ...want }; say('Refusé par le radar', false); }
+  if (same) done(); else { start = { ...p, dist: Math.max(GAP, p.dist), mast: start.mast }; edit = { ...want }; say('Réglage refusé', 'Le radar a gardé un autre réglage. Réessaie.'); }
 }
-function done() { act = 'max'; start = { ...edit, mast }; store.set('mast', mast); store.set('pose', mast); say('Appliqué ✓', true); }
-function say(t, good) { note = t; noteOk = good; draw(); }
+function done() { act = 'max'; start = { ...edit, mast }; store.set('mast', mast); store.set('pose', mast); draw(); }
+function say(t, p) { draw(); msg(t, p); }                               // problème : une fenêtre courte, impossible à manquer
 function status() {
   const on = ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
   const [t, c] = box.wait ? [box.dev.gatt.connected ? 'Attente du radar' : 'Attente du boîtier', 'warn'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? [box.dev && !box.user ? 'Connexion…' : 'Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
@@ -505,7 +462,7 @@ function boot() {
 
   R = goal(); draw(); tick(); forget(); setInterval(tick, 250);
   if (NAT) connect(false);                                                // app Android : la liste s'ouvre d'elle-même, il ne reste qu'à toucher son boîtier
-  const ro = new ResizeObserver(() => { kick(); strip(); }); ro.observe(scene); ro.observe(ruler);
+  const ro = new ResizeObserver(() => { kick(); strip(); }); ro.observe(scene);
 }
 boot();
 }
