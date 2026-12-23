@@ -90,17 +90,15 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet h2{margin:0;font-size:19px;font-weight:650}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right}
 .opt{display:grid;gap:7px}.opt>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15px}.opt small{color:var(--mute);font-size:13px;text-align:right}
-.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
+.sheet #boxName{margin-top:-10px;font-size:14px}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
 .sheet .seg button{font-size:14.5px}#sens{gap:1px}#sens button{height:42px}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2>Réglages avancés</h2>
-  <div class="opt"><div>Liaison<small id="boxName"></small></div><div class="seg" id="mode"></div></div>
-  <div class="opt" id="oRate"><div>Débit du bus<small>radar d'origine : 125</small></div><div class="seg" id="rate"></div></div>
+<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2>Réglages avancés</h2><p id="boxName"></p>
+  <div class="opt"><div>Débit du bus<small>radar d'origine : 125</small></div><div class="seg" id="rate"></div></div>
   <div class="opt" data-ok><div>Zone<small>conseillé : 20 m</small></div><div class="seg" id="zone"></div></div>
   <div class="opt" data-ok><div>Sensibilité<small>la plus sensible : 10</small></div><div class="seg" id="sens"></div></div>
   <div class="opt"><div>Son quand l'état change</div><div class="seg" id="son"></div></div>
-  <div class="opt" id="oRoof"><div>Toit simulé<small>ce qu'il y a au-dessus du chariot</small></div><div class="seg" id="roof"></div></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><button class="big" data-close>Fermer</button></div></div>
 </div>
@@ -112,25 +110,17 @@ const f1 = v => v.toFixed(1).replace('.', ','), fm = v => f1(v) + ' m';
 const ZONES = ['2 m', '8 m', '15 m', '20 m'], ZM = [2, 8, 15, 20];
 const store = { get(k, d) { try { const v = localStorage.getItem('rl.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('rl.' + k, JSON.stringify(v)); } catch { } } };
 
-// ---------- radar simulé : mêmes réglages que le vrai (distances en mètres depuis le radar) ----------
-const SIM_ONLY = false;                                                // page de démonstration sans Bluetooth : mise à true par build.py
-let mode = SIM_ONLY ? 'sim' : store.get('mode', 'ble'), ok = false;     // ok : un radar (vrai ou simulé) est relié et ses réglages sont lus
-const K = k => (mode === 'sim' ? 'sim.' : '') + k;                      // la simulation a ses propres hauteurs : elle ne touche pas à celles du chariot
-const simP = () => ({ dist: clamp(+store.get('sim.dist', 3.3) || 0, 0, 25), zone: 3, sens: 10, baud: 1 });
-const radar = { p: simP(), roof: 4.6, hole: 0 };
-function sense(dt) {
-  const d = radar.roof - mast - .2, p = radar.p;                         // le vrai radar voit le plafond environ 0,2 m trop près
-  radar.hole = radar.hole > 0 ? radar.hole - dt : radar.roof > 8 && Math.random() < dt / 14 ? 1 + Math.random() * 3 : 0;   // toit haut : trous
-  return radar.roof > 0 && d <= p.dist && d <= ZM[p.zone] && p.sens > 3 && radar.hole <= 0;
-}
+// ---------- radar : réglages lus (distances en mètres depuis le radar) ----------
+let ok = false;                                                         // un radar est relié et ses réglages sont lus
+const radar = { p: { dist: 0, zone: 3, sens: 10, baud: 1 } };
 
 // ---------- état ----------
 // « mast » gardé = pose du dernier réglage appliqué ; « pose » = pose affichée, appliquée ou non
 const pose = (k, d) => clamp(+store.get(k, d) || d, 1, 4);
-let mast = pose(K('mast'), 2.2), edit = { ...radar.p }, start = { ...edit, mast }, act = 'max';
+let mast = pose('mast', 2.2), edit = { ...radar.p }, start = { ...edit, mast }, act = 'max';
 // réglages lus dans le radar : la pose changée sans appliquer garde le plafond à sa hauteur, la distance est à récrire
 function load(p, preset) {
-  const was = pose(K('mast'), 2.2); mast = pose(K('pose'), was); radar.p = { ...p }; start = { ...p, mast: was };
+  const was = pose('mast', 2.2); mast = pose('pose', was); radar.p = { ...p }; start = { ...p, mast: was };
   if (preset) { start.zone = 3; start.sens = 10; }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
   edit = { ...start, dist: r1(clamp(p.dist + was - mast, 0, 25)) }; act = 'max'; ok = true; keep = null; note = ''; draw();
 }
@@ -150,7 +140,7 @@ function set(k, v) {
   v = r1(clamp(v, lo(k), hi(k))); if (v === val(k)) return false;
   if (k === 'mast') {                                                    // les hauteurs de plafond ne bougent pas, la distance est recalculée
     if (!keep) hold();
-    mast = v; edit.dist = r1(clamp(keep.max - mast, 0, 25)); store.set(K('pose'), mast);
+    mast = v; edit.dist = r1(clamp(keep.max - mast, 0, 25)); store.set('pose', mast);
   } else edit.dist = r1(v - mast);
   note = ''; try { navigator.vibrate && navigator.vibrate(Number.isInteger(v) ? 14 : 5); } catch { }
   draw(); return true;
@@ -245,7 +235,7 @@ function draw() {
   opts(); status(); kick();
 }
 $('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; pos = pos ?? val(act); fling = null; act = c.dataset.k; keep = null; draw(); });
-$('undo').addEventListener('click', () => { mast = start.mast; store.set(K('pose'), mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; pos = null; note = ''; draw(); });
+$('undo').addEventListener('click', () => { mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; pos = null; note = ''; draw(); });
 
 // ---------- appliquer ----------
 const open = id => $(id).classList.add('on'), shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
@@ -264,15 +254,13 @@ const O = {
   zone: [ZONES.map((z, i) => [i, z]), () => edit.zone, v => { edit.zone = v; note = ''; }],
   sens: [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => [v, v]), () => edit.sens, v => { edit.sens = v; note = ''; }],
   son: [[[0, 'Non'], [1, 'Oui']], () => +sound, v => { sound = !!v; if (sound) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); beep(880); } catch { sound = false; } } }],
-  mode: [[['ble', 'Boîtier Bluetooth'], ['sim', 'Simulation']], () => mode, v => { if (v !== mode) setMode(v); }],
   rate: [[[125, '125'], [250, '250'], [500, '500'], [1000, '1000'], [0, 'Auto']], () => rate, v => { rate = v; store.set('rate', v); }],
-  roof: [[[4.6, 'Toit 4,6 m'], [9, 'Toit 9 m'], [0, 'Dehors']], () => radar.roof, v => { radar.roof = v; radar.hole = 0; }]
 };
 for (const k in O) {
   $(k).innerHTML = O[k][0].map(([v, n]) => `<button data-v="${v}">${n}</button>`).join('');
   $(k).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const v = b.dataset.v; O[k][2](isNaN(v) ? v : +v); draw(); } });
 }
-function opts() { for (const k in O) for (const b of $(k).children) b.setAttribute('aria-pressed', b.dataset.v === String(O[k][1]())); for (const e of document.querySelectorAll('[data-ok]')) e.hidden = !ok; $('oRoof').hidden = mode !== 'sim'; $('oRate').hidden = mode === 'sim'; $('off').hidden = mode === 'sim' || !(ok || box.dev && !box.user); $('boxName').textContent = mode === 'ble' && box.dev ? box.dev.name || '' : ''; }
+function opts() { for (const k in O) for (const b of $(k).children) b.setAttribute('aria-pressed', b.dataset.v === String(O[k][1]())); for (const e of document.querySelectorAll('[data-ok]')) e.hidden = !ok; $('off').hidden = !(ok || box.dev && !box.user); $('boxName').textContent = box.dev ? 'Boîtier : ' + (box.dev.name || 'sans nom') : ''; $('boxName').hidden = !box.dev; }
 function beep(hz) { if (!ac) return; const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime; o.frequency.value = hz; v.gain.setValueAtTime(.18, t); v.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + .24); }
 
 // ---------- direct : une mesure tous les 0,25 s, une minute gardée ----------
@@ -282,7 +270,7 @@ function strip() {
   const seen = hist.filter(v => v != null).length; $('pct').textContent = seen ? Math.round(100 * hist.filter(Boolean).length / seen) + ' % détecté' : '';
 }
 function tick() {
-  const was = live; live = mode === 'sim' ? sense(.25) : ok && performance.now() - st.t < 1500 && st.mode ? st.mode === 1 : null; status(); hist.push(live); if (hist.length > 240) hist.shift();
+  const was = live; live = ok && performance.now() - st.t < 1500 && st.mode ? st.mode === 1 : null; status(); hist.push(live); if (hist.length > 240) hist.shift();
   if (was !== live) {
     $('st').textContent = live == null ? 'Pas de mesure' : live ? 'Plafond détecté' : 'Aucun plafond'; $('st').className = live == null ? '' : live ? 'in' : 'out'; $('sub').textContent = live == null ? '\u00a0' : live ? 'Mode intérieur' : 'Mode extérieur';
     if (was !== null && live !== null) { if (sound) beep(live ? 880 : 440); try { navigator.vibrate && navigator.vibrate(live ? 60 : [60, 80, 60]); } catch { } }
@@ -354,7 +342,7 @@ async function bus(kb) {
 async function link(dev, again) {
   if (box.linking) return; box.linking = true; box.dev = dev; busy = true; if (!again) fail(''); draw();
   try {
-    if (!dev._rl) { dev._rl = true; dev.addEventListener('gattserverdisconnected', () => { if (box.dev === dev && !box.user && mode === 'ble') lost(dev); }); }
+    if (!dev._rl) { dev._rl = true; dev.addEventListener('gattserverdisconnected', () => { if (box.dev === dev && !box.user) lost(dev); }); }
     await gatt(dev); store.set('box', dev.id);
     const L = again && box.kb ? [box.kb] : rate ? [rate] : [...new Set([store.get('kb', 125), 125, 250, 500, 1000])]; let kb = 0;
     for (const k of L) if (!box.user && await bus(k)) { kb = k; break; }
@@ -369,7 +357,7 @@ async function link(dev, again) {
 function lost(dev) {                                                     // machine éteinte = boîtier sans courant : on ne renonce jamais
   if (box.wait || !ok) return; box.wait = true; let n = 0;
   const go = async () => {
-    if (box.dev !== dev || box.user || mode !== 'ble') { box.wait = false; return; }
+    if (box.dev !== dev || box.user) { box.wait = false; return; }
     try { await link(dev, true); if (dev.gatt.connected) { box.wait = false; draw(); return; } } catch { }
     setTimeout(go, ++n < 5 ? 800 : 4000);
   };
@@ -389,7 +377,7 @@ async function connect() {
 }
 async function auto() {                                                  // boîtier déjà choisi : reconnexion sans la liste, si le navigateur le permet
   try {
-    const id = store.get('box', ''); if (mode !== 'ble' || !id || !navigator.bluetooth || !navigator.bluetooth.getDevices) return;
+    const id = store.get('box', ''); if (!id || !navigator.bluetooth || !navigator.bluetooth.getDevices) return;
     const dev = (await navigator.bluetooth.getDevices()).find(d => d.id === id); if (!dev || box.dev) return;
     if (dev.watchAdvertisements) {
       busy = true; draw(); const ac = new AbortController(), seen = new Promise(f => dev.addEventListener('advertisementreceived', () => f(true), { once: true }));
@@ -399,13 +387,12 @@ async function auto() {                                                  // boî
     box.user = false; await link(dev);
   } catch { busy = false; draw(); }
 }
-function drop() { hang(); box.wait = false; ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose(K('pose'), pose(K('mast'), 2.2)); note = ''; draw(); }
-function setMode(m) { if (mode === 'ble') drop(); mode = m; store.set('mode', m); ok = false; hist.length = 0; note = ''; mast = pose(K('pose'), pose(K('mast'), 2.2)); if (m === 'sim') load(simP()); draw(); }
+function drop() { hang(); box.wait = false; ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose('pose', pose('mast', 2.2)); note = ''; draw(); }
+
 $('off').addEventListener('click', () => { shut(); drop(); });
 function msg(t, p) { shut(); $('mT').textContent = t; $('mP').textContent = p; open('vMsg'); }
 
 async function write() {
-  if (mode === 'sim') { radar.p = { ...edit }; store.set('sim.dist', edit.dist); done(); return; }
   if (!ok || busy || !box.tx) return; busy = true; draw(); const want = { ...edit };
   const p = await ask([0xCC, 0, want.zone, Math.round(want.dist * 10), want.sens, 0, radar.p.baud, 0]);
   busy = false;
@@ -413,28 +400,24 @@ async function write() {
   const same = p.zone === want.zone && Math.abs(p.dist - want.dist) < .05 && p.sens === want.sens; radar.p = p;
   if (same) done(); else { start = { ...p, mast: start.mast }; edit = { ...want }; say('Refusé par le radar', false); }
 }
-function done() { start = { ...edit, mast }; store.set(K('mast'), mast); store.set(K('pose'), mast); say('Appliqué ✓', true); }
+function done() { start = { ...edit, mast }; store.set('mast', mast); store.set('pose', mast); say('Appliqué ✓', true); }
 function say(t, good) { note = t; noteOk = good; draw(); }
 function status() {
-  const on = mode === 'ble' && ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
-  const [t, c] = mode === 'sim' ? ['Radar simulé', 'warn'] : box.wait ? ['Boîtier perdu', 'err'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? ['Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
+  const on = ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
+  const [t, c] = box.wait ? ['Boîtier perdu', 'err'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? ['Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
   if ($('lk').textContent !== t) $('lk').textContent = t; $('dot').style.background = `var(--${c})`;
 }
 let lock = null;                                                         // écran allumé tant que l'app est reliée
-async function wake() { try { if (mode === 'ble' && ok && !document.hidden && navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch { } }
+async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch { } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 /*APP*/
-// une nouvelle version de la page garde le réglage en cours
-const hot = window.claude && window.claude.hot;
-function boot(d) {
-  if (mode === 'sim') load(simP());
-  if (d && d.p && mode === 'sim') { radar.p = d.p; radar.roof = d.roof; edit = d.edit; mast = d.mast; start = d.start; act = d.act === 'mast' ? 'mast' : 'max'; }
+function boot() {
+
   R = goal(); draw(); tick(); auto(); setInterval(tick, 250);
   const ro = new ResizeObserver(() => { kick(); strip(); }); ro.observe(scene); ro.observe(ruler);
 }
-if (hot && hot.snapshot) hot.snapshot(() => ({ p: radar.p, roof: radar.roof, edit, mast, start, act }));
-if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+boot();
 }
 </script>
 </body>

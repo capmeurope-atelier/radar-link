@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""src.html -> index.html (app installable) ; --demo CHEMIN : page de démonstration, radar simulé seulement."""
-import hashlib, json, sys, pathlib
+"""src.html -> index.html (app installable)."""
+import hashlib, json, pathlib
 D = pathlib.Path(__file__).parent; s = (D / 'src.html').read_text('utf-8')
-if '--demo' in sys.argv:
-    pathlib.Path(sys.argv[sys.argv.index('--demo') + 1]).write_text(s.replace('const SIM_ONLY = false;', 'const SIM_ONLY = true; ').replace('/*APP*/\n', ''), 'utf-8'); sys.exit()
 HEAD = '''<meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radar Link"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 '''
 APP = '''// mise à jour : version en ligne relue à l'ouverture et au retour sur l'app ; jamais de rechargement pendant une liaison
-{ const cur = '__V__', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok && mode === 'ble' || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
+{ const cur = '__V__', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
 '''
