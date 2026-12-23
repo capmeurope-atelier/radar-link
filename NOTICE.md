@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 3.0 — 23/12/2026
+Version 3.1 — 23/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -7,18 +7,19 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 
 ## Utilisation
 - Téléphone Android, avec Chrome. Menu ⋮ → « Ajouter à l'écran d'accueil » pour l'installer. Autoriser les « appareils à proximité » (et la position avant Android 12).
-- « Se connecter » : choisir le boîtier dans la liste. Régler, puis « Appliquer » et confirmer.
+- App Android : la liste des boîtiers s'ouvre d'elle-même ; toucher le sien. Version web : « Se connecter » d'abord. Régler, puis « Appliquer » et confirmer.
 - La liste ne montre que les boîtiers CAN (marque « systech » ou « nations » dans les données fabricant de l'annonce, ou service de module série annoncé : FFE0, FFE5, FFF0, FFB0, FF00, FFD0, 18F0, AE30 ou FFC0 ; le nom n'est pas utilisé, il est modifiable). Absent ? Fermer la liste, puis « Tous les appareils ».
 - Aucun boîtier n'est retenu : la liste s'ouvre à chaque connexion, et l'autorisation du navigateur est rendue à la déconnexion et à l'ouverture.
-- Boîtier perdu : nouvel essai après 0,8 s, puis toutes les 4 s. Le réglage en cours est gardé.
-- État en haut à droite ; le toucher ouvre les réglages avancés (débit, zone, sensibilité, son, déconnexion).
+- Le boîtier est alimenté par la machine. Une fois choisi, il est guetté sans limite de temps, jusqu'à « Déconnecter » ou la fermeture de l'app : contact remis = liaison reprise seule, au même débit, réglage en cours gardé. App Android : écoute radio de ce boîtier, liaison dès qu'il émet ; une coupure trop courte pour être vue par le téléphone est repérée au silence du radar (1,5 s). Version web : nouvel essai toutes les 0,5 s.
+- État en haut à droite ; le toucher montre le nom du boîtier et « Déconnecter ». Il n'y a plus de réglages avancés.
 
 ## Réglages
-- Dessin : glisser la poignée ronde (ou la ligne) du plafond, en bleu, ou du radar, en noir. Le plafond avance au mètre, le radar au demi-mètre.
-- Règle : la faire défiler pour ajuster au dixième ; toucher un trait l'amène au centre. Lever le doigt ne change pas la valeur.
+- Plafond : glisser la poignée ronde, de mètre en mètre ; la flèche rappelle que la hauteur part du sol. Pas de règle.
+- Radar : toucher « Radar », puis glisser (demi-mètre) ou faire défiler la règle (dixième). Lever le doigt ne change pas la valeur.
 - Hauteur de pose : gardée dans le téléphone, pas dans le radar. La vérifier en changeant de chariot ou d'appareil.
 - Distance écrite = plafond − pose, par pas de 0,1 m, de 2 à 25 m : le plafond réglé reste au moins 2 m au-dessus du radar, et la pose s'arrête 2 m sous le plafond. Radar déjà réglé plus bas : 2 m sont proposés, à appliquer. Zone 20 m et sensibilité 10 proposées d'office.
-- Débit : 125 kbit/s par défaut. Le boîtier n'a pas d'écoute seule : « Auto » essaie plusieurs débits et peut perturber le bus.
+- Zone 20 m et sensibilité 10 : proposées d'office à chaque « Appliquer », non modifiables à l'écran.
+- Débit : cherché seul, 125 puis 250 puis 500 kbit/s, avec un retour à 125 si rien ne répond. Radar entendu : arrêt immédiat. Sinon, si d'autres trames passent, le débit est bon et aucun autre n'est essayé. Le boîtier n'a pas d'écoute seule : un essai au mauvais débit peut perturber le bus, se connecter chariot à l'arrêt.
 - Rien n'est écrit sans confirmation. La réponse du radar est comparée au réglage demandé.
 
 ## Protocole
@@ -37,6 +38,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app s'ouvre depuis le téléphone, sans attendre le réseau. Une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos, jamais pendant une liaison.
 
 ## Historique
+3.1 (23/12/2026) — Écran simplifié : un seul gros réglage, le plafond, compté depuis le sol. Réglages avancés retirés. Débit automatique, 125 en premier. Reprise de liaison dès le retour du contact. Reconnaissance du boîtier confirmée sur le vrai boîtier. Reprise et débit automatique testés avec un boîtier virtuel ; à vérifier sur la machine.
 3.0 (23/12/2026) — App Android : liste des boîtiers propre à l'app, ouverture immédiate. Testée avec un boîtier virtuel ; à vérifier sur un vrai téléphone.
 2.3 (23/12/2026) — Ouverture sans attendre le réseau (l'icône pouvait rester affichée 20 s).
 2.2 (23/12/2026) — Filtre sur la marque du fabricant dans l'annonce radio, relevée dans l'app d'origine, sans le nom. À confirmer avec la signature du vrai boîtier.
