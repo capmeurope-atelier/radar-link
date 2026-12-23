@@ -41,32 +41,22 @@ h1 svg{width:20px;height:17.4px;flex:none}
 <div class="state"><div><div id="st" role="status">Pas de mesure</div><div id="sub">&nbsp;</div></div><div id="note"></div></div>
 
 <style>
-#scene{flex:1;min-height:150px;width:calc(100% + 12px);margin-left:-6px;display:block;touch-action:none;cursor:ns-resize}
+#stage{position:relative;flex:1;min-height:170px;margin:0 -6px;touch-action:none;cursor:ns-resize}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 #scene text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 </style>
-<svg id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée, à l'échelle"><defs><g id="truck" stroke-linejoin="round" stroke-linecap="round">
-<path d="M190 -64H200V-16H190Z" fill="#23272e"/><path d="M199 -67Q199 -69 201 -69H203.500Q205.500 -69 205.500 -67V-13Q205.500 -8.500 210 -8.300L314 -5Q317 -3.500 314 -2H209Q199 -2 199 -12Z" fill="#23272e"/>
-<rect x="176" y="-217" width="15" height="209" rx="2.500" fill="#5b636e"/>
-<path id="tb" d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#fff" stroke="#fff" stroke-width="3"/>
-<path d="M158 -65.700L182 -75.400" stroke="#8d949e" stroke-width="5" stroke-linecap="butt"/><circle cx="182" cy="-75.400" r="4.600" fill="#23272e"/><circle cx="182" cy="-75.400" r="1.700" fill="#c9ced5"/>
-<path d="M24 -102C28 -150 36 -186 46 -202M146 -202C153 -172 157 -138 160 -104" fill="none" stroke="#23272e" stroke-width="7"/>
-<path d="M40 -206Q42 -210 48 -210H146Q154 -210 155 -203L155 -200H40Z" fill="#23272e"/>
-<path d="M54 -113C50 -132 47 -146 46 -156Q46 -163 53 -163Q60 -163 62 -156L71 -122H90Q97 -122 97 -115V-108H56Z" fill="#4a515b"/>
-<path d="M153 -106L139 -132" stroke="#23272e" stroke-width="5"/><path d="M128 -127L148 -139" stroke="#23272e" stroke-width="5.500"/>
-<path d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#23272e"/>
-<path d="M12 -78C36 -71 72 -71 110 -80" stroke="#4a515b" stroke-width="3" fill="none"/><path d="M22 -90H44M22 -84H40" stroke="#4a515b" stroke-width="2.400"/>
-<circle cx="46" cy="-24" r="24" fill="#15181c"/><circle cx="46" cy="-24" r="13" fill="#c9ced5"/><circle cx="46" cy="-24" r="4" fill="#15181c"/>
-<circle cx="159" cy="-26" r="26" fill="#15181c"/><circle cx="159" cy="-26" r="14.500" fill="#c9ced5"/><circle cx="159" cy="-26" r="4.500" fill="#15181c"/>
-<rect x="83" y="-219" width="30" height="9" rx="2.500" fill="currentColor"/></g></defs><g id="draw"></g></svg>
+<div id="stage"><svg id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée, à l'échelle"><defs><g id="truck" stroke-linejoin="round" stroke-linecap="round"><path d="M190 -64H200V-16H190Z" fill="#23272e"/><path d="M199 -67Q199 -69 201 -69H203.500Q205.500 -69 205.500 -67V-13Q205.500 -8.500 210 -8.300L314 -5Q317 -3.500 314 -2H209Q199 -2 199 -12Z" fill="#23272e"/><rect x="177" y="-217" width="13" height="209" rx="2.500" fill="#23272e"/>
+<path d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#fff" stroke="#fff" stroke-width="4"/><path d="M158 -65.700L180 -74.600" stroke="#23272e" stroke-width="5"/>
+<path d="M24 -102C28 -150 36 -186 46 -203M146 -203C153 -172 157 -138 160 -104" fill="none" stroke="#23272e" stroke-width="6.500"/><path d="M43 -204.500H151" stroke="#23272e" stroke-width="9"/>
+<path d="M54 -156L64 -116H92" fill="none" stroke="#23272e" stroke-width="12"/><circle cx="159" cy="-26" r="30.500" fill="#fff"/><path d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#23272e"/><circle cx="46" cy="-24" r="24" fill="#23272e"/><circle cx="46" cy="-24" r="9" fill="#fff"/><circle cx="159" cy="-26" r="26" fill="#23272e"/><circle cx="159" cy="-26" r="10" fill="#fff"/><rect x="83" y="-219" width="30" height="9" rx="2.500" fill="currentColor"/></g></defs><g id="draw"></g></svg><div id="cells"></div></div>
 
 <style>
-#cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
-.cell{height:68px;padding:9px 13px;border-radius:13px;background:var(--soft);text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--mute);white-space:nowrap}
-.cell b{font-size:28px;line-height:1;font-weight:450;color:var(--ink);letter-spacing:-.5px}.cell small{font-size:15px;color:var(--mute);margin-left:4px;letter-spacing:0}
-.cell[aria-pressed=true]{background:#edf4fe;box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc);font-weight:600}
-#ruler{display:block;width:calc(100% + 44px);margin:0 -22px;height:62px;touch-action:none;cursor:ew-resize}
+.cell{position:absolute;right:6px;top:0;height:48px;display:flex;align-items:center;gap:7px;font-size:15px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
+.cell b{font-size:30px;line-height:1;font-weight:600;color:var(--ink);letter-spacing:-.6px}.cell small{font-size:16px;font-weight:400;margin-left:3px;letter-spacing:0}
+.cell svg{width:48px;height:48px;padding:14px 0;margin-left:5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #cfd3d8;color:#8a8f97}
+.cell[aria-pressed=true],.cell[aria-pressed=true] b{color:#0064d2}.cell[aria-pressed=true] svg{background:var(--acc);box-shadow:none;color:#fff}
+.cell[data-k=mast][aria-pressed=true],.cell[data-k=mast][aria-pressed=true] b{color:var(--ink)}.cell[data-k=mast][aria-pressed=true] svg{background:var(--ink)}
+#ruler{display:block;width:calc(100% + 44px);margin:0 -22px;height:88px;touch-action:none;cursor:ew-resize}
 </style>
-<div id="cells"></div>
 <canvas id="ruler" role="slider" tabindex="0" aria-label="Valeur active, en mètres"></canvas>
 
 <style>
@@ -150,42 +140,40 @@ function set(k, v) {
 const step = d => { keep = null; pos = null; set(act, val(act) + d); keep = null; };
 
 // ---------- scène à l'échelle ----------
-const scene = $('scene'), g = $('draw');
+const scene = $('scene'), stage = $('stage'), g = $('draw');
 let R = 6.5, dragS = null, raf = 0;
-const goal = () => !ok ? 6.3 : clamp((edit.dist + mast) * 1.1, 6.3, mast + 25);
-function geo() { const w = scene.clientWidth, h = scene.clientHeight, top = 26, gnd = h - 5; return { w, h, top, gnd, px: (gnd - top) / R, x0: 46, x1: w - 6 }; }
+const goal = () => { const m = Math.max(6.3, mast * 2.6); return !ok ? m : clamp((edit.dist + mast) * 1.1, m, mast + 25); };
+function geo() { const w = scene.clientWidth, h = scene.clientHeight, top = 60, gnd = h - 5; return { w, h, top, gnd, px: (gnd - top) / R, x0: 46, x1: w - 6 }; }
 function drawScene() {
-  const { w, top, gnd, px, x0, x1 } = geo(), Y = v => gnd - v * px, cx = (x0 + x1) / 2, dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
-  const c = live && !ch ? '#1c7f43' : '#007aff', yM = Y(mast), y1 = Y(edit.dist + mast), k = px * mast / 219;
+  const { w, top, gnd, px, x0, x1 } = geo(), Y = v => gnd - v * px, dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
+  const c = live && !ch ? '#1c7f43' : '#007aff', yM = Y(mast), y1 = Y(edit.dist + mast), k = px * mast / 219, xP = yM + 6 > gnd - 54 ? x1 - 178 : x1;   // xP : la ligne du radar s'arrête avant sa valeur quand elle passerait dessus
   let s = '';
   for (let v = 0; Y(v) >= 6; v++) { const m = v % 5 === 0; s += `<path d="M${m ? x0 - 19 : x0 - 15} ${Y(v)}H${x0 - 10}" stroke="${m ? '#8a8f97' : '#cdd1d6'}"/>`; if (m) s += `<text x="${x0 - 25}" y="${Y(v) + 4}" text-anchor="end" fill="#6b7079">${v}</text>`; }
   if (ok) s += `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${Math.max(0, yM - y1)}" fill="${c}" opacity=".1"/>`;
-  s += act === 'mast' ? `<path d="M${x0} ${yM}H${x1}" stroke="#16181c" stroke-width="2.500"/>` : `<path d="M${x0} ${yM}H${x1}" stroke="#a9aeb5" stroke-dasharray="2 4"/>`;
-  s += `<use href="#truck" transform="translate(${cx - 98 * k} ${gnd - .7}) scale(${k})" style="color:${live ? '#1c7f43' : '#98a0aa'}"/><path d="M${x0} ${gnd}H${x1}" stroke="#16181c" stroke-width="1.500"/>`;
+  s += act === 'mast' ? `<path d="M${x0} ${yM}H${xP}" stroke="#16181c" stroke-width="2.500"/>` : `<path d="M${x0} ${yM}H${xP}" stroke="#a9aeb5" stroke-dasharray="2 4"/>`;
+  s += `<use href="#truck" transform="translate(${x0 + 8} ${gnd - .7}) scale(${k})" style="color:${live ? '#1c7f43' : '#98a0aa'}"/><path d="M${x0} ${gnd}H${x1}" stroke="#16181c" stroke-width="1.500"/>`;
   if (ok) s += `<path d="M${x0} ${y1}H${x1}" stroke="${c}" stroke-width="${act === 'max' ? 3.5 : 2}"/>`;
-  // poignées : au bout des lignes, sur le même axe
-  const knob = (x, y, on) => `<g transform="translate(${x} ${y})"><circle cy="1" r="14" opacity=".1"/><circle r="13" fill="#fff" stroke="#c9cdd3"/><path d="M-4.200 -3L0 -7L4.200 -3M-4.200 3L0 7L4.200 3" fill="none" stroke="${on ? '#16181c' : '#a9aeb5'}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  s += (ok ? knob(x1 - 13, y1, act === 'max') : '') + knob(x1 - 13, yM, act === 'mast');
+  // étiquettes : le plafond posé sur sa ligne, la pose sous la sienne ; elles ne peuvent pas se recouvrir
+  const [cM, cP] = $('cells').children; cP.style.transform = `translateY(${y1 - 54}px)`; cM.style.transform = `translateY(${Math.min(yM + 6, gnd - 54)}px)`;
   g.innerHTML = s;
 }
 // le doigt peut partir de n'importe où : c'est la ligne la plus proche qui bouge
-scene.addEventListener('pointerdown', e => {
-  const { px, gnd, x1 } = geo(), b = scene.getBoundingClientRect(), y = e.clientY - b.top, yM = gnd - mast * px, y1 = gnd - val('max') * px;
-  const knob = Math.abs(e.clientX - b.left - x1 + 13) < 22 && Math.abs(yM - y) < 22;      // poignée du radar : prioritaire si les deux lignes se touchent
-  act = !ok || knob || Math.abs(yM - y) < Math.abs(y1 - y) ? 'mast' : 'max';
-  scene.setPointerCapture(e.pointerId); keep = null; if (act === 'mast') hold();
+stage.addEventListener('pointerdown', e => {
+  const { px, gnd } = geo(), y = e.clientY - scene.getBoundingClientRect().top, yM = gnd - mast * px, y1 = gnd - val('max') * px, c = e.target.closest('.cell');
+  act = !ok ? 'mast' : c ? c.dataset.k : Math.abs(yM - y) < Math.abs(y1 - y) ? 'mast' : 'max';
+  stage.setPointerCapture(e.pointerId); keep = null; if (act === 'mast') hold();
   dragS = { y, v: val(act), now: y, moved: false }; pos = null; draw();
 });
-scene.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.clientY - scene.getBoundingClientRect().top; if (Math.abs(dragS.now - dragS.y) > 4) dragS.moved = true; kick(); });
+stage.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.clientY - scene.getBoundingClientRect().top; if (Math.abs(dragS.now - dragS.y) > 4) dragS.moved = true; kick(); });
 const endS = () => { dragS = null; keep = null; kick(); };
-scene.addEventListener('pointerup', endS); scene.addEventListener('pointercancel', endS);
+stage.addEventListener('pointerup', endS); stage.addEventListener('pointercancel', endS);
 
 function frame() {
   raf = 0; let more = false;
   if (dragS && dragS.moved) {
     const { px } = geo(); let v = dragS.v + (dragS.y - dragS.now) / px;
     if (act === 'max' && v > R && R < mast + 25) { R = Math.min(mast + 25, R * 1.015 + .02); v = R; dragS.v = R - (dragS.y - dragS.now) / geo().px; more = true; }   // tenu en haut : l'échelle s'agrandit
-    set(act, v);
+    set(act, Math.round(v * 2) / 2);                                       // le dessin dégrossit au demi-mètre, la règle affine au dixième
   } else if (!dragS) { const d = goal() - R; if (Math.abs(d) > .01) { R += d * .22; more = true; } else R = goal(); }
   if (fling) { fling.v *= .94; pos = clamp(pos - fling.v, lo(act), hi(act)); set(act, pos); if (Math.abs(fling.v) < .012) { fling = null; keep = null; } more = true; }
   else if (!dragR && pos != null) { const d = val(act) - pos; if (Math.abs(d) > .002) { pos += d * .3; more = true; } else pos = null; }
@@ -194,7 +182,7 @@ function frame() {
 const kick = () => { raf = raf || requestAnimationFrame(frame); };
 
 // ---------- règle ----------
-const ruler = $('ruler'), PM = 130;                                      // points par mètre : 13 par dixième
+const ruler = $('ruler'), PM = 200;                                      // points par mètre : 20 par dixième
 let pos = null, dragR = null, fling = null;
 function fit(c) { const d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h]; }
 function drawRuler() {
@@ -203,34 +191,39 @@ function drawRuler() {
   for (let i = Math.max(a, Math.floor((p - half) * 10)); i <= Math.min(b, Math.ceil((p + half) * 10)); i++) {
     const X = cx + (i / 10 - p) * PM, m = i % 10 === 0, f = i % 5 === 0;
     x.globalAlpha = Math.max(.08, 1 - Math.abs(X - cx) / cx * .95); x.strokeStyle = m ? '#16181c' : '#8a8f97'; x.lineWidth = m ? 2 : 1.3;
-    x.beginPath(); x.moveTo(X, 7); x.lineTo(X, m ? 33 : f ? 26 : 19); x.stroke();
-    if (f) { x.fillStyle = m ? '#16181c' : '#6b7079'; x.font = (m ? '600 ' : '') + '14px -apple-system,"Segoe UI",Roboto,sans-serif'; x.fillText(m ? i / 10 : f1(i / 10), X, 54); }
+    x.beginPath(); x.moveTo(X, 10); x.lineTo(X, m ? 50 : f ? 40 : 30); x.stroke();
+    if (f) { x.fillStyle = m ? '#16181c' : '#6b7079'; x.font = (m ? '600 ' : '') + '16px -apple-system,"Segoe UI",Roboto,sans-serif'; x.fillText(m ? i / 10 : f1(i / 10), X, 76); }
   }
-  x.globalAlpha = 1; x.strokeStyle = '#007aff'; x.lineWidth = 3.5; x.beginPath(); x.moveTo(cx, 3); x.lineTo(cx, 35); x.stroke();
+  x.globalAlpha = 1; x.strokeStyle = act === 'mast' ? '#16181c' : '#007aff'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx, 4); x.lineTo(cx, 54); x.stroke();
   ruler.setAttribute('aria-valuemin', lo(act)); ruler.setAttribute('aria-valuemax', hi(act)); ruler.setAttribute('aria-valuenow', val(act)); ruler.setAttribute('aria-valuetext', fm(val(act)));
 }
-ruler.addEventListener('pointerdown', e => { ruler.setPointerCapture(e.pointerId); fling = null; keep = null; if (act === 'mast') hold(); dragR = { x: e.clientX, v: pos ?? val(act), moved: false, lx: e.clientX, lt: e.timeStamp, s: 0 }; pos = dragR.v; });
+ruler.addEventListener('pointerdown', e => { ruler.setPointerCapture(e.pointerId); fling = null; keep = null; if (act === 'mast') hold(); dragR = { x: e.clientX, v: pos ?? val(act), moved: false, lx: e.clientX, lt: e.timeStamp, s: 0, h: [[e.timeStamp, e.clientX]] }; pos = dragR.v; });
 ruler.addEventListener('pointermove', e => {
-  if (!dragR) return; const d = e.clientX - dragR.x; if (Math.abs(d) > 3) dragR.moved = true; if (!dragR.moved) return;
+  if (!dragR) return; const d = e.clientX - dragR.x; dragR.h.push([e.timeStamp, e.clientX]); if (Math.abs(d) > 3) dragR.moved = true; if (!dragR.moved) return;
   const dt = e.timeStamp - dragR.lt; if (dt > 0) { dragR.s = .6 * dragR.s + .4 * (e.clientX - dragR.lx) / dt; dragR.lx = e.clientX; dragR.lt = e.timeStamp; }
   pos = clamp(dragR.v - d / PM, lo(act), hi(act)); set(act, pos); kick();
 });
 const endR = e => {
   if (!dragR) return; const d = dragR; dragR = null;
   if (!d.moved && e.type === 'pointerup') { const b = ruler.getBoundingClientRect(); set(act, d.v + (e.clientX - b.left - b.width / 2) / PM); keep = null; }   // toucher un trait l'amène au centre
-  else if (e.timeStamp - d.lt < 60 && Math.abs(d.s) > .35) fling = { v: clamp(d.s, -3, 3) * 16 / PM }; else keep = null;
+  else if (e.timeStamp - d.lt < 60 && Math.abs(d.s) > .35) fling = { v: clamp(d.s, -3, 3) * 16 / PM };
+  else {                                                                 // le doigt roule un peu en se levant : on garde la valeur d'avant ce glissement
+    const q = d.h.filter(p => p[0] <= e.timeStamp - 90).pop(), n = d.h[d.h.length - 1];
+    if (d.moved && q && Math.abs(n[1] - q[1]) < 16) { pos = clamp(d.v - (q[1] - d.x) / PM, lo(act), hi(act)); set(act, pos); }
+    keep = null;
+  }
   kick();
 };
 ruler.addEventListener('pointerup', endR); ruler.addEventListener('pointercancel', endR);
 ruler.addEventListener('wheel', e => { e.preventDefault(); step((e.deltaY || e.deltaX) < 0 ? .1 : -.1); }, { passive: false });
-scene.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY < 0 ? .1 : -.1); }, { passive: false });
+stage.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY < 0 ? .1 : -.1); }, { passive: false });
 ruler.addEventListener('keydown', e => { const d = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: 1, PageDown: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
 
 // ---------- textes, cases, boutons ----------
-$('cells').innerHTML = [['mast', 'Pose du radar'], ['max', 'Plafond']].map(([k, n]) => `<button class="cell" data-k="${k}">${n}<b></b></button>`).join('');
+$('cells').innerHTML = [['mast', 'Radar'], ['max', 'Plafond']].map(([k, n]) => `<button class="cell" data-k="${k}">${n}<b></b><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M1.500 6L5.500 2L9.500 6M1.500 12L5.500 16L9.500 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('');
 function draw() {
   if (!ok) act = 'mast';
-  for (const c of $('cells').children) { c.setAttribute('aria-pressed', c.dataset.k === act); const on = ok || c.dataset.k === 'mast'; c.disabled = !on; c.querySelector('b').innerHTML = on ? f1(val(c.dataset.k)) + '<small>m</small>' : '—'; }
+  for (const c of $('cells').children) { c.setAttribute('aria-pressed', c.dataset.k === act); const on = ok || c.dataset.k === 'mast'; c.hidden = !on; c.querySelector('b').innerHTML = on ? f1(val(c.dataset.k)) + '<small>m</small>' : '—'; }
   const ch = changed().length > 0; $('apply').textContent = ok ? 'Appliquer' : busy ? 'Recherche…' : 'Se connecter'; $('apply').disabled = busy || ok && (!ch || !!box.wait);
   $('undo').hidden = busy || !ok || !(Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
   $('note').textContent = note || (ch ? 'Non appliqué' : ''); $('note').className = noteOk && note ? 'ok' : '';
@@ -416,7 +409,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // mise à jour : version en ligne relue à l'ouverture et au retour sur l'app ; jamais de rechargement pendant une liaison
-{ const cur = '1cc0f7cbff', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
+{ const cur = '316935f488', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
 function boot() {
