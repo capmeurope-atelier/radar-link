@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 1.6 — 23/12/2026
+Version 1.7 — 23/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -14,7 +14,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 - État en haut à droite ; le toucher ouvre les réglages avancés (débit, zone, sensibilité, son, déconnexion).
 
 ## Réglages
-- Dessin : glisser la poignée ronde (ou la ligne) du plafond, en bleu, ou du radar, en noir. Avance au demi-mètre.
+- Dessin : glisser la poignée ronde (ou la ligne) du plafond, en bleu, ou du radar, en noir. Le plafond avance au mètre, le radar au demi-mètre.
 - Règle : la faire défiler pour ajuster au dixième ; toucher un trait l'amène au centre. Lever le doigt ne change pas la valeur.
 - Hauteur de pose : gardée dans le téléphone, pas dans le radar. La vérifier en changeant de chariot ou d'appareil.
 - Distance écrite = plafond − pose, par pas de 0,1 m, de 2 à 25 m : le plafond réglé reste au moins 2 m au-dessus du radar, et la pose s'arrête 2 m sous le plafond. Radar déjà réglé plus bas : 2 m sont proposés, à appliquer. Zone 20 m et sensibilité 10 proposées d'office.
@@ -31,6 +31,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app se met à jour seule à l'ouverture, jamais pendant une liaison, et s'ouvre sans réseau après la première visite.
 
 ## Historique
+1.7 (23/12/2026) — Poignée du plafond : pas de 1 m. Tenue tout en haut, l'échelle continue de monter (elle se bloquait).
 1.6 (23/12/2026) — Ondes du radar dessinées sur le toit : vertes si un plafond est détecté, grises sinon, absentes sans mesure.
 Mât à hauteur du toit.
 1.5 (23/12/2026) — Plafond réglé : au moins 2 m au-dessus du radar.

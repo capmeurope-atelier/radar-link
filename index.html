@@ -169,12 +169,13 @@ stage.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.c
 const endS = () => { dragS = null; keep = null; kick(); };
 stage.addEventListener('pointerup', endS); stage.addEventListener('pointercancel', endS);
 
-function frame() {
-  raf = 0; let more = false;
+let lastT = 0;
+function frame(t) {
+  const dt = clamp((t - lastT) / 1000, 0, .05); lastT = t; raf = 0; let more = false;
   if (dragS && dragS.moved) {
     const { px } = geo(); let v = dragS.v + (dragS.y - dragS.now) / px;
-    if (act === 'max' && v > R && R < mast + 25) { R = Math.min(mast + 25, R * 1.015 + .02); v = R; dragS.v = R - (dragS.y - dragS.now) / geo().px; more = true; }   // tenu en haut : l'échelle s'agrandit
-    set(act, Math.round(v * 2) / 2);                                       // le dessin dégrossit au demi-mètre, la règle affine au dixième
+    if (act === 'max' && v > R - .01 && R < mast + 25) { R = Math.min(mast + 25, R + 5 * dt); v = R; dragS.v = R - (dragS.y - dragS.now) / geo().px; more = true; }   // tenu en haut : l'échelle s'agrandit, 5 m par seconde
+    set(act, act === 'max' ? Math.round(v) : Math.round(v * 2) / 2);                                       // le dessin dégrossit (plafond au mètre, radar au demi-mètre), la règle affine au dixième
   } else if (!dragS) { const d = goal() - R; if (Math.abs(d) > .01) { R += d * .22; more = true; } else R = goal(); }
   if (fling) { fling.v *= .94; pos = clamp(pos - fling.v, lo(act), hi(act)); set(act, pos); if (Math.abs(fling.v) < .012) { fling = null; keep = null; } more = true; }
   else if (!dragR && pos != null) { const d = val(act) - pos; if (Math.abs(d) > .002) { pos += d * .3; more = true; } else pos = null; }
@@ -410,7 +411,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // mise à jour : version en ligne relue à l'ouverture et au retour sur l'app ; jamais de rechargement pendant une liaison
-{ const cur = 'f9b0a933e8', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
+{ const cur = '95692970d0', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
 function boot() {
