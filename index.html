@@ -86,12 +86,13 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet .seg button{font-size:14.5px}#sens{gap:1px}#sens button{height:42px}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">2.0</small></h2><p id="boxName"></p>
+<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">2.1</small></h2><p id="boxName"></p>
   <div class="opt"><div>Débit du bus<small>radar d'origine : 125</small></div><div class="seg" id="rate"></div></div>
   <div class="opt" data-ok><div>Zone<small>conseillé : 20 m</small></div><div class="seg" id="zone"></div></div>
   <div class="opt" data-ok><div>Sensibilité<small>la plus sensible : 10</small></div><div class="seg" id="sens"></div></div>
   <div class="opt"><div>Son quand l'état change</div><div class="seg" id="son"></div></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
+<div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
 <div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><p id="mErr" style="font-size:13px;-webkit-user-select:text;user-select:text"></p><button class="big" id="mAll">Tous les appareils</button><button class="big alt" data-close>Fermer</button></div></div>
 </div>
 
@@ -369,11 +370,26 @@ async function connect(all) {
   let dev = box.dev;
   if (!dev || linkTxt) {                                                 // premier choix, ou échec avec le précédent : la liste s'ouvre
     busy = true; draw(); const t0 = performance.now();                   // une seule demande à la fois : un second appui annulerait la liste
-    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: SVC } : { filters: SVC.map(s => ({ services: [s] })), optionalServices: SVC }); }
+    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: [...new Set([...SVC, ...WIDE])], optionalManufacturerData: Array.from({ length: 65536 }, (_, i) => i) } : { filters: SVC.map(s => ({ services: [s] })), optionalServices: SVC }); }
     catch (e) { busy = false; draw(); await why(e, performance.now() - t0, all); return; }
+    if (all) sig = await sniff(dev);
     busy = false;
   }
   box.user = false; await link(dev);
+  if (sig) { $('sigT').textContent = sig; sig = ''; shut(); open('vSig'); }
+}
+// « Tous les appareils » : avant de se relier, on lit l'annonce radio complète du boîtier (services, fabricant, données) pour en tirer un vrai filtre
+const WIDE = [0xFF00, 0xFE00, 0x1800].flatMap(b => Array.from({ length: 256 }, (_, i) => uu((b + i).toString(16).padStart(4, '0'))));
+let sig = '';
+async function sniff(dev) {
+  const hex = v => [...new Uint8Array(v.buffer, v.byteOffset, v.byteLength)].map(x => x.toString(16).padStart(2, '0')).join(' '), short = u => /^0000(....)-0000-1000-8000-00805f9b34fb$/.exec(u)?.[1].toUpperCase() || u;
+  const L = new Set(); let n = 0;
+  if (!dev.watchAdvertisements) return 'Lecture impossible avec ce navigateur';
+  const on = e => { n++; for (const u of e.uuids || []) L.add('service ' + short(u)); for (const [k, v] of e.manufacturerData || []) L.add('fabricant ' + k.toString(16).padStart(4, '0').toUpperCase() + ' : ' + hex(v)); for (const [k, v] of e.serviceData || []) L.add('données ' + short(k) + ' : ' + hex(v)); if (e.appearance) L.add('apparence ' + e.appearance); if (e.txPower != null) L.add('puissance ' + e.txPower); };
+  const ac = new AbortController(); dev.addEventListener('advertisementreceived', on);
+  try { await dev.watchAdvertisements({ signal: ac.signal }); await sleep(4000); } catch (e) { L.add('erreur ' + e.message); }
+  ac.abort(); dev.removeEventListener('advertisementreceived', on);
+  return ['nom ' + (dev.name || '—'), 'annonces ' + n, ...L].join('\n');
 }
 // pas de boîtier choisi : liste fermée par l'utilisateur, ou liste que le téléphone n'a pas ouverte (l'erreur exacte est affichée)
 async function why(e, ms, all) {
@@ -390,6 +406,7 @@ async function forget() {
 function drop() { hang(); box.dev = null; forget(); box.wait = false; ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose('pose', pose('mast', 2.2)); note = ''; draw(); }
 
 $('off').addEventListener('click', () => { shut(); drop(); });
+$('sigC').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('sigT').textContent); $('sigC').textContent = 'Copié ✓'; setTimeout(() => { $('sigC').textContent = 'Copier'; }, 1500); } catch { } });
 $('mAll').addEventListener('click', () => { shut(); box.dev = null; connect(true); });
 function msg(t, p, all, err) { shut(); $('mErr').textContent = err ? 'Détail : ' + err : ''; $('mErr').hidden = !err; $('mAll').hidden = !all; $('mT').textContent = t; $('mP').textContent = p; open('vMsg'); }
 
@@ -413,7 +430,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // mise à jour : version en ligne relue à l'ouverture et au retour sur l'app ; jamais de rechargement pendant une liaison
-{ const cur = 'a3744fd0d4', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
+{ const cur = '309ffd4e81', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
 function boot() {
