@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radar Link</title>
+<meta name="claude:search" content="Application téléphone de réglage d'un radar de plafond pour chariot élévateur, avec un radar simulé. On y règle la hauteur de pose du radar et la hauteur du plafond en faisant défiler une règle, sur un dessin à l'échelle du chariot, puis on applique. Fond blanc, chariot noir, vert quand un plafond est détecté.">
+<style>
+:root{color-scheme:light;--ink:#16181c;--mute:#6b7079;--faint:#9ba0a7;--hair:#e4e6e9;--soft:#f4f5f7;--acc:#007aff;--good:#1c7f43;--warn:#b86200;--err:#c8232c}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:#fff;color:var(--ink);font:16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid rgba(0,122,255,.45);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;display:flex;flex-direction:column;gap:12px;height:100%;min-height:600px;max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 22px calc(env(safe-area-inset-bottom) + 16px);background:#fff}
+@media (min-width:600px){body{background:#eceef0;display:grid;place-items:center}#app{height:min(860px,100% - 24px);width:430px;border-radius:26px;box-shadow:0 0 0 1px #d5d8dc;padding:20px 24px 22px;overflow:hidden}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+header{display:flex;align-items:center}
+h1{font-size:18px;font-weight:600;margin:0 auto 0 0;display:flex;align-items:baseline;gap:9px;letter-spacing:-.2px}
+h1 svg{width:20px;height:17.4px;flex:none}
+#link{line-height:21px;display:flex;align-items:center;gap:7px;height:44px;margin:-6px -8px -6px 0;padding:0 8px;font-size:14px;color:var(--mute)}
+#link i{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#link svg{width:7px;height:12px}
+.state{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#st{font-size:clamp(26px,8vw,31px);line-height:1.1;font-weight:650;letter-spacing:-.5px;color:var(--faint);white-space:nowrap}
+#st.in{color:var(--good)}#st.out{color:#3a3f47}
+#sub{font-size:14.5px;color:var(--mute);margin-top:3px}
+#note{font-size:13px;font-weight:600;color:var(--warn);padding-top:9px;white-space:nowrap}#note.ok{color:var(--good)}#note small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
+</style>
+<header>
+  <h1><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h1>
+  <button id="link" aria-label="Réglages avancés"><i id="dot"></i><span id="lk">Hors ligne</span><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="#9ba0a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="state"><div><div id="st" role="status">Pas de mesure</div><div id="sub">&nbsp;</div></div><div id="note"></div></div>
+
+<style>
+#scene{flex:1;min-height:150px;width:calc(100% + 12px);margin-left:-6px;display:block;touch-action:none;cursor:ns-resize}
+#scene text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+</style>
+<svg id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée, à l'échelle"><defs><g id="truck" stroke-linejoin="round" stroke-linecap="round">
+<path d="M190 -64H200V-16H190Z" fill="#23272e"/><path d="M199 -67Q199 -69 201 -69H203.500Q205.500 -69 205.500 -67V-13Q205.500 -8.500 210 -8.300L314 -5Q317 -3.500 314 -2H209Q199 -2 199 -12Z" fill="#23272e"/>
+<rect x="176" y="-217" width="15" height="209" rx="2.500" fill="#5b636e"/>
+<path id="tb" d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#fff" stroke="#fff" stroke-width="3"/>
+<path d="M158 -65.700L182 -75.400" stroke="#8d949e" stroke-width="5" stroke-linecap="butt"/><circle cx="182" cy="-75.400" r="4.600" fill="#23272e"/><circle cx="182" cy="-75.400" r="1.700" fill="#c9ced5"/>
+<path d="M24 -102C28 -150 36 -186 46 -202M146 -202C153 -172 157 -138 160 -104" fill="none" stroke="#23272e" stroke-width="7"/>
+<path d="M40 -206Q42 -210 48 -210H146Q154 -210 155 -203L155 -200H40Z" fill="#23272e"/>
+<path d="M54 -113C50 -132 47 -146 46 -156Q46 -163 53 -163Q60 -163 62 -156L71 -122H90Q97 -122 97 -115V-108H56Z" fill="#4a515b"/>
+<path d="M153 -106L139 -132" stroke="#23272e" stroke-width="5"/><path d="M128 -127L148 -139" stroke="#23272e" stroke-width="5.500"/>
+<path d="M6 -34C-2 -58 0 -84 9 -97Q14 -105 25 -105H96Q103 -105 105 -99L108 -88Q110 -81 117 -81H137Q143 -81 144.500 -87L147 -101Q148.500 -108 154 -108H161Q166 -108 167 -102L170 -61.300A37 37 0 0 1 188.600 -48.400Q190.300 -45.600 187.600 -44.200L186.200 -43.400Q184.800 -42.800 184 -44.400A31 31 0 0 0 128.100 -24H75A29 29 0 0 0 17 -24H10Q7 -28 6 -34Z" fill="#23272e"/>
+<path d="M12 -78C36 -71 72 -71 110 -80" stroke="#4a515b" stroke-width="3" fill="none"/><path d="M22 -90H44M22 -84H40" stroke="#4a515b" stroke-width="2.400"/>
+<circle cx="46" cy="-24" r="24" fill="#15181c"/><circle cx="46" cy="-24" r="13" fill="#c9ced5"/><circle cx="46" cy="-24" r="4" fill="#15181c"/>
+<circle cx="159" cy="-26" r="26" fill="#15181c"/><circle cx="159" cy="-26" r="14.500" fill="#c9ced5"/><circle cx="159" cy="-26" r="4.500" fill="#15181c"/>
+<rect x="83" y="-219" width="30" height="9" rx="2.500" fill="currentColor"/></g></defs><g id="draw"></g></svg>
+
+<style>
+#cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.cell{height:68px;padding:9px 13px;border-radius:13px;background:var(--soft);text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--mute);white-space:nowrap}
+.cell b{font-size:28px;line-height:1;font-weight:450;color:var(--ink);letter-spacing:-.5px}.cell small{font-size:15px;color:var(--mute);margin-left:4px;letter-spacing:0}
+.cell[aria-pressed=true]{background:#edf4fe;box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc);font-weight:600}
+#ruler{display:block;width:calc(100% + 44px);margin:0 -22px;height:62px;touch-action:none;cursor:ew-resize}
+</style>
+<div id="cells"></div>
+<canvas id="ruler" role="slider" tabindex="0" aria-label="Valeur active, en mètres"></canvas>
+
+<style>
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;border-radius:12px;background:#eef0f2}
+.seg button{height:42px;border-radius:9px;font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.min{display:grid;grid-template-columns:1fr auto;gap:6px 0;font-size:13px;color:var(--mute)}.min b{font-weight:600;color:var(--ink)}
+#strip{grid-column:1/3;width:100%;height:11px;border-radius:3px;display:block}
+.acts{display:flex;gap:10px}
+.big{height:54px;border-radius:14px;font-size:17px;font-weight:600;flex:1;background:var(--ink);color:#fff;transition:background .15s}
+.big:active{background:#000}.big:disabled{background:#c9ccd1;cursor:default}
+.big.alt{flex:0 0 116px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #d5d8dc;font-weight:500}
+[hidden]{display:none!important}
+</style>
+<div class="min"><span>Dernière minute</span><b id="pct"></b><canvas id="strip"></canvas></div>
+<div class="acts"><button class="big alt" id="undo" hidden>Annuler</button><button class="big" id="apply">Se connecter</button></div>
+
+<style>
+.veil{position:absolute;inset:0;overflow:hidden;z-index:5;background:rgba(22,24,28,.34);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .18s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-height:92%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:22px 22px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(24px);transition:transform .2s;display:grid;gap:16px}
+.veil.on .sheet{transform:none}
+.sheet h2{margin:0;font-size:19px;font-weight:650}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right}
+.opt{display:grid;gap:7px}.opt>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15px}.opt small{color:var(--mute);font-size:13px;text-align:right}
+.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
+.sheet .seg button{font-size:14.5px}#sens{gap:1px}#sens button{height:42px}
+</style>
+<div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
+<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2>Réglages avancés</h2>
+  <div class="opt"><div>Liaison<small id="boxName"></small></div><div class="seg" id="mode"></div></div>
+  <div class="opt" id="oRate"><div>Débit du bus<small>radar d'origine : 125</small></div><div class="seg" id="rate"></div></div>
+  <div class="opt" data-ok><div>Zone<small>conseillé : 20 m</small></div><div class="seg" id="zone"></div></div>
+  <div class="opt" data-ok><div>Sensibilité<small>la plus sensible : 10</small></div><div class="seg" id="sens"></div></div>
+  <div class="opt"><div>Son quand l'état change</div><div class="seg" id="son"></div></div>
+  <div class="opt" id="oRoof"><div>Toit simulé<small>ce qu'il y a au-dessus du chariot</small></div><div class="seg" id="roof"></div></div>
+  <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
+<div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><button class="big" data-close>Fermer</button></div></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id), r1 = v => Math.round(v * 10) / 10, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const f1 = v => v.toFixed(1).replace('.', ','), fm = v => f1(v) + ' m';
+const ZONES = ['2 m', '8 m', '15 m', '20 m'], ZM = [2, 8, 15, 20];
+const store = { get(k, d) { try { const v = localStorage.getItem('rl.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('rl.' + k, JSON.stringify(v)); } catch { } } };
+
+// ---------- radar simulé : mêmes réglages que le vrai (distances en mètres depuis le radar) ----------
+const SIM_ONLY = false;                                                // page de démonstration sans Bluetooth : mise à true par build.py
+let mode = SIM_ONLY ? 'sim' : store.get('mode', 'ble'), ok = false;     // ok : un radar (vrai ou simulé) est relié et ses réglages sont lus
+const K = k => (mode === 'sim' ? 'sim.' : '') + k;                      // la simulation a ses propres hauteurs : elle ne touche pas à celles du chariot
+const simP = () => ({ dist: clamp(+store.get('sim.dist', 3.3) || 0, 0, 25), zone: 3, sens: 10, baud: 1 });
+const radar = { p: simP(), roof: 4.6, hole: 0 };
+function sense(dt) {
+  const d = radar.roof - mast - .2, p = radar.p;                         // le vrai radar voit le plafond environ 0,2 m trop près
+  radar.hole = radar.hole > 0 ? radar.hole - dt : radar.roof > 8 && Math.random() < dt / 14 ? 1 + Math.random() * 3 : 0;   // toit haut : trous
+  return radar.roof > 0 && d <= p.dist && d <= ZM[p.zone] && p.sens > 3 && radar.hole <= 0;
+}
+
+// ---------- état ----------
+// « mast » gardé = pose du dernier réglage appliqué ; « pose » = pose affichée, appliquée ou non
+const pose = (k, d) => clamp(+store.get(k, d) || d, 1, 4);
+let mast = pose(K('mast'), 2.2), edit = { ...radar.p }, start = { ...edit, mast }, act = 'max';
+// réglages lus dans le radar : la pose changée sans appliquer garde le plafond à sa hauteur, la distance est à récrire
+function load(p, preset) {
+  const was = pose(K('mast'), 2.2); mast = pose(K('pose'), was); radar.p = { ...p }; start = { ...p, mast: was };
+  if (preset) { start.zone = 3; start.sens = 10; }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
+  edit = { ...start, dist: r1(clamp(p.dist + was - mast, 0, 25)) }; act = 'max'; ok = true; keep = null; note = ''; draw();
+}
+let live = null, busy = false, noteOk = true, note = '', sound = false, ac = null;
+const hist = [];
+const val = k => k === 'mast' ? mast : r1(edit.dist + mast);
+const lo = k => k === 'mast' ? 1 : mast;
+const hi = k => k === 'mast' ? ok ? Math.min(4, r1((keep ? keep.max : edit.dist + mast))) : 4 : r1(mast + 25);
+// le plafond se compare en hauteur depuis le sol : bouger la pose seule ne compte pas comme un changement de plafond
+const off = { mast: () => mast - start.mast, dist: () => edit.dist + mast - radar.p.dist - start.mast, zone: () => edit.zone - radar.p.zone, sens: () => edit.sens - radar.p.sens };
+const changed = () => !ok ? [] : Object.keys(off).filter(k => Math.abs(off[k]()) > .05);
+let keep = null;
+const hold = () => { keep = { max: edit.dist + mast }; };
+
+function set(k, v) {
+  if (k !== 'mast' && !ok) return false;
+  v = r1(clamp(v, lo(k), hi(k))); if (v === val(k)) return false;
+  if (k === 'mast') {                                                    // les hauteurs de plafond ne bougent pas, la distance est recalculée
+    if (!keep) hold();
+    mast = v; edit.dist = r1(clamp(keep.max - mast, 0, 25)); store.set(K('pose'), mast);
+  } else edit.dist = r1(v - mast);
+  note = ''; try { navigator.vibrate && navigator.vibrate(Number.isInteger(v) ? 14 : 5); } catch { }
+  draw(); return true;
+}
+const step = d => { keep = null; pos = null; set(act, val(act) + d); keep = null; };
+
+// ---------- scène à l'échelle ----------
+const scene = $('scene'), g = $('draw');
+let R = 6.5, dragS = null, raf = 0;
+const goal = () => !ok ? 6.3 : clamp((edit.dist + mast) * 1.1, 6.3, mast + 25);
+function geo() { const w = scene.clientWidth, h = scene.clientHeight, top = 26, gnd = h - 5; return { w, h, top, gnd, px: (gnd - top) / R, x0: 46, x1: w - 6 }; }
+function drawScene() {
+  const { w, top, gnd, px, x0, x1 } = geo(), Y = v => gnd - v * px, cx = (x0 + x1) / 2, dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
+  const c = live && !ch ? '#1c7f43' : '#007aff', yM = Y(mast), y1 = Y(edit.dist + mast), k = px * mast / 219;
+  let s = '';
+  for (let v = 0; Y(v) >= 6; v++) { const m = v % 5 === 0; s += `<path d="M${m ? x0 - 19 : x0 - 15} ${Y(v)}H${x0 - 10}" stroke="${m ? '#8a8f97' : '#cdd1d6'}"/>`; if (m) s += `<text x="${x0 - 25}" y="${Y(v) + 4}" text-anchor="end" fill="#6b7079">${v}</text>`; }
+  if (ok) s += `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${Math.max(0, yM - y1)}" fill="${c}" opacity=".1"/>`;
+  s += act === 'mast' ? `<path d="M${x0} ${yM}H${x1}" stroke="#16181c" stroke-width="2.500"/>` : `<path d="M${x0} ${yM}H${x1}" stroke="#a9aeb5" stroke-dasharray="2 4"/>`;
+  s += `<use href="#truck" transform="translate(${cx - 98 * k} ${gnd - .7}) scale(${k})" style="color:${live ? '#1c7f43' : '#98a0aa'}"/><path d="M${x0} ${gnd}H${x1}" stroke="#16181c" stroke-width="1.500"/>`;
+  if (ok) s += `<path d="M${x0} ${y1}H${x1}" stroke="${c}" stroke-width="${act === 'max' ? 3.5 : 2}"/>`;
+  // poignées : au bout des lignes, sur le même axe
+  const knob = (x, y, on) => `<g transform="translate(${x} ${y})"><circle cy="1" r="14" opacity=".1"/><circle r="13" fill="#fff" stroke="#c9cdd3"/><path d="M-4.200 -3L0 -7L4.200 -3M-4.200 3L0 7L4.200 3" fill="none" stroke="${on ? '#16181c' : '#a9aeb5'}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  s += (ok ? knob(x1 - 13, y1, act === 'max') : '') + knob(x1 - 13, yM, act === 'mast');
+  g.innerHTML = s;
+}
+// le doigt peut partir de n'importe où : c'est la ligne la plus proche qui bouge
+scene.addEventListener('pointerdown', e => {
+  const { px, gnd, x1 } = geo(), b = scene.getBoundingClientRect(), y = e.clientY - b.top, yM = gnd - mast * px, y1 = gnd - val('max') * px;
+  const knob = Math.abs(e.clientX - b.left - x1 + 13) < 22 && Math.abs(yM - y) < 22;      // poignée du radar : prioritaire si les deux lignes se touchent
+  act = !ok || knob || Math.abs(yM - y) < Math.abs(y1 - y) ? 'mast' : 'max';
+  scene.setPointerCapture(e.pointerId); keep = null; if (act === 'mast') hold();
+  dragS = { y, v: val(act), now: y, moved: false }; pos = null; draw();
+});
+scene.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.clientY - scene.getBoundingClientRect().top; if (Math.abs(dragS.now - dragS.y) > 4) dragS.moved = true; kick(); });
+const endS = () => { dragS = null; keep = null; kick(); };
+scene.addEventListener('pointerup', endS); scene.addEventListener('pointercancel', endS);
+
+function frame() {
+  raf = 0; let more = false;
+  if (dragS && dragS.moved) {
+    const { px } = geo(); let v = dragS.v + (dragS.y - dragS.now) / px;
+    if (act === 'max' && v > R && R < mast + 25) { R = Math.min(mast + 25, R * 1.015 + .02); v = R; dragS.v = R - (dragS.y - dragS.now) / geo().px; more = true; }   // tenu en haut : l'échelle s'agrandit
+    set(act, v);
+  } else if (!dragS) { const d = goal() - R; if (Math.abs(d) > .01) { R += d * .22; more = true; } else R = goal(); }
+  if (fling) { fling.v *= .94; pos = clamp(pos - fling.v, lo(act), hi(act)); set(act, pos); if (Math.abs(fling.v) < .012) { fling = null; keep = null; } more = true; }
+  else if (!dragR && pos != null) { const d = val(act) - pos; if (Math.abs(d) > .002) { pos += d * .3; more = true; } else pos = null; }
+  drawScene(); drawRuler(); if (more) kick();
+}
+const kick = () => { raf = raf || requestAnimationFrame(frame); };
+
+// ---------- règle ----------
+const ruler = $('ruler'), PM = 130;                                      // points par mètre : 13 par dixième
+let pos = null, dragR = null, fling = null;
+function fit(c) { const d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h]; }
+function drawRuler() {
+  const [x, w] = fit(ruler), cx = w / 2, p = pos ?? val(act), half = cx / PM, a = Math.round(lo(act) * 10), b = Math.round(hi(act) * 10);
+  x.textAlign = 'center'; x.lineCap = 'round';
+  for (let i = Math.max(a, Math.floor((p - half) * 10)); i <= Math.min(b, Math.ceil((p + half) * 10)); i++) {
+    const X = cx + (i / 10 - p) * PM, m = i % 10 === 0, f = i % 5 === 0;
+    x.globalAlpha = Math.max(.08, 1 - Math.abs(X - cx) / cx * .95); x.strokeStyle = m ? '#16181c' : '#8a8f97'; x.lineWidth = m ? 2 : 1.3;
+    x.beginPath(); x.moveTo(X, 7); x.lineTo(X, m ? 33 : f ? 26 : 19); x.stroke();
+    if (f) { x.fillStyle = m ? '#16181c' : '#6b7079'; x.font = (m ? '600 ' : '') + '14px -apple-system,"Segoe UI",Roboto,sans-serif'; x.fillText(m ? i / 10 : f1(i / 10), X, 54); }
+  }
+  x.globalAlpha = 1; x.strokeStyle = '#007aff'; x.lineWidth = 3.5; x.beginPath(); x.moveTo(cx, 3); x.lineTo(cx, 35); x.stroke();
+  ruler.setAttribute('aria-valuemin', lo(act)); ruler.setAttribute('aria-valuemax', hi(act)); ruler.setAttribute('aria-valuenow', val(act)); ruler.setAttribute('aria-valuetext', fm(val(act)));
+}
+ruler.addEventListener('pointerdown', e => { ruler.setPointerCapture(e.pointerId); fling = null; keep = null; if (act === 'mast') hold(); dragR = { x: e.clientX, v: pos ?? val(act), moved: false, lx: e.clientX, lt: e.timeStamp, s: 0 }; pos = dragR.v; });
+ruler.addEventListener('pointermove', e => {
+  if (!dragR) return; const d = e.clientX - dragR.x; if (Math.abs(d) > 3) dragR.moved = true; if (!dragR.moved) return;
+  const dt = e.timeStamp - dragR.lt; if (dt > 0) { dragR.s = .6 * dragR.s + .4 * (e.clientX - dragR.lx) / dt; dragR.lx = e.clientX; dragR.lt = e.timeStamp; }
+  pos = clamp(dragR.v - d / PM, lo(act), hi(act)); set(act, pos); kick();
+});
+const endR = e => {
+  if (!dragR) return; const d = dragR; dragR = null;
+  if (!d.moved && e.type === 'pointerup') { const b = ruler.getBoundingClientRect(); set(act, d.v + (e.clientX - b.left - b.width / 2) / PM); keep = null; }   // toucher un trait l'amène au centre
+  else if (e.timeStamp - d.lt < 60 && Math.abs(d.s) > .35) fling = { v: clamp(d.s, -3, 3) * 16 / PM }; else keep = null;
+  kick();
+};
+ruler.addEventListener('pointerup', endR); ruler.addEventListener('pointercancel', endR);
+ruler.addEventListener('wheel', e => { e.preventDefault(); step((e.deltaY || e.deltaX) < 0 ? .1 : -.1); }, { passive: false });
+scene.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY < 0 ? .1 : -.1); }, { passive: false });
+ruler.addEventListener('keydown', e => { const d = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: 1, PageDown: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+
+// ---------- textes, cases, boutons ----------
+$('cells').innerHTML = [['mast', 'Pose du radar'], ['max', 'Plafond']].map(([k, n]) => `<button class="cell" data-k="${k}">${n}<b></b></button>`).join('');
+function draw() {
+  if (!ok) act = 'mast';
+  for (const c of $('cells').children) { c.setAttribute('aria-pressed', c.dataset.k === act); const on = ok || c.dataset.k === 'mast'; c.disabled = !on; c.querySelector('b').innerHTML = on ? f1(val(c.dataset.k)) + '<small>m</small>' : '—'; }
+  const ch = changed().length > 0; $('apply').textContent = ok ? 'Appliquer' : busy ? 'Recherche…' : 'Se connecter'; $('apply').disabled = busy || ok && (!ch || !!box.wait);
+  $('undo').hidden = busy || !ok || !(Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
+  $('note').textContent = note || (ch ? 'Non appliqué' : ''); $('note').className = noteOk && note ? 'ok' : '';
+  opts(); status(); kick();
+}
+$('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; pos = pos ?? val(act); fling = null; act = c.dataset.k; keep = null; draw(); });
+$('undo').addEventListener('click', () => { mast = start.mast; store.set(K('pose'), mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; pos = null; note = ''; draw(); });
+
+// ---------- appliquer ----------
+const open = id => $(id).classList.add('on'), shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
+$('apply').addEventListener('click', () => {
+  if (!ok) { connect(); return; }
+  const n = { mast: 'Pose du radar', dist: 'Plafond', zone: 'Zone', sens: 'Sensibilité' }, t = { mast: (p, h) => fm(h), dist: (p, h) => fm(p.dist + h), zone: p => ZONES[p.zone], sens: p => p.sens };
+  $('kv').innerHTML = changed().map(k => `<span>${n[k]}</span><b>${t[k](radar.p, start.mast)} → ${t[k](edit, mast)}</b>`).join(''); open('vAsk');
+});
+$('yes').addEventListener('click', () => { shut(); write(); });
+$('link').addEventListener('click', () => open('vAdv'));
+document.addEventListener('click', e => { if (e.target.matches('[data-close],.veil')) shut(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+
+// ---------- réglages avancés ----------
+const O = {
+  zone: [ZONES.map((z, i) => [i, z]), () => edit.zone, v => { edit.zone = v; note = ''; }],
+  sens: [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => [v, v]), () => edit.sens, v => { edit.sens = v; note = ''; }],
+  son: [[[0, 'Non'], [1, 'Oui']], () => +sound, v => { sound = !!v; if (sound) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); beep(880); } catch { sound = false; } } }],
+  mode: [[['ble', 'Boîtier Bluetooth'], ['sim', 'Simulation']], () => mode, v => { if (v !== mode) setMode(v); }],
+  rate: [[[125, '125'], [250, '250'], [500, '500'], [1000, '1000'], [0, 'Auto']], () => rate, v => { rate = v; store.set('rate', v); }],
+  roof: [[[4.6, 'Toit 4,6 m'], [9, 'Toit 9 m'], [0, 'Dehors']], () => radar.roof, v => { radar.roof = v; radar.hole = 0; }]
+};
+for (const k in O) {
+  $(k).innerHTML = O[k][0].map(([v, n]) => `<button data-v="${v}">${n}</button>`).join('');
+  $(k).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const v = b.dataset.v; O[k][2](isNaN(v) ? v : +v); draw(); } });
+}
+function opts() { for (const k in O) for (const b of $(k).children) b.setAttribute('aria-pressed', b.dataset.v === String(O[k][1]())); for (const e of document.querySelectorAll('[data-ok]')) e.hidden = !ok; $('oRoof').hidden = mode !== 'sim'; $('oRate').hidden = mode === 'sim'; $('off').hidden = mode === 'sim' || !(ok || box.dev && !box.user); $('boxName').textContent = mode === 'ble' && box.dev ? box.dev.name || '' : ''; }
+function beep(hz) { if (!ac) return; const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime; o.frequency.value = hz; v.gain.setValueAtTime(.18, t); v.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + .24); }
+
+// ---------- direct : une mesure tous les 0,25 s, une minute gardée ----------
+function strip() {
+  const [x, w, h] = fit($('strip')), n = 240, off = n - hist.length; x.fillStyle = '#f1f2f4'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < hist.length;) { let j = i; while (j < hist.length && hist[j] === hist[i]) j++; x.fillStyle = hist[i] == null ? '#f1f2f4' : hist[i] ? '#1c7f43' : '#d3d6db'; x.fillRect((i + off) / n * w, 0, (j - i) / n * w + .5, h); i = j; }
+  const seen = hist.filter(v => v != null).length; $('pct').textContent = seen ? Math.round(100 * hist.filter(Boolean).length / seen) + ' % détecté' : '';
+}
+function tick() {
+  const was = live; live = mode === 'sim' ? sense(.25) : ok && performance.now() - st.t < 1500 && st.mode ? st.mode === 1 : null; status(); hist.push(live); if (hist.length > 240) hist.shift();
+  if (was !== live) {
+    $('st').textContent = live == null ? 'Pas de mesure' : live ? 'Plafond détecté' : 'Aucun plafond'; $('st').className = live == null ? '' : live ? 'in' : 'out'; $('sub').textContent = live == null ? '\u00a0' : live ? 'Mode intérieur' : 'Mode extérieur';
+    if (was !== null && live !== null) { if (sound) beep(live ? 880 : 440); try { navigator.vibrate && navigator.vibrate(live ? 60 : [60, 80, 60]); } catch { } }
+    kick();
+  }
+  strip();
+}
+
+// ================= boîtier Bluetooth (même protocole que la console : service 0xFFE0, écriture 0xFFE9) =================
+// CAN : 24 01 info id(4) données(8), dans les deux sens ; ordres : 12 23 débit, 12 24 filtre, 12 27 ouvre le CAN, 14 05 cadence d'envoi
+const sleep = ms => new Promise(f => setTimeout(f, ms)), uu = s => `0000${s}-0000-1000-8000-00805f9b34fb`;
+const SVC = ['ffe0', 'ffe5', 'fff0', 'ffb0', 'ff00', 'ffd0', '18f0', 'ae30', 'ffc0'].map(uu);
+const be = v => [v >>> 24 & 255, v >> 16 & 255, v >> 8 & 255, v & 255];
+const FILT = [[0x400, 0xFFFFFF00], [0x711, 0xFFFFFFFF]].map(([i, m], n) => [0x12, 0x24, 11, n, 1, 1, ...be(i), ...be(m)]);   // 0x4EA et 0x404 ; 0x711 : le reste du trafic ne passe pas
+const box = { dev: null, tx: null, q: [], gen: 0, busy: false, part: [], user: false, linking: false, kb: 0 };
+const st = { t: -1e9, mode: 0 }; let rate = store.get('rate', 125), waitP = null, linkTxt = '';
+
+function feed(u) {                                                       // un paquet peut couper une trame ou en contenir plusieurs
+  const q = box.part;
+  for (const x of u) {
+    if (!q.length && x !== 0x24 && x !== 0x12 && x !== 0x14) continue;
+    q.push(x);
+    const need = q[0] === 0x24 ? 15 : q.length < 2 ? 99 : { 0xA3: 9, 0xA4: 14, 2: 15, 3: 5 }[q[1]] || 4;
+    if (q.length < need) continue;
+    const f = q.splice(0);
+    if (f[0] === 0x24 && !(f[2] & 0xC0)) onCan((f[5] << 8 | f[6]) & 0x7FF, f.slice(7));
+  }
+}
+function onCan(id, d) {
+  if (id === 0x4EA || id === 0x711) { st.t = performance.now(); st.mode = d[4] & 3; }
+  else if (id === 0x404 && waitP) { const f = waitP; waitP = null; f({ zone: d[0] & 3, dist: d[1] / 10, sens: d[2], baud: d[3] }); }
+}
+const limit = (p, ms) => Promise.race([p, new Promise((_, ko) => setTimeout(() => ko(new Error('Boîtier muet')), ms))]);
+async function send(b) {
+  box.q.push(b); if (box.busy) return; box.busy = true; const gen = box.gen;
+  try {
+    while (box.q.length && gen === box.gen && box.tx) {
+      const u = new Uint8Array(box.q.shift()), c = box.tx;
+      try { await limit(c.writeValueWithoutResponse ? c.writeValueWithoutResponse(u) : c.writeValue(u), 1500); }
+      catch { if (!box.dev || !box.dev.gatt.connected) break; try { await limit(c.writeValue(u), 1500); } catch { } }
+    }
+  } finally { if (gen === box.gen) box.busy = false; }
+}
+const can = (id, d) => send([0x24, 1, 8, ...be(id), ...d]);
+async function ask(d) {                                                  // lecture DD ou écriture CC : le radar répond en 0x404
+  for (let k = 0; k < 2; k++) { const w = new Promise(f => { waitP = f; }); can(0x403, k ? [0xDD, 0, 0, 0, 0, 0, 0, 0] : d); const p = await Promise.race([w, sleep(1500)]); if (p) return p; }
+  waitP = null; return null;
+}
+async function gatt(dev) {
+  box.gen++; box.busy = false; box.q = []; box.part = []; box.tx = null; let g;
+  for (let k = 1; ; k++) { try { g = await limit(dev.gatt.connect(), 12000); break; } catch (e) { if (k >= 3 || box.user) throw new Error('Boîtier introuvable'); await sleep(600); } }
+  let tx = null;
+  for (const s of await limit(g.getPrimaryServices(), 10000).catch(() => [])) for (const c of await limit(s.getCharacteristics(), 5000).catch(() => [])) {
+    if (s.uuid === uu('ffe0') && c.uuid === uu('ffe9')) tx = c;
+    if (!c.properties.notify && !c.properties.indicate) continue;
+    c.removeEventListener('characteristicvaluechanged', onVal); c.addEventListener('characteristicvaluechanged', onVal);
+    for (let k = 0; k < 3; k++) { try { await limit(c.startNotifications(), 4000); break; } catch { await sleep(400); } }
+  }
+  if (!tx) throw new Error('Pas un boîtier CAN');
+  box.tx = tx;
+}
+const onVal = e => { const v = e.target.value; feed(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)); };
+async function bus(kb) {
+  await send([0x14, 0x05, 1, 3]); send([0x12, 0x23, 6, 0, 0, ...be(kb * 1000)]); for (const f of FILT) send(f); send([0x12, 0x27, 1, 1]);
+  await sleep(200); st.t = -1e9; const t0 = performance.now();
+  while (performance.now() - t0 < 1800) { if (st.t > 0) return true; await sleep(30); }
+  return false;
+}
+async function link(dev, again) {
+  if (box.linking) return; box.linking = true; box.dev = dev; busy = true; if (!again) fail(''); draw();
+  try {
+    if (!dev._rl) { dev._rl = true; dev.addEventListener('gattserverdisconnected', () => { if (box.dev === dev && !box.user && mode === 'ble') lost(dev); }); }
+    await gatt(dev); store.set('box', dev.id);
+    const L = again && box.kb ? [box.kb] : rate ? [rate] : [...new Set([store.get('kb', 125), 125, 250, 500, 1000])]; let kb = 0;
+    for (const k of L) if (!box.user && await bus(k)) { kb = k; break; }
+    if (!kb) throw new Error(rate ? `Aucun radar à ${rate} kbit/s` : 'Aucun radar');
+    const p = await ask([0xDD, 0, 0, 0, 0, 0, 0, 0]); if (!p) throw new Error('Radar : pas de réponse');
+    box.kb = kb; store.set('kb', kb); linkTxt = ''; wake();
+    const pend = again && ok && changed().length ? { edit: { ...edit }, mast } : null; load(p, true);
+    if (pend) { edit = { ...pend.edit, baud: p.baud }; mast = pend.mast; draw(); }         // liaison revenue : le réglage en cours est gardé
+  } catch (e) { if (!box.user) { fail(e.message); if (!again) hang(); } if (again) throw e; }
+  finally { box.linking = false; busy = false; draw(); status(); }
+}
+function lost(dev) {                                                     // machine éteinte = boîtier sans courant : on ne renonce jamais
+  if (box.wait || !ok) return; box.wait = true; let n = 0;
+  const go = async () => {
+    if (box.dev !== dev || box.user || mode !== 'ble') { box.wait = false; return; }
+    try { await link(dev, true); if (dev.gatt.connected) { box.wait = false; draw(); return; } } catch { }
+    setTimeout(go, ++n < 5 ? 800 : 4000);
+  };
+  setTimeout(go, 800); status();
+}
+function hang() { box.user = true; box.gen++; box.tx = null; try { box.dev && box.dev.gatt.connected && box.dev.gatt.disconnect(); } catch { } }
+function fail(t) { linkTxt = t; }
+async function connect() {
+  if (busy) return;
+  if (!navigator.bluetooth) { msg('Bluetooth indisponible', /iPhone|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform) ? 'Sur iPhone, ouvre cette page dans l\'app Bluefy, comme pour la console.' : 'Ouvre cette page dans Chrome, Bluetooth activé.'); return; }
+  let dev = box.dev;
+  if (!dev || linkTxt) {                                                 // premier choix, ou échec avec le précédent : la liste s'ouvre
+    try { dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SVC }); }
+    catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'AbortError') msg('Bluetooth', e.message); return; }
+  }
+  box.user = false; await link(dev);
+}
+async function auto() {                                                  // boîtier déjà choisi : reconnexion sans la liste, si le navigateur le permet
+  try {
+    const id = store.get('box', ''); if (mode !== 'ble' || !id || !navigator.bluetooth || !navigator.bluetooth.getDevices) return;
+    const dev = (await navigator.bluetooth.getDevices()).find(d => d.id === id); if (!dev || box.dev) return;
+    if (dev.watchAdvertisements) {
+      busy = true; draw(); const ac = new AbortController(), seen = new Promise(f => dev.addEventListener('advertisementreceived', () => f(true), { once: true }));
+      try { await dev.watchAdvertisements({ signal: ac.signal }); } catch { }
+      const there = await Promise.race([seen, sleep(8000)]); ac.abort(); busy = false; draw(); if (!there) return;
+    }
+    box.user = false; await link(dev);
+  } catch { busy = false; draw(); }
+}
+function drop() { hang(); box.wait = false; ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose(K('pose'), pose(K('mast'), 2.2)); note = ''; draw(); }
+function setMode(m) { if (mode === 'ble') drop(); mode = m; store.set('mode', m); ok = false; hist.length = 0; note = ''; mast = pose(K('pose'), pose(K('mast'), 2.2)); if (m === 'sim') load(simP()); draw(); }
+$('off').addEventListener('click', () => { shut(); drop(); });
+function msg(t, p) { shut(); $('mT').textContent = t; $('mP').textContent = p; open('vMsg'); }
+
+async function write() {
+  if (mode === 'sim') { radar.p = { ...edit }; store.set('sim.dist', edit.dist); done(); return; }
+  if (!ok || busy || !box.tx) return; busy = true; draw(); const want = { ...edit };
+  const p = await ask([0xCC, 0, want.zone, Math.round(want.dist * 10), want.sens, 0, radar.p.baud, 0]);
+  busy = false;
+  if (!p) { say('Pas de confirmation', false); return; }
+  const same = p.zone === want.zone && Math.abs(p.dist - want.dist) < .05 && p.sens === want.sens; radar.p = p;
+  if (same) done(); else { start = { ...p, mast: start.mast }; edit = { ...want }; say('Refusé par le radar', false); }
+}
+function done() { start = { ...edit, mast }; store.set(K('mast'), mast); store.set(K('pose'), mast); say('Appliqué ✓', true); }
+function say(t, good) { note = t; noteOk = good; draw(); }
+function status() {
+  const on = mode === 'ble' && ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
+  const [t, c] = mode === 'sim' ? ['Radar simulé', 'warn'] : box.wait ? ['Boîtier perdu', 'err'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? ['Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
+  if ($('lk').textContent !== t) $('lk').textContent = t; $('dot').style.background = `var(--${c})`;
+}
+let lock = null;                                                         // écran allumé tant que l'app est reliée
+async function wake() { try { if (mode === 'ble' && ok && !document.hidden && navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch { } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+
+/*APP*/
+// une nouvelle version de la page garde le réglage en cours
+const hot = window.claude && window.claude.hot;
+function boot(d) {
+  if (mode === 'sim') load(simP());
+  if (d && d.p && mode === 'sim') { radar.p = d.p; radar.roof = d.roof; edit = d.edit; mast = d.mast; start = d.start; act = d.act === 'mast' ? 'mast' : 'max'; }
+  R = goal(); draw(); tick(); auto(); setInterval(tick, 250);
+  const ro = new ResizeObserver(() => { kick(); strip(); }); ro.observe(scene); ro.observe(ruler);
+}
+if (hot && hot.snapshot) hot.snapshot(() => ({ p: radar.p, roof: radar.roof, edit, mast, start, act }));
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+</script>
+</body>
+</html>

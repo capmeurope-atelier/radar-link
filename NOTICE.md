@@ -1,0 +1,32 @@
+# Radar Link (téléphone) — notice technique
+Version 1.0 — 23/12/2026
+
+## Rôle
+Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
+Le radar commande la réduction de vitesse en intérieur : après chaque réglage, vérifier la détection sous le plafond.
+
+## Utilisation
+- Android : Chrome. iPhone : app Bluefy (Safari ne donne pas accès au Bluetooth).
+- « Se connecter » : choisir le boîtier dans la liste. Régler, puis « Appliquer » et confirmer.
+- Android : le dernier boîtier peut se reconnecter seul à l'ouverture, si le navigateur a gardé l'autorisation.
+- Boîtier perdu : nouvel essai après 0,8 s, puis toutes les 4 s. Le réglage en cours est gardé.
+- État en haut à droite ; le toucher ouvre les réglages avancés (liaison, débit, zone, sensibilité, son, déconnexion).
+- Simulation : radar virtuel, avec ses propres hauteurs.
+
+## Réglages
+- Hauteur de pose : gardée dans le téléphone, pas dans le radar. La vérifier en changeant de chariot ou d'appareil.
+- Distance écrite = plafond − pose, par pas de 0,1 m, 25 m au plus. Zone 20 m et sensibilité 10 proposées d'office.
+- Débit : 125 kbit/s par défaut. Le boîtier n'a pas d'écoute seule : « Auto » essaie plusieurs débits et peut perturber le bus.
+- Rien n'est écrit sans confirmation. La réponse du radar est comparée au réglage demandé.
+
+## Protocole
+- Service 0xFFE0, écriture 0xFFE9, réception par notification.
+- `14 05 01 03` cadence ; `12 23 06 00 00 débit(4)` ; `12 24 0B banc 01 01 id(4) masque(4)` filtre ; `12 27 01 01` ouvre le CAN.
+- Trame CAN : `24 01 info id(4) données(8)`. Filtres : 0x400-0x4FF et 0x711.
+- Radar : état 0x4EA ou 0x711 (octet 4, bits 0-1 : 1 intérieur, 2 extérieur) ; 0x403 `DD` lecture, `CC 00 zone distance×10 sensibilité 00 débit 00` écriture ; réponse 0x404.
+
+## Fichiers
+`src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app se met à jour seule à l'ouverture, jamais pendant une liaison, et s'ouvre sans réseau après la première visite.
+
+## Historique
+1.0 — Première version. Testée avec un boîtier et un radar virtuels ; à vérifier avec le vrai boîtier.
