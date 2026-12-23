@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 1.5 — 23/12/2026
+Version 1.6 — 23/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -31,6 +31,8 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app se met à jour seule à l'ouverture, jamais pendant une liaison, et s'ouvre sans réseau après la première visite.
 
 ## Historique
+1.6 (23/12/2026) — Ondes du radar dessinées sur le toit : vertes si un plafond est détecté, grises sinon, absentes sans mesure.
+Mât à hauteur du toit.
 1.5 (23/12/2026) — Plafond réglé : au moins 2 m au-dessus du radar.
 1.4 (23/12/2026) — Valeurs et poignées sur le dessin, règle plus grande, chariot simplifié. Premier essai réussi avec le vrai boîtier (version 1.3).
 1.3 (23/12/2026) — Filtre sur le service Bluetooth seul, plus sur le nom.
