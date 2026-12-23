@@ -360,13 +360,13 @@ function lost(dev) {                                                     // mach
 }
 function hang() { box.user = true; box.gen++; box.tx = null; try { box.dev && box.dev.gatt.connected && box.dev.gatt.disconnect(); } catch { } }
 function fail(t) { linkTxt = t; }
-// liste limitée au service 0xFFE0 annoncé par le boîtier ; pas de filtre sur le nom, il est modifiable
+// liste limitée aux services annoncés par les modules série Bluetooth (le vrai boîtier n'annonce pas 0xFFE0, constaté le 23/12) ; pas de filtre sur le nom, il est modifiable
 async function connect(all) {
   if (busy) return;
   if (!navigator.bluetooth) { msg('Bluetooth indisponible', 'Ouvre cette page dans Chrome, avec le Bluetooth activé.'); return; }
   let dev = box.dev;
   if (!dev || linkTxt) {                                                 // premier choix, ou échec avec le précédent : la liste s'ouvre
-    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: SVC } : { filters: [{ services: [uu('ffe0')] }], optionalServices: SVC }); }
+    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: SVC } : { filters: SVC.map(s => ({ services: [s] })), optionalServices: SVC }); }
     catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'AbortError') msg('Bluetooth', e.message); else if (!all) msg('Boîtier absent de la liste ?', 'Vérifie qu\'il est alimenté et libre. Sinon, cherche-le parmi tous les appareils.', true); return; }
   }
   box.user = false; await link(dev);
