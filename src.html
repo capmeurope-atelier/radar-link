@@ -84,7 +84,7 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet .seg button{font-size:14.5px}#sens{gap:1px}#sens button{height:42px}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">2.1</small></h2><p id="boxName"></p>
+<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">2.2</small></h2><p id="boxName"></p>
   <div class="opt"><div>Débit du bus<small>radar d'origine : 125</small></div><div class="seg" id="rate"></div></div>
   <div class="opt" data-ok><div>Zone<small>conseillé : 20 m</small></div><div class="seg" id="zone"></div></div>
   <div class="opt" data-ok><div>Sensibilité<small>la plus sensible : 10</small></div><div class="seg" id="sens"></div></div>
@@ -361,14 +361,16 @@ function lost(dev) {                                                     // mach
 }
 function hang() { box.user = true; box.gen++; box.tx = null; try { box.dev && box.dev.gatt.connected && box.dev.gatt.disconnect(); } catch { } }
 function fail(t) { linkTxt = t; }
-// liste limitée aux services annoncés par les modules série Bluetooth (le vrai boîtier n'annonce pas 0xFFE0, constaté le 23/12) ; pas de filtre sur le nom, il est modifiable
+// liste limitée au type de boîtier, sans jamais regarder le nom, modifiable : marque du fabricant dans l'annonce radio (« systech » ou
+// « nations », comme l'app d'origine), ou service de module série. Les 2 premières lettres occupent le code fabricant, sans tenir compte des majuscules
+const MARK = ['SYSTECH', 'NATIONS'].flatMap(w => [0, 0x20].flatMap(a => [0, 0x20].map(b => ({ manufacturerData: [{ companyIdentifier: w.charCodeAt(0) + a | w.charCodeAt(1) + b << 8, dataPrefix: new Uint8Array([...w.slice(2)].map(c => c.charCodeAt(0))), mask: new Uint8Array(w.length - 2).fill(0xDF) }] }))));
 async function connect(all) {
   if (busy) return;
   if (!navigator.bluetooth) { msg('Bluetooth indisponible', 'Ouvre cette page dans Chrome, avec le Bluetooth activé.'); return; }
   let dev = box.dev;
   if (!dev || linkTxt) {                                                 // premier choix, ou échec avec le précédent : la liste s'ouvre
     busy = true; draw(); const t0 = performance.now();                   // une seule demande à la fois : un second appui annulerait la liste
-    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: [...new Set([...SVC, ...WIDE])], optionalManufacturerData: Array.from({ length: 65536 }, (_, i) => i) } : { filters: SVC.map(s => ({ services: [s] })), optionalServices: SVC }); }
+    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: [...new Set([...SVC, ...WIDE])], optionalManufacturerData: Array.from({ length: 65536 }, (_, i) => i) } : { filters: [...MARK, ...SVC.map(s => ({ services: [s] }))], optionalServices: SVC }); }
     catch (e) { busy = false; draw(); await why(e, performance.now() - t0, all); return; }
     if (all) sig = await sniff(dev);
     busy = false;
@@ -380,7 +382,7 @@ async function connect(all) {
 const WIDE = [0xFF00, 0xFE00, 0x1800].flatMap(b => Array.from({ length: 256 }, (_, i) => uu((b + i).toString(16).padStart(4, '0'))));
 let sig = '';
 async function sniff(dev) {
-  const hex = v => [...new Uint8Array(v.buffer, v.byteOffset, v.byteLength)].map(x => x.toString(16).padStart(2, '0')).join(' '), short = u => /^0000(....)-0000-1000-8000-00805f9b34fb$/.exec(u)?.[1].toUpperCase() || u;
+  const hex = v => [...new Uint8Array(v.buffer, v.byteOffset, v.byteLength)].map(x => x.toString(16).padStart(2, '0')).join(' ') + '  « ' + String.fromCharCode(...[...new Uint8Array(v.buffer, v.byteOffset, v.byteLength)].map(x => x > 31 && x < 127 ? x : 46)) + ' »', short = u => /^0000(....)-0000-1000-8000-00805f9b34fb$/.exec(u)?.[1].toUpperCase() || u;
   const L = new Set(); let n = 0;
   if (!dev.watchAdvertisements) return 'Lecture impossible avec ce navigateur';
   const on = e => { n++; for (const u of e.uuids || []) L.add('service ' + short(u)); for (const [k, v] of e.manufacturerData || []) L.add('fabricant ' + k.toString(16).padStart(4, '0').toUpperCase() + ' : ' + hex(v)); for (const [k, v] of e.serviceData || []) L.add('données ' + short(k) + ' : ' + hex(v)); if (e.appearance) L.add('apparence ' + e.appearance); if (e.txPower != null) L.add('puissance ' + e.txPower); };
