@@ -83,17 +83,19 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right}
 .opt{display:grid;gap:7px}.opt>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15px}.opt small{color:var(--mute);font-size:13px;text-align:right}
 .sheet #boxName{margin-top:-10px;font-size:14px}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
+.sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}
 .sheet .seg button{font-size:14.5px}#sens{gap:1px}#sens button{height:42px}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">2.2</small></h2><p id="boxName"></p>
+<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">3.0</small></h2><p id="boxName"></p>
   <div class="opt"><div>Débit du bus<small>radar d'origine : 125</small></div><div class="seg" id="rate"></div></div>
   <div class="opt" data-ok><div>Zone<small>conseillé : 20 m</small></div><div class="seg" id="zone"></div></div>
   <div class="opt" data-ok><div>Sensibilité<small>la plus sensible : 10</small></div><div class="seg" id="sens"></div></div>
   <div class="opt"><div>Son quand l'état change</div><div class="seg" id="son"></div></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
+<div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button><button class="big alt" data-close>Annuler</button></div></div>
 <div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
-<div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><p id="mErr" style="font-size:13px;-webkit-user-select:text;user-select:text"></p><button class="big" id="mAll">Tous les appareils</button><button class="big alt" data-close>Fermer</button></div></div>
+<div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><button class="big" id="mAll">Tous les appareils</button><button class="big alt" data-close>Fermer</button></div></div>
 </div>
 
 <script>
@@ -301,7 +303,7 @@ function onCan(id, d) {
   if (id === 0x4EA || id === 0x711) { st.t = performance.now(); st.mode = d[4] & 3; }
   else if (id === 0x404 && waitP) { const f = waitP; waitP = null; f({ zone: d[0] & 3, dist: d[1] / 10, sens: d[2], baud: d[3] }); }
 }
-const limit = (p, ms) => Promise.race([p, new Promise((_, ko) => setTimeout(() => ko(new Error('Boîtier muet')), ms))]);
+const limit = (p, ms) => Promise.race([p, new Promise((_, ko) => setTimeout(() => ko(new Error('Boîtier sans réponse')), ms))]);
 async function send(b) {
   box.q.push(b); if (box.busy) return; box.busy = true; const gen = box.gen;
   try {
@@ -344,12 +346,12 @@ async function link(dev, again) {
     await gatt(dev);
     const L = again && box.kb ? [box.kb] : rate ? [rate] : [...new Set([store.get('kb', 125), 125, 250, 500, 1000])]; let kb = 0;
     for (const k of L) if (!box.user && await bus(k)) { kb = k; break; }
-    if (!kb) throw new Error(rate ? `Aucun radar à ${rate} kbit/s` : 'Aucun radar');
-    const p = await ask([0xDD, 0, 0, 0, 0, 0, 0, 0]); if (!p) throw new Error('Radar : pas de réponse');
+    if (!kb) throw new Error('Aucun radar');
+    const p = await ask([0xDD, 0, 0, 0, 0, 0, 0, 0]); if (!p) throw new Error('Radar sans réponse');
     box.kb = kb; store.set('kb', kb); linkTxt = ''; wake();
     const pend = again && ok && changed().length ? { edit: { ...edit }, mast } : null; load(p, true);
     if (pend) { edit = { ...pend.edit, baud: p.baud }; mast = pend.mast; draw(); }         // liaison revenue : le réglage en cours est gardé
-  } catch (e) { if (!box.user) { fail(e.message); if (!again) hang(); } if (again) throw e; }
+  } catch (e) { if (!box.user) { fail(/^(Boîtier|Pas un|Aucun|Radar) /.test(e.message) ? e.message : 'Boîtier perdu'); if (!again) hang(); } if (again) throw e; }
   finally { box.linking = false; busy = false; draw(); status(); }
 }
 function lost(dev) {                                                     // machine éteinte = boîtier sans courant : on ne renonce jamais
@@ -366,6 +368,49 @@ function fail(t) { linkTxt = t; }
 // liste limitée au type de boîtier, sans jamais regarder le nom, modifiable : marque du fabricant dans l'annonce radio (« systech » ou
 // « nations », comme l'app d'origine), ou service de module série. Les 2 premières lettres occupent le code fabricant, sans tenir compte des majuscules
 const MARK = ['SYSTECH', 'NATIONS'].flatMap(w => [0, 0x20].flatMap(a => [0, 0x20].map(b => ({ manufacturerData: [{ companyIdentifier: w.charCodeAt(0) + a | w.charCodeAt(1) + b << 8, dataPrefix: new Uint8Array([...w.slice(2)].map(c => c.charCodeAt(0))), mask: new Uint8Array(w.length - 2).fill(0xDF) }] }))));
+// ================= app Android : même code, Bluetooth fourni par l'app (objet RLN) et liste dessinée ici =================
+const NAT = window.RLN, OWN = 'User cancelled the requestDevice() chooser.';
+if (NAT) {
+  const P = new Map(), esc = t => t.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';'), hexB = h => new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16))); let seq = 0;
+  const call = (op, ...a) => new Promise((y, k) => { const id = ++seq; P.set(id, [y, k]); NAT.call(id, op, JSON.stringify(a)); });
+  // annonce radio : suite de champs [longueur, type, données] ; le nom (types 8 et 9) n'est jamais regardé
+  const fields = h => { const b = hexB(h), F = []; for (let i = 0; i + 1 < b.length && b[i];) { F.push([b[i + 1], b.slice(i + 2, i + 1 + b[i])]); i += 1 + b[i]; } return F; }, asc = b => String.fromCharCode(...b.map(x => x > 31 && x < 127 ? x : 46));
+  const uuids = F => F.flatMap(([t, b]) => t === 2 || t === 3 ? Array.from({ length: b.length >> 1 }, (_, i) => uu((b[2 * i] | b[2 * i + 1] << 8).toString(16).padStart(4, '0'))) : t === 6 || t === 7 ? Array.from({ length: b.length >> 4 }, (_, i) => [...b.slice(16 * i, 16 * i + 16)].reverse().map(x => x.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')) : []);
+  const kin = F => F.some(([t, b]) => t !== 8 && t !== 9 && /systech|nations/i.test(asc(b))) || uuids(F).some(u => SVC.includes(u));
+  const print = d => ['nom ' + (d.name || '—'), ...d.F.map(([t, b]) => t.toString(16).padStart(2, '0').toUpperCase() + ' : ' + [...b].map(x => x.toString(16).padStart(2, '0')).join(' ') + '  « ' + asc(b) + ' »')].join('\n');
+  let S = new Map(), rest = false, pick = null, cur = null, tick0 = 0, held = false;
+  const bars = r => { const n = r >= -60 ? 4 : r >= -72 ? 3 : r >= -84 ? 2 : 1; return '<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">' + [0, 1, 2, 3].map(i => `<rect x="${i * 5.2}" y="${12 - i * 4}" width="3.6" height="${4 + i * 4}" rx="1" fill="${i < n ? '#16181c' : '#d3d6db'}"/>`).join('') + '</svg>'; };
+  const list = () => {
+    if (held) return;                                                     // doigt posé : la liste ne bouge pas, l'appui n'est pas perdu
+    const L = [...S.values()], own = L.filter(d => d.kin), oth = L.filter(d => !d.kin && d.name), best = Math.max(...own.map(d => d.rssi)), V = rest ? [...own, ...oth] : own;
+    $('bxS').textContent = 'Recherche…'; $('bxL').innerHTML = V.map(d => `<button class="bx" data-a="${d.id}"><span><b>${esc(d.name || 'Boîtier CAN')}</b><small>${d.kin ? own.length > 1 && d.rssi === best ? 'Le plus proche' : 'Boîtier CAN' : 'Autre appareil'}</small></span>${bars(d.rssi)}</button>`).join('') || `<p>${performance.now() - tick0 < 5000 ? 'Allume le contact du chariot.' : 'Aucun boîtier reconnu. Vérifie qu\'il est alimenté et libre.'}</p>`;
+    $('bxO').hidden = rest || own.length > 0 || performance.now() - tick0 < 5000;
+  };
+  const end = (dev, err) => { const p = pick; if (!p) return; pick = null; clearInterval(p.t); call('stop').catch(() => {}); shut(); dev ? p.y(dev) : p.k(Object.assign(new Error(err || OWN), { name: 'NotFoundError' })); };
+  class Dev extends EventTarget {
+    constructor(d) {
+      super(); this.id = d.id; this.name = d.name; this.ch = []; this.sig = d.kin ? '' : print(d); const me = this;
+      this.gatt = { connected: false,
+        async connect() { cur = me; await call('connect', me.id); me.gatt.connected = true; return me.gatt; },
+        disconnect() { me.gatt.connected = false; call('disconnect').catch(() => {}); },
+        async getPrimaryServices() { me.ch = []; return (await call('discover')).map(s => { const K = s.c.map(c => { const o = new EventTarget(); Object.assign(o, { uuid: c.u, value: null, properties: { notify: !!(c.p & 16), indicate: !!(c.p & 32), write: !!(c.p & 8), writeWithoutResponse: !!(c.p & 4) }, startNotifications: () => call('notify', c.i), writeValue: u => call('write', c.i, hx(u), !!(c.p & 8)), writeValueWithoutResponse: u => call('write', c.i, hx(u), !(c.p & 4)) }); me.ch[c.i] = o; return o; }); return { uuid: s.u, getCharacteristics: async () => K }; }); } };
+    }
+  }
+  const hx = u => [...u].map(x => x.toString(16).padStart(2, '0')).join('');
+  window.rln = {
+    done(id, e, v) { const p = P.get(id); if (p) { P.delete(id); e ? p[1](new Error(e)) : p[0](v); } },
+    seen(id, name, rssi, h) { let d = S.get(id); if (!d) S.set(id, d = { id, name: '', rssi, F: [], kin: false }); d.rssi = Math.round(d.rssi * .7 + rssi * .3); if (name) d.name = name; const F = fields(h); if (F.length >= d.F.length) d.F = F; d.kin = d.kin || kin(F); },
+    val(i, h) { const c = cur && cur.ch[i]; if (c) { c.value = new DataView(hexB(h).buffer); c.dispatchEvent(new Event('characteristicvaluechanged')); } },
+    gone() { const d = cur; if (d && d.gatt.connected) { d.gatt.connected = false; d.dispatchEvent(new Event('gattserverdisconnected')); } },
+    back() { if (pick) { end(); return true; } if (document.querySelector('.veil.on')) { shut(); return true; } return false; },
+  };
+  Object.defineProperty(navigator, 'bluetooth', { value: { getDevices: async () => [], getAvailability: async () => true, requestDevice: () => new Promise((y, k) => { S = new Map(); rest = false; tick0 = performance.now(); pick = { y, k, t: setInterval(list, 400) }; list(); shut(); open('vBox'); call('scan').catch(e => end(null, e.message)); }) } });
+  Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { call('awake', true).catch(() => {}); return { release: async () => { call('awake', false).catch(() => {}); } }; } } });
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: t => call('copy', t) } });
+  $('bxL').addEventListener('pointerdown', () => { held = true; }); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => setTimeout(() => { held = false; }, 60));
+  $('vBox').addEventListener('click', e => { const b = e.target.closest('.bx'); if (b) end(new Dev(S.get(b.dataset.a))); else if (e.target.closest('#bxO')) { rest = true; list(); } else if (e.target.matches('[data-close],.veil')) end(); });
+}
+
 async function connect(all) {
   if (busy) return;
   if (!navigator.bluetooth) { msg('Bluetooth indisponible', 'Ouvre cette page dans Chrome, avec le Bluetooth activé.'); return; }
@@ -373,8 +418,8 @@ async function connect(all) {
   if (!dev || linkTxt) {                                                 // premier choix, ou échec avec le précédent : la liste s'ouvre
     busy = true; draw(); const t0 = performance.now();                   // une seule demande à la fois : un second appui annulerait la liste
     try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: [...new Set([...SVC, ...WIDE])], optionalManufacturerData: Array.from({ length: 65536 }, (_, i) => i) } : { filters: [...MARK, ...SVC.map(s => ({ services: [s] }))], optionalServices: SVC }); }
-    catch (e) { busy = false; draw(); await why(e, performance.now() - t0, all); return; }
-    if (all) sig = await sniff(dev);
+    catch (e) { busy = false; draw(); if (NAT) { if (e.message !== OWN) msg(...HELP[/coupé|téléphone$/.test(e.message) ? /localisation/.test(e.message) ? 'loc' : 'bt' : /refusée/.test(e.message) ? 'ok' : 'no']); return; } await why(e, performance.now() - t0, all); return; }
+    if (NAT) sig = dev.sig; else if (all) sig = await sniff(dev);
     busy = false;
   }
   box.user = false; await link(dev);
@@ -389,16 +434,18 @@ async function sniff(dev) {
   if (!dev.watchAdvertisements) return 'Lecture impossible avec ce navigateur';
   const on = e => { n++; for (const u of e.uuids || []) L.add('service ' + short(u)); for (const [k, v] of e.manufacturerData || []) L.add('fabricant ' + k.toString(16).padStart(4, '0').toUpperCase() + ' : ' + hex(v)); for (const [k, v] of e.serviceData || []) L.add('données ' + short(k) + ' : ' + hex(v)); if (e.appearance) L.add('apparence ' + e.appearance); if (e.txPower != null) L.add('puissance ' + e.txPower); };
   const ac = new AbortController(); dev.addEventListener('advertisementreceived', on);
-  try { await dev.watchAdvertisements({ signal: ac.signal }); await sleep(4000); } catch (e) { L.add('erreur ' + e.message); }
+  try { await dev.watchAdvertisements({ signal: ac.signal }); await sleep(4000); } catch (e) { L.add('lecture impossible'); }
   ac.abort(); dev.removeEventListener('advertisementreceived', on);
   return ['nom ' + (dev.name || '—'), 'annonces ' + n, ...L].join('\n');
 }
-// pas de boîtier choisi : liste fermée par l'utilisateur, ou liste que le téléphone n'a pas ouverte (l'erreur exacte est affichée)
+// messages en langage simple, jamais le texte brut du système
+const HELP = { bt: ['Bluetooth coupé', 'Active le Bluetooth, puis réessaie.'], loc: ['Localisation coupée', 'Active la localisation, puis réessaie.'], ok: ['Autorisation manquante', 'Autorise « Appareils à proximité » pour Radar Link, puis réessaie.'.replace('« ', '«\u00a0').replace(' »', '\u00a0»')], no: ['Recherche impossible', 'Coupe et réactive le Bluetooth, puis réessaie.'] };
+// pas de boîtier choisi : liste fermée par l'utilisateur, ou liste que le téléphone n'a pas ouverte 
 async function why(e, ms, all) {
   const t = e.message || e.name, on = await Promise.resolve().then(() => navigator.bluetooth.getAvailability()).catch(() => null);
-  if (on === false || /adapter/i.test(t)) msg('Bluetooth coupé', 'Active le Bluetooth du téléphone, puis réessaie.', false, t);
-  else if (/permission|denied|blocked|disabled/i.test(t)) msg('Bluetooth non autorisé', 'Paramètres du téléphone → Applications → Chrome → Autorisations : autorise «\u00a0Appareils à proximité\u00a0» («\u00a0Position\u00a0» avant Android 12). Puis réessaie.', false, t);
-  else if (ms < 1500 || !/cancel/i.test(t)) msg('La liste ne s\'est pas ouverte', 'Vérifie que le Bluetooth et la localisation sont activés, et que Chrome a l\'autorisation «\u00a0Appareils à proximité\u00a0». Puis réessaie.', true, t);
+  if (on === false || /adapter/i.test(t)) msg('Bluetooth coupé', 'Active le Bluetooth du téléphone, puis réessaie.');
+  else if (/permission|denied|blocked|disabled/i.test(t)) msg('Bluetooth non autorisé', 'Paramètres du téléphone → Applications → Chrome → Autorisations : autorise «\u00a0Appareils à proximité\u00a0» («\u00a0Position\u00a0» avant Android 12). Puis réessaie.');
+  else if (ms < 1500 || !/cancel/i.test(t)) msg('La liste ne s\'est pas ouverte', 'Vérifie que le Bluetooth et la localisation sont activés, et que Chrome a l\'autorisation «\u00a0Appareils à proximité\u00a0». Puis réessaie.', true);
   else if (!all) msg('Boîtier absent de la liste ?', 'Vérifie qu\'il est alimenté et libre. Sinon, cherche-le parmi tous les appareils.', true);
 }
 // aucun boîtier n'est retenu : l'autorisation donnée par le navigateur est rendue aussi, la liste s'ouvre à chaque connexion
@@ -410,7 +457,7 @@ function drop() { hang(); box.dev = null; forget(); box.wait = false; ok = false
 $('off').addEventListener('click', () => { shut(); drop(); });
 $('sigC').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('sigT').textContent); $('sigC').textContent = 'Copié ✓'; setTimeout(() => { $('sigC').textContent = 'Copier'; }, 1500); } catch { } });
 $('mAll').addEventListener('click', () => { shut(); box.dev = null; connect(true); });
-function msg(t, p, all, err) { shut(); $('mErr').textContent = err ? 'Détail : ' + err : ''; $('mErr').hidden = !err; $('mAll').hidden = !all; $('mT').textContent = t; $('mP').textContent = p; open('vMsg'); }
+function msg(t, p, all) { shut(); $('mAll').hidden = !all; $('mT').textContent = t; $('mP').textContent = p; open('vMsg'); }
 
 async function write() {
   if (!ok || busy || !box.tx) return; busy = true; draw(); const want = { ...edit };
@@ -431,10 +478,13 @@ let lock = null;                                                         // écr
 async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch { } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
-// mise à jour : version en ligne relue à l'ouverture et au retour sur l'app ; jamais de rechargement pendant une liaison
-{ const cur = '4a65627066', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
-  chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
+// l'app s'ouvre depuis le téléphone ; une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos
+const VER = 'dcfe5ab63d';
+{ const sw = navigator.serviceWorker; if (sw && !window.RLN) {      // dans l'app Android, c'est l'app qui s'en charge
+  let had = !!sw.controller, fresh = false;
+  const chk = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}), go = () => { if (fresh && !ok && !busy && !document.querySelector('.veil.on')) location.reload(); };
+  sw.addEventListener('controllerchange', () => { if (had) { fresh = true; go(); } had = true; });
+  chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { chk(); go(); } }); } }
 function boot() {
 
   R = goal(); draw(); tick(); forget(); setInterval(tick, 250);

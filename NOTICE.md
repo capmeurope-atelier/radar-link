@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 2.2 — 23/12/2026
+Version 3.0 — 23/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -27,10 +27,18 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 - Trame CAN : `24 01 info id(4) données(8)`. Filtres : 0x400-0x4FF et 0x711.
 - Radar : état 0x4EA ou 0x711 (octet 4, bits 0-1 : 1 intérieur, 2 extérieur) ; 0x403 `DD` lecture, `CC 00 zone distance×10 sensibilité 00 débit 00` écriture ; réponse 0x404.
 
+## App Android
+- Installation : page `installer/` (QR code). Android 8 et plus. Autorisation « Appareils à proximité » (« Position » et localisation activée avant Android 12).
+- Même page que la version web, embarquée : ouverture immédiate, sans réseau. Le Bluetooth passe par l'app (objet `RLN`), la liste des boîtiers est dessinée par la page.
+- Reconnaissance du boîtier : « systech » ou « nations » dans l'annonce radio, hors champs du nom (types 08 et 09), ou service de module série. Sinon « Voir les autres appareils », puis « Signature du boîtier ».
+- Mise à jour : la page est téléchargée en arrière-plan, contrôlée (`sha` de version.json) et utilisée à l'ouverture suivante. Réinstaller seulement si la partie Bluetooth de l'app change (`native`).
+
 ## Fichiers
-`src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app se met à jour seule à l'ouverture, jamais pendant une liaison, et s'ouvre sans réseau après la première visite.
+`src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app s'ouvre depuis le téléphone, sans attendre le réseau. Une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos, jamais pendant une liaison.
 
 ## Historique
+3.0 (23/12/2026) — App Android : liste des boîtiers propre à l'app, ouverture immédiate. Testée avec un boîtier virtuel ; à vérifier sur un vrai téléphone.
+2.3 (23/12/2026) — Ouverture sans attendre le réseau (l'icône pouvait rester affichée 20 s).
 2.2 (23/12/2026) — Filtre sur la marque du fabricant dans l'annonce radio, relevée dans l'app d'origine, sans le nom. À confirmer avec la signature du vrai boîtier.
 2.1 (23/12/2026) — « Tous les appareils » lit l'annonce radio du boîtier choisi pendant 4 s et l'affiche (« Signature du boîtier », bouton Copier), pour établir un filtre sans le nom.
 2.0 (23/12/2026) — L'app ne retient plus aucun boîtier et ne se connecte plus seule à l'ouverture.
