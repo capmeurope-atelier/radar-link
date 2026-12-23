@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 1.1 — 23/12/2026
+Version 1.2 — 23/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -8,6 +8,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 ## Utilisation
 - Android : Chrome. iPhone : app Bluefy (Safari ne donne pas accès au Bluetooth).
 - « Se connecter » : choisir le boîtier dans la liste. Régler, puis « Appliquer » et confirmer.
+- La liste ne montre que les boîtiers CAN (service 0xFFE0 annoncé, ou même nom que le dernier relié). Absent ? Fermer la liste, puis « Tous les appareils ».
 - Android : le dernier boîtier peut se reconnecter seul à l'ouverture, si le navigateur a gardé l'autorisation.
 - Boîtier perdu : nouvel essai après 0,8 s, puis toutes les 4 s. Le réglage en cours est gardé.
 - État en haut à droite ; le toucher ouvre les réglages avancés (débit, zone, sensibilité, son, déconnexion).
@@ -28,5 +29,6 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app se met à jour seule à l'ouverture, jamais pendant une liaison, et s'ouvre sans réseau après la première visite.
 
 ## Historique
+1.2 (23/12/2026) — Liste Bluetooth filtrée.
 1.1 (23/12/2026) — Simulation retirée : l'app ne montre que le vrai radar.
 1.0 (23/12/2026) — Première version. Testée avec un boîtier et un radar virtuels ; à vérifier avec le vrai boîtier.

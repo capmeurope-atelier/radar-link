@@ -102,7 +102,7 @@ h1 svg{width:20px;height:17.4px;flex:none}
   <div class="opt" data-ok><div>Sensibilité<small>la plus sensible : 10</small></div><div class="seg" id="sens"></div></div>
   <div class="opt"><div>Son quand l'état change</div><div class="seg" id="son"></div></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
-<div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><button class="big" data-close>Fermer</button></div></div>
+<div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><button class="big" id="mAll">Tous les appareils</button><button class="big alt" data-close>Fermer</button></div></div>
 </div>
 
 <script>
@@ -242,7 +242,7 @@ $('undo').addEventListener('click', () => { mast = start.mast; store.set('pose',
 // ---------- appliquer ----------
 const open = id => $(id).classList.add('on'), shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
 $('apply').addEventListener('click', () => {
-  if (!ok) { connect(); return; }
+  if (!ok) { connect(false); return; }
   const n = { mast: 'Pose du radar', dist: 'Plafond', zone: 'Zone', sens: 'Sensibilité' }, t = { mast: (p, h) => fm(h), dist: (p, h) => fm(p.dist + h), zone: p => ZONES[p.zone], sens: p => p.sens };
   $('kv').innerHTML = changed().map(k => `<span>${n[k]}</span><b>${t[k](radar.p, start.mast)} → ${t[k](edit, mast)}</b>`).join(''); open('vAsk');
 });
@@ -345,7 +345,7 @@ async function link(dev, again) {
   if (box.linking) return; box.linking = true; box.dev = dev; busy = true; if (!again) fail(''); draw();
   try {
     if (!dev._rl) { dev._rl = true; dev.addEventListener('gattserverdisconnected', () => { if (box.dev === dev && !box.user) lost(dev); }); }
-    await gatt(dev); store.set('box', dev.id);
+    await gatt(dev); store.set('box', dev.id); if (dev.name) store.set('kin', kin(dev.name));      // c'est bien un boîtier CAN : son nom sert de filtre
     const L = again && box.kb ? [box.kb] : rate ? [rate] : [...new Set([store.get('kb', 125), 125, 250, 500, 1000])]; let kb = 0;
     for (const k of L) if (!box.user && await bus(k)) { kb = k; break; }
     if (!kb) throw new Error(rate ? `Aucun radar à ${rate} kbit/s` : 'Aucun radar');
@@ -367,13 +367,15 @@ function lost(dev) {                                                     // mach
 }
 function hang() { box.user = true; box.gen++; box.tx = null; try { box.dev && box.dev.gatt.connected && box.dev.gatt.disconnect(); } catch { } }
 function fail(t) { linkTxt = t; }
-async function connect() {
+// liste limitée aux boîtiers CAN : service 0xFFE0 annoncé, ou même nom que celui déjà relié (sans son numéro de série)
+const kin = n => { const k = n.replace(/[\s_:-]*[0-9A-F]{4,}$/i, ''); return k.length > 2 ? k : n; };
+async function connect(all) {
   if (busy) return;
   if (!navigator.bluetooth) { msg('Bluetooth indisponible', /iPhone|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform) ? 'Sur iPhone, ouvre cette page dans l\'app Bluefy, comme pour la console.' : 'Ouvre cette page dans Chrome, Bluetooth activé.'); return; }
   let dev = box.dev;
   if (!dev || linkTxt) {                                                 // premier choix, ou échec avec le précédent : la liste s'ouvre
-    try { dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SVC }); }
-    catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'AbortError') msg('Bluetooth', e.message); return; }
+    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: SVC } : { filters: [{ services: [uu('ffe0')] }, ...(store.get('kin', '') ? [{ namePrefix: store.get('kin', '') }] : [])], optionalServices: SVC }); }
+    catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'AbortError') msg('Bluetooth', e.message); else if (!all) msg('Boîtier absent de la liste ?', 'Vérifie qu\'il est alimenté et libre. Sinon, affiche tous les appareils : une fois relié, ce type de boîtier sera reconnu.', true); return; }
   }
   box.user = false; await link(dev);
 }
@@ -392,7 +394,8 @@ async function auto() {                                                  // boî
 function drop() { hang(); box.wait = false; ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose('pose', pose('mast', 2.2)); note = ''; draw(); }
 
 $('off').addEventListener('click', () => { shut(); drop(); });
-function msg(t, p) { shut(); $('mT').textContent = t; $('mP').textContent = p; open('vMsg'); }
+$('mAll').addEventListener('click', () => { shut(); box.dev = null; connect(true); });
+function msg(t, p, all) { shut(); $('mAll').hidden = !all; $('mT').textContent = t; $('mP').textContent = p; open('vMsg'); }
 
 async function write() {
   if (!ok || busy || !box.tx) return; busy = true; draw(); const want = { ...edit };
@@ -414,7 +417,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // mise à jour : version en ligne relue à l'ouverture et au retour sur l'app ; jamais de rechargement pendant une liaison
-{ const cur = '99e30f0a16', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
+{ const cur = 'd5d5f6b693', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
 function boot() {
