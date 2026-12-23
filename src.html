@@ -343,7 +343,7 @@ async function link(dev, again) {
   if (box.linking) return; box.linking = true; box.dev = dev; busy = true; if (!again) fail(''); draw();
   try {
     if (!dev._rl) { dev._rl = true; dev.addEventListener('gattserverdisconnected', () => { if (box.dev === dev && !box.user) lost(dev); }); }
-    await gatt(dev); store.set('box', dev.id); if (dev.name) store.set('kin', kin(dev.name));      // c'est bien un boîtier CAN : son nom sert de filtre
+    await gatt(dev); store.set('box', dev.id);
     const L = again && box.kb ? [box.kb] : rate ? [rate] : [...new Set([store.get('kb', 125), 125, 250, 500, 1000])]; let kb = 0;
     for (const k of L) if (!box.user && await bus(k)) { kb = k; break; }
     if (!kb) throw new Error(rate ? `Aucun radar à ${rate} kbit/s` : 'Aucun radar');
@@ -365,15 +365,14 @@ function lost(dev) {                                                     // mach
 }
 function hang() { box.user = true; box.gen++; box.tx = null; try { box.dev && box.dev.gatt.connected && box.dev.gatt.disconnect(); } catch { } }
 function fail(t) { linkTxt = t; }
-// liste limitée aux boîtiers CAN : service 0xFFE0 annoncé, ou même nom que celui déjà relié (sans son numéro de série)
-const kin = n => { const k = n.replace(/[\s_:-]*[0-9A-F]{4,}$/i, ''); return k.length > 2 ? k : n; };
+// liste limitée au service 0xFFE0 annoncé par le boîtier ; pas de filtre sur le nom, il est modifiable
 async function connect(all) {
   if (busy) return;
-  if (!navigator.bluetooth) { msg('Bluetooth indisponible', /iPhone|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform) ? 'Sur iPhone, ouvre cette page dans l\'app Bluefy, comme pour la console.' : 'Ouvre cette page dans Chrome, Bluetooth activé.'); return; }
+  if (!navigator.bluetooth) { msg('Bluetooth indisponible', 'Ouvre cette page dans Chrome, avec le Bluetooth activé.'); return; }
   let dev = box.dev;
   if (!dev || linkTxt) {                                                 // premier choix, ou échec avec le précédent : la liste s'ouvre
-    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: SVC } : { filters: [{ services: [uu('ffe0')] }, ...(store.get('kin', '') ? [{ namePrefix: store.get('kin', '') }] : [])], optionalServices: SVC }); }
-    catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'AbortError') msg('Bluetooth', e.message); else if (!all) msg('Boîtier absent de la liste ?', 'Vérifie qu\'il est alimenté et libre. Sinon, affiche tous les appareils : une fois relié, ce type de boîtier sera reconnu.', true); return; }
+    try { dev = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: SVC } : { filters: [{ services: [uu('ffe0')] }], optionalServices: SVC }); }
+    catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'AbortError') msg('Bluetooth', e.message); else if (!all) msg('Boîtier absent de la liste ?', 'Vérifie qu\'il est alimenté et libre. Sinon, cherche-le parmi tous les appareils.', true); return; }
   }
   box.user = false; await link(dev);
 }
