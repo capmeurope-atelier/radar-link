@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 1.4 — 23/12/2026
+Version 1.5 — 23/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -17,7 +17,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 - Dessin : glisser la poignée ronde (ou la ligne) du plafond, en bleu, ou du radar, en noir. Avance au demi-mètre.
 - Règle : la faire défiler pour ajuster au dixième ; toucher un trait l'amène au centre. Lever le doigt ne change pas la valeur.
 - Hauteur de pose : gardée dans le téléphone, pas dans le radar. La vérifier en changeant de chariot ou d'appareil.
-- Distance écrite = plafond − pose, par pas de 0,1 m, 25 m au plus. Zone 20 m et sensibilité 10 proposées d'office.
+- Distance écrite = plafond − pose, par pas de 0,1 m, de 2 à 25 m : le plafond réglé reste au moins 2 m au-dessus du radar, et la pose s'arrête 2 m sous le plafond. Radar déjà réglé plus bas : 2 m sont proposés, à appliquer. Zone 20 m et sensibilité 10 proposées d'office.
 - Débit : 125 kbit/s par défaut. Le boîtier n'a pas d'écoute seule : « Auto » essaie plusieurs débits et peut perturber le bus.
 - Rien n'est écrit sans confirmation. La réponse du radar est comparée au réglage demandé.
 
@@ -31,6 +31,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app se met à jour seule à l'ouverture, jamais pendant une liaison, et s'ouvre sans réseau après la première visite.
 
 ## Historique
+1.5 (23/12/2026) — Plafond réglé : au moins 2 m au-dessus du radar.
 1.4 (23/12/2026) — Valeurs et poignées sur le dessin, règle plus grande, chariot simplifié. Premier essai réussi avec le vrai boîtier (version 1.3).
 1.3 (23/12/2026) — Filtre sur le service Bluetooth seul, plus sur le nom.
 1.2 (23/12/2026) — Liste Bluetooth filtrée.

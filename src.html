@@ -111,14 +111,15 @@ let mast = pose('mast', 2.2), edit = { ...radar.p }, start = { ...edit, mast }, 
 // réglages lus dans le radar : la pose changée sans appliquer garde le plafond à sa hauteur, la distance est à récrire
 function load(p, preset) {
   const was = pose('mast', 2.2); mast = pose('pose', was); radar.p = { ...p }; start = { ...p, mast: was };
-  if (preset) { start.zone = 3; start.sens = 10; }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
-  edit = { ...start, dist: r1(clamp(p.dist + was - mast, 0, 25)) }; act = 'max'; ok = true; keep = null; note = ''; draw();
+  if (preset) { start.zone = 3; start.sens = 10; start.dist = Math.max(GAP, start.dist); }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
+  edit = { ...start, dist: r1(clamp(start.dist + was - mast, GAP, 25)) }; act = 'max'; ok = true; keep = null; note = ''; draw();
 }
 let live = null, busy = false, noteOk = true, note = '', sound = false, ac = null;
 const hist = [];
 const val = k => k === 'mast' ? mast : r1(edit.dist + mast);
-const lo = k => k === 'mast' ? 1 : mast;
-const hi = k => k === 'mast' ? ok ? Math.min(4, r1((keep ? keep.max : edit.dist + mast))) : 4 : r1(mast + 25);
+const GAP = 2;                                                           // le plafond réglé reste au moins 2 m au-dessus du radar
+const lo = k => k === 'mast' ? 1 : r1(mast + GAP);
+const hi = k => k === 'mast' ? ok ? Math.max(1, Math.min(4, r1((keep ? keep.max : edit.dist + mast) - GAP))) : 4 : r1(mast + 25);
 // le plafond se compare en hauteur depuis le sol : bouger la pose seule ne compte pas comme un changement de plafond
 const off = { mast: () => mast - start.mast, dist: () => edit.dist + mast - radar.p.dist - start.mast, zone: () => edit.zone - radar.p.zone, sens: () => edit.sens - radar.p.sens };
 const changed = () => !ok ? [] : Object.keys(off).filter(k => Math.abs(off[k]()) > .05);
@@ -130,7 +131,7 @@ function set(k, v) {
   v = r1(clamp(v, lo(k), hi(k))); if (v === val(k)) return false;
   if (k === 'mast') {                                                    // les hauteurs de plafond ne bougent pas, la distance est recalculée
     if (!keep) hold();
-    mast = v; edit.dist = r1(clamp(keep.max - mast, 0, 25)); store.set('pose', mast);
+    mast = v; edit.dist = r1(clamp(keep.max - mast, GAP, 25)); store.set('pose', mast);
   } else edit.dist = r1(v - mast);
   note = ''; try { navigator.vibrate && navigator.vibrate(Number.isInteger(v) ? 14 : 5); } catch { }
   draw(); return true;
@@ -393,7 +394,7 @@ async function write() {
   busy = false;
   if (!p) { say('Pas de confirmation', false); return; }
   const same = p.zone === want.zone && Math.abs(p.dist - want.dist) < .05 && p.sens === want.sens; radar.p = p;
-  if (same) done(); else { start = { ...p, mast: start.mast }; edit = { ...want }; say('Refusé par le radar', false); }
+  if (same) done(); else { start = { ...p, dist: Math.max(GAP, p.dist), mast: start.mast }; edit = { ...want }; say('Refusé par le radar', false); }
 }
 function done() { start = { ...edit, mast }; store.set('mast', mast); store.set('pose', mast); say('Appliqué ✓', true); }
 function say(t, good) { note = t; noteOk = good; draw(); }
