@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 1.9 — 23/12/2026
+Version 2.0 — 23/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -9,7 +9,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 - Téléphone Android, avec Chrome. Menu ⋮ → « Ajouter à l'écran d'accueil » pour l'installer. Autoriser les « appareils à proximité » (et la position avant Android 12).
 - « Se connecter » : choisir le boîtier dans la liste. Régler, puis « Appliquer » et confirmer.
 - La liste ne montre que les boîtiers CAN (un service de module série annoncé : FFE0, FFE5, FFF0, FFB0, FF00, FFD0, 18F0, AE30 ou FFC0 ; le nom n'est pas utilisé, il est modifiable). Absent ? Fermer la liste, puis « Tous les appareils ».
-- Android : le dernier boîtier peut se reconnecter seul à l'ouverture, si le navigateur a gardé l'autorisation.
+- Aucun boîtier n'est retenu : la liste s'ouvre à chaque connexion, et l'autorisation du navigateur est rendue à la déconnexion et à l'ouverture.
 - Boîtier perdu : nouvel essai après 0,8 s, puis toutes les 4 s. Le réglage en cours est gardé.
 - État en haut à droite ; le toucher ouvre les réglages avancés (débit, zone, sensibilité, son, déconnexion).
 
@@ -31,6 +31,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app se met à jour seule à l'ouverture, jamais pendant une liaison, et s'ouvre sans réseau après la première visite.
 
 ## Historique
+2.0 (23/12/2026) — L'app ne retient plus aucun boîtier et ne se connecte plus seule à l'ouverture.
 1.9 (23/12/2026) — Liste Bluetooth : une seule demande à la fois ; Bluetooth coupé, autorisation manquante et liste non ouverte sont distingués d'une liste fermée, avec le détail de l'erreur. Version affichée dans les réglages avancés.
 1.8 (23/12/2026) — Liste Bluetooth élargie : le vrai boîtier n'annonce pas le service 0xFFE0. À confirmer avec le boîtier.
 1.7 (23/12/2026) — Poignée du plafond : pas de 1 m. Tenue tout en haut, l'échelle continue de monter (elle se bloquait).

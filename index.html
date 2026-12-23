@@ -86,7 +86,7 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet .seg button{font-size:14.5px}#sens{gap:1px}#sens button{height:42px}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">1.9</small></h2><p id="boxName"></p>
+<div class="veil" id="vAdv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Réglages avancés"><h2 style="display:flex;justify-content:space-between;align-items:baseline">Réglages avancés<small style="font-size:13px;font-weight:400;color:var(--mute)">2.0</small></h2><p id="boxName"></p>
   <div class="opt"><div>Débit du bus<small>radar d'origine : 125</small></div><div class="seg" id="rate"></div></div>
   <div class="opt" data-ok><div>Zone<small>conseillé : 20 m</small></div><div class="seg" id="zone"></div></div>
   <div class="opt" data-ok><div>Sensibilité<small>la plus sensible : 10</small></div><div class="seg" id="sens"></div></div>
@@ -340,7 +340,7 @@ async function link(dev, again) {
   if (box.linking) return; box.linking = true; box.dev = dev; busy = true; if (!again) fail(''); draw();
   try {
     if (!dev._rl) { dev._rl = true; dev.addEventListener('gattserverdisconnected', () => { if (box.dev === dev && !box.user) lost(dev); }); }
-    await gatt(dev); store.set('box', dev.id);
+    await gatt(dev);
     const L = again && box.kb ? [box.kb] : rate ? [rate] : [...new Set([store.get('kb', 125), 125, 250, 500, 1000])]; let kb = 0;
     for (const k of L) if (!box.user && await bus(k)) { kb = k; break; }
     if (!kb) throw new Error(rate ? `Aucun radar à ${rate} kbit/s` : 'Aucun radar');
@@ -377,25 +377,17 @@ async function connect(all) {
 }
 // pas de boîtier choisi : liste fermée par l'utilisateur, ou liste que le téléphone n'a pas ouverte (l'erreur exacte est affichée)
 async function why(e, ms, all) {
-  const t = e.message || e.name, on = await navigator.bluetooth.getAvailability().catch(() => null);
+  const t = e.message || e.name, on = await Promise.resolve().then(() => navigator.bluetooth.getAvailability()).catch(() => null);
   if (on === false || /adapter/i.test(t)) msg('Bluetooth coupé', 'Active le Bluetooth du téléphone, puis réessaie.', false, t);
   else if (/permission|denied|blocked|disabled/i.test(t)) msg('Bluetooth non autorisé', 'Paramètres du téléphone → Applications → Chrome → Autorisations : autorise «\u00a0Appareils à proximité\u00a0» («\u00a0Position\u00a0» avant Android 12). Puis réessaie.', false, t);
   else if (ms < 1500 || !/cancel/i.test(t)) msg('La liste ne s\'est pas ouverte', 'Vérifie que le Bluetooth et la localisation sont activés, et que Chrome a l\'autorisation «\u00a0Appareils à proximité\u00a0». Puis réessaie.', true, t);
   else if (!all) msg('Boîtier absent de la liste ?', 'Vérifie qu\'il est alimenté et libre. Sinon, cherche-le parmi tous les appareils.', true);
 }
-async function auto() {                                                  // boîtier déjà choisi : reconnexion sans la liste, si le navigateur le permet
-  try {
-    const id = store.get('box', ''); if (!id || !navigator.bluetooth || !navigator.bluetooth.getDevices) return;
-    const dev = (await navigator.bluetooth.getDevices()).find(d => d.id === id); if (!dev || box.dev) return;
-    if (dev.watchAdvertisements) {
-      busy = true; draw(); const ac = new AbortController(), seen = new Promise(f => dev.addEventListener('advertisementreceived', () => f(true), { once: true }));
-      try { await dev.watchAdvertisements({ signal: ac.signal }); } catch { }
-      const there = await Promise.race([seen, sleep(8000)]); ac.abort(); busy = false; draw(); if (!there) return;
-    }
-    box.user = false; await link(dev);
-  } catch { busy = false; draw(); }
+// aucun boîtier n'est retenu : l'autorisation donnée par le navigateur est rendue aussi, la liste s'ouvre à chaque connexion
+async function forget() {
+  try { localStorage.removeItem('rl.box'); localStorage.removeItem('rl.kin'); for (const d of await navigator.bluetooth.getDevices()) if (d !== box.dev && d.forget) await d.forget(); } catch { }
 }
-function drop() { hang(); box.wait = false; ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose('pose', pose('mast', 2.2)); note = ''; draw(); }
+function drop() { hang(); box.dev = null; forget(); box.wait = false; ok = false; fail(''); st.t = -1e9; hist.length = 0; mast = pose('pose', pose('mast', 2.2)); note = ''; draw(); }
 
 $('off').addEventListener('click', () => { shut(); drop(); });
 $('mAll').addEventListener('click', () => { shut(); box.dev = null; connect(true); });
@@ -421,12 +413,12 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // mise à jour : version en ligne relue à l'ouverture et au retour sur l'app ; jamais de rechargement pendant une liaison
-{ const cur = '3d1e8410f2', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
+{ const cur = 'a3744fd0d4', chk = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v === cur || ok || busy) return; const k = 'rlUpd' + j.v, n = +(sessionStorage.getItem(k) || 0); if (n < 3) { sessionStorage.setItem(k, n + 1); location.reload(); } }).catch(() => {});
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
 function boot() {
 
-  R = goal(); draw(); tick(); auto(); setInterval(tick, 250);
+  R = goal(); draw(); tick(); forget(); setInterval(tick, 250);
   const ro = new ResizeObserver(() => { kick(); strip(); }); ro.observe(scene); ro.observe(ruler);
 }
 boot();
