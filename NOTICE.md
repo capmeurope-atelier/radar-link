@@ -11,7 +11,7 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 - La liste ne montre que les boîtiers CAN (marque « systech » ou « nations » dans les données fabricant de l'annonce, ou service de module série annoncé : FFE0, FFE5, FFF0, FFB0, FF00, FFD0, 18F0, AE30 ou FFC0 ; le nom n'est pas utilisé, il est modifiable). Absent ? Fermer la liste, puis « Tous les appareils ».
 - Aucun boîtier n'est retenu : la liste s'ouvre à chaque connexion, et l'autorisation du navigateur est rendue à la déconnexion et à l'ouverture.
 - Le boîtier est alimenté par la machine. Une fois choisi, il est guetté sans limite de temps, jusqu'à « Déconnecter » ou la fermeture de l'app : contact remis = liaison reprise seule, au même débit, réglage en cours gardé. App Android : écoute radio de ce boîtier, liaison dès qu'il émet ; une coupure trop courte pour être vue par le téléphone est repérée au silence du radar (1,5 s). Version web : nouvel essai toutes les 0,5 s.
-- État en haut à droite ; le toucher montre le nom du boîtier et « Déconnecter ». Il n'y a plus de réglages avancés.
+- État en haut à droite (point vert : en ligne ; orange : attente ; gris : hors ligne) ; le toucher montre le nom du boîtier et « Déconnecter ». Il n'y a plus de réglages avancés.
 
 ## Réglages
 - Couleurs : bleu, ce qui se règle (poignées et ligne du plafond, toujours bleue) ; vert, plafond détecté (titre, faisceau, jauge). Pendant un réglage, titre et faisceau passent au gris : la nouvelle hauteur n'est pas encore dans le radar.
@@ -45,6 +45,7 @@ Affichage : deux calques (faisceau et plafond ; chariot), redessinés seulement 
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+3.7 (24/12/2026) — Point d'état vert en ligne, orange en attente, gris hors ligne. Liste : tous les boîtiers reconnus affichent « Boîtier CAN ».
 3.6 (24/12/2026) — Jauge : glissement continu, sans saccade (elle avançait par sauts de 0,25 s, vus sur un vrai téléphone).
 3.5 (24/12/2026) — Jauge : retour de l'historique glissant sur une minute. Les morceaux gardent leur largeur en avançant, sans s'étirer.
 3.4 (24/12/2026) — Ligne du plafond toujours bleue. Jauge fixe, sans défilement. Poignée du plafond qui suit le doigt. Affichage allégé : rien n'est redessiné au repos. Titre vert aussi sur un radar dont la zone ou la sensibilité restent à appliquer. Bluetooth et réglages envoyés inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone.

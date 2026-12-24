@@ -80,7 +80,7 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.6</small></h2><p id="boxName"></p>
+<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.7</small></h2><p id="boxName"></p>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button><button class="big alt" data-close>Annuler</button></div></div>
 <div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
@@ -408,8 +408,8 @@ if (NAT) {
   const bars = r => { const n = r >= -60 ? 4 : r >= -72 ? 3 : r >= -84 ? 2 : 1; return '<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">' + [0, 1, 2, 3].map(i => `<rect x="${i * 5.2}" y="${12 - i * 4}" width="3.6" height="${4 + i * 4}" rx="1" fill="${i < n ? '#16181c' : '#d5d8dc'}"/>`).join('') + '</svg>'; };
   const list = () => {
     if (held) return;                                                     // doigt posé : la liste ne bouge pas, l'appui n'est pas perdu
-    const L = [...S.values()].filter(d => performance.now() - d.t < 10000), own = L.filter(d => d.kin), oth = L.filter(d => !d.kin && d.name), best = Math.max(...own.map(d => d.rssi)), V = rest ? [...own, ...oth] : own;
-    $('bxS').textContent = 'Recherche…'; $('bxL').innerHTML = V.map(d => `<button class="bx" data-a="${d.id}"><span><b>${esc(d.name || 'Boîtier CAN')}</b><small>${d.kin ? own.length > 1 && d.rssi === best ? 'Le plus proche' : 'Boîtier CAN' : 'Autre appareil'}</small></span>${bars(d.rssi)}</button>`).join('') || `<p>${performance.now() - tick0 < 5000 ? 'Allume le contact du chariot.' : 'Aucun boîtier reconnu. Vérifie qu\'il est alimenté et libre.'}</p>`;
+    const L = [...S.values()].filter(d => performance.now() - d.t < 10000), own = L.filter(d => d.kin), oth = L.filter(d => !d.kin && d.name), V = rest ? [...own, ...oth] : own;
+    $('bxS').textContent = 'Recherche…'; $('bxL').innerHTML = V.map(d => `<button class="bx" data-a="${d.id}"><span><b>${esc(d.name || 'Boîtier CAN')}</b><small>${d.kin ? 'Boîtier CAN' : 'Autre appareil'}</small></span>${bars(d.rssi)}</button>`).join('') || `<p>${performance.now() - tick0 < 5000 ? 'Allume le contact du chariot.' : 'Aucun boîtier reconnu. Vérifie qu\'il est alimenté et libre.'}</p>`;
     $('bxO').hidden = rest || own.length > 0 || performance.now() - tick0 < 5000;
   };
   let hunt = null; const runs = [];
@@ -507,7 +507,7 @@ function done() { act = 'max'; saved = performance.now() + 2000; setTimeout(draw
 function say(t, p) { draw(); msg(t, p); }                               // problème : une fenêtre courte, impossible à manquer
 function status() {
   const on = ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
-  const [t, c] = box.wait ? [box.dev.gatt.connected ? 'Attente du radar' : 'Attente du boîtier', 'warn'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'ink'] : busy ? [box.dev && !box.user ? 'Connexion…' : 'Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
+  const [t, c] = box.wait ? [box.dev.gatt.connected ? 'Attente du radar' : 'Attente du boîtier', 'warn'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? [box.dev && !box.user ? 'Connexion…' : 'Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
   if (mute) silent(box.dev);
   if (live == null) { const t2 = box.wait ? 'Reprise automatique' : '\u00a0'; if ($('sub').textContent !== t2) $('sub').textContent = t2; }
   if ($('lk').textContent !== t) $('lk').textContent = t; if (fresh('dot', c)) $('dot').style.background = `var(--${c})`;
