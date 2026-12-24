@@ -40,11 +40,12 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 ## Fichiers
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app s'ouvre depuis le téléphone, sans attendre le réseau. Une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos, jamais pendant une liaison.
 
-Affichage : deux calques (faisceau et plafond ; chariot), redessinés seulement si leur contenu change ; textes écrits seulement s'ils changent. Au repos, rien n'est redessiné.
+Affichage : deux calques (faisceau et plafond ; chariot), redessinés seulement si leur contenu change ; textes écrits seulement s'ils changent. Au repos, rien n'est redessiné ; seule la jauge glisse, déplacée par la puce graphique.
 
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+3.6 (24/12/2026) — Jauge : glissement continu, sans saccade (elle avançait par sauts de 0,25 s, vus sur un vrai téléphone).
 3.5 (24/12/2026) — Jauge : retour de l'historique glissant sur une minute. Les morceaux gardent leur largeur en avançant, sans s'étirer.
 3.4 (24/12/2026) — Ligne du plafond toujours bleue. Jauge fixe, sans défilement. Poignée du plafond qui suit le doigt. Affichage allégé : rien n'est redessiné au repos. Titre vert aussi sur un radar dont la zone ou la sensibilité restent à appliquer. Bluetooth et réglages envoyés inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone.
 3.3 (24/12/2026) — Nouvel écran clair : une seule chose en valeur à la fois, hauteur posée sur la ligne du plafond, commandes en bleu, chariot redessiné. Poignées et textes ne se chevauchent plus, quelles que soient les hauteurs. « Enregistré » affiché 2 s, puis jauge de la dernière minute. Bluetooth et réglages inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone.

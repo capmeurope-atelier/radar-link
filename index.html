@@ -61,14 +61,14 @@ h1 svg{width:20px;height:17.4px;flex:none}
 <style>
 #bas{display:grid}#bas>*{grid-area:1/1}#bas.jauge .acts{visibility:hidden}#bas:not(.jauge) .min{visibility:hidden}
 .min{align-self:center;display:grid;grid-template-columns:1fr auto;gap:8px 0;font-size:14.5px;color:var(--mute)}.min b{font-weight:600;color:var(--ink)}
-#strip{grid-column:1/3;width:100%;height:14px;display:block}
+#strip{grid-column:1/3;height:14px;position:relative;overflow:hidden;background:#e8eaed}#band{position:absolute;left:0;top:0;height:14px;will-change:transform}
 .acts{display:flex;gap:10px}
 .big{height:54px;border-radius:3px;font-size:18px;font-weight:600;flex:1;background:#0b5fd9;color:#fff;transition:background .15s}
 .big:active{background:#3a3f46}.big:disabled{background:#eceef0;color:#6b7079;cursor:default}
 .big.alt{flex:0 0 116px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #b4b9bf;font-weight:400}
 [hidden]{display:none!important}
 </style>
-<div id="bas"><div class="min"><span>Dernière minute</span><b id="pct"></b><canvas id="strip"></canvas></div>
+<div id="bas"><div class="min"><span>Dernière minute</span><b id="pct"></b><div id="strip"><canvas id="band"></canvas></div></div>
 <div class="acts"><button class="big alt" id="undo" hidden>Annuler</button><button class="big" id="apply">Se connecter</button></div></div>
 
 <style>
@@ -82,7 +82,7 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.5</small></h2><p id="boxName"></p>
+<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.6</small></h2><p id="boxName"></p>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button><button class="big alt" data-close>Annuler</button></div></div>
 <div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
@@ -250,16 +250,31 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 
 // ---------- direct : une mesure tous les 0,25 s, une minute gardée ----------
 // une minute glissante, la mesure la plus récente à droite : vert, plafond vu ; gris, pas vu ; clair, pas de mesure
-// chaque mesure garde la même largeur du début à la fin : les morceaux avancent d'un bloc, sans s'étirer
-const TINT = v => v == null ? '#e8eaed' : v ? '#0d8a43' : '#8d949c';
-function strip(all) {
-  const c = $('strip'), x = c.getContext('2d'), k = Math.max(1, Math.round(c.clientWidth * (devicePixelRatio || 1) / 240)), h = Math.round(14 * (devicePixelRatio || 1));
-  if (all || c.width !== 240 * k) { c.width = 240 * k; c.height = h; for (let i = 0; i < 240; i++) { x.fillStyle = TINT(hist[hist.length - 240 + i]); x.fillRect(i * k, 0, k, h); } }
-  else if (hist.length) { x.drawImage(c, -k, 0); x.fillStyle = TINT(hist[hist.length - 1]); x.fillRect(239 * k, 0, k, h); }
-  const m = hist.filter(v => v != null); put($('pct'), m.length ? Math.round(100 * m.filter(Boolean).length / m.length) + ' % détecté' : '');
+// la bande porte le temps : chaque mesure y est peinte une fois à sa place, et la bande glisse en continu, à vitesse constante, par la puce graphique (aucun calcul par image)
+const MIN = 60000, AHEAD = 1500, TINT = v => v == null ? '#e8eaed' : v ? '#0d8a43' : '#8d949c';
+const band = { t0: 0, w: 0, last: 0, anim: null };                      // t0 : heure du bord gauche de la bande ; w : une minute, en pixels de l'écran
+function paint(a, b, v) { const c = $('band'), x = c.getContext('2d'), X = t => Math.round((t - band.t0) * band.w / MIN), l = Math.max(0, X(a)); x.fillStyle = TINT(v); x.fillRect(l, 0, Math.min(c.width, X(b)) - l, c.height); }
+function slide() {
+  const c = $('band'), W = band.w / (devicePixelRatio || 1); if (band.anim) band.anim.cancel();
+  band.anim = c.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-1.1 * W}px)` }], { duration: 1.1 * MIN, easing: 'linear', fill: 'both' }); band.anim.startTime = band.t0 + MIN;
+}
+function strip(all) {                                                    // all : bande à refaire (première mesure, taille changée, déconnexion)
+  const c = $('band'), now = performance.now(), d = devicePixelRatio || 1;
+  while (hist.length && hist[0][0] < now - MIN) hist.shift();
+  const m = hist.filter(h => h[1] != null); put($('pct'), m.length ? Math.round(100 * m.filter(h => h[1]).length / m.length) + ' % détecté' : '');
+  if (!m.length) { if (band.w) { band.w = 0; band.anim && band.anim.cancel(); band.anim = null; c.width = 1; } return; }
+  if (all || !band.w || now - band.last > MIN) {
+    band.w = Math.round($('strip').clientWidth * d); if (!band.w) return; band.t0 = now - MIN; c.width = Math.round(band.w * 2.1); c.height = Math.round(14 * d); c.style.width = c.width / d + 'px';
+    paint(band.t0, band.t0 + 3 * MIN, null); hist.forEach((h, i) => paint(h[0], Math.min(h[0] + AHEAD, i + 1 < hist.length ? hist[i + 1][0] : 1 / 0), h[1])); slide();
+  } else {
+    if (now - band.t0 > 2 * MIN) { c.getContext('2d').drawImage(c, -band.w, 0); band.t0 += MIN; paint(band.last + AHEAD, band.t0 + 3 * MIN, null); slide(); }   // une fois par minute : la bande revient à son début, sans que rien ne bouge à l'écran
+    if (now - band.last > AHEAD) paint(band.last + AHEAD, now, null);     // app mise en veille : trou clair
+    paint(now, now + AHEAD, live);                                        // la mesure tient jusqu'à la suivante
+  }
+  band.last = now;
 }
 function tick() {
-  const was = live; live = ok && performance.now() - st.t < 1500 && st.mode ? st.mode === 1 : null; status(); hist.push(live); if (hist.length > 240) hist.shift();
+  const was = live; live = ok && performance.now() - st.t < 1500 && st.mode ? st.mode === 1 : null; status(); hist.push([performance.now(), live]);
   if (was !== live) {
     $('st').textContent = live == null ? 'Pas de mesure' : live ? 'Plafond détecté' : 'Aucun plafond'; $('st').className = live == null ? '' : live ? 'in' : 'out'; $('sub').textContent = '\u00a0';
     if (was !== null && live !== null) { try { navigator.vibrate && navigator.vibrate(live ? 60 : [60, 80, 60]); } catch { } }
@@ -504,7 +519,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // l'app s'ouvre depuis le téléphone ; une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos
-const VER = 'a8e1c95431';
+const VER = '7a1eba4298';
 { const sw = navigator.serviceWorker; if (sw && !window.RLN) {      // dans l'app Android, c'est l'app qui s'en charge
   let had = !!sw.controller, fresh = false;
   const chk = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}), go = () => { if (fresh && !ok && !busy && !document.querySelector('.veil.on')) location.reload(); };
