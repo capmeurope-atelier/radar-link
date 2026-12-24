@@ -77,12 +77,12 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet h2{margin:0;font-size:19px;font-weight:650}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right}
 .sheet #boxName{margin-top:-10px;font-size:14px}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
-.sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}
+.sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}#bxW{position:relative}#bxO{position:absolute;left:0;bottom:0}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.7</small></h2><p id="boxName"></p>
+<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>@VERSION@</small></h2><p id="boxName"></p>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
-<div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button><button class="big alt" data-close>Annuler</button></div></div>
+<div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxW"><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button></div><button class="big alt" data-close>Annuler</button></div></div>
 <div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
 <div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><button class="big" id="mAll">Tous les appareils</button><button class="big alt" data-close>Fermer</button></div></div>
 </div>
@@ -224,7 +224,7 @@ const num = (v, k) => k === 'max' && Number.isInteger(v) ? v : f1(v);
 function draw() {
   $('app').classList.toggle('regle', changed().some(k => k === 'dist' || k === 'mast')); $('app').classList.toggle('hors', !ok && !box.dev);
   for (const c of $('cells').children) { const ap = String(c.dataset.k === act); if (c.getAttribute('aria-pressed') !== ap) c.setAttribute('aria-pressed', ap); const on = ok || c.dataset.k === 'mast'; c.hidden = !on; const t = on ? num(val(c.dataset.k), c.dataset.k) + '<small>m</small>' : '—'; if (fresh('n' + c.dataset.k, t)) c.querySelector('b').innerHTML = t; }
-  const ch = changed().length > 0, w8 = !ok && box.wait, calm = ok && !busy && !ch && !box.wait;
+  const ch = changed().length > 0, w8 = !ok && box.wait, calm = ok && !ch && (!busy || !!box.linking);
   put($('apply'), ok ? busy && !box.linking ? 'Envoi…' : calm ? '✓ Enregistré dans le radar' : 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'); $('apply').disabled = !w8 && busy || ok && (!ch || !!box.wait);
   $('undo').hidden = busy || !ok || !(Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
   // rien à envoyer : pas de bouton ; après un envoi réussi, la confirmation reste 2 s puis s'efface, sans que rien ne bouge
@@ -238,7 +238,7 @@ $('undo').addEventListener('click', () => { mast = start.mast; store.set('pose',
 const open = id => $(id).classList.add('on'), shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
 $('apply').addEventListener('click', () => {
   if (!ok) { if (box.wait) drop(); else connect(false); return; }
-  const n = { mast: 'Pose du radar', dist: 'Plafond', zone: 'Zone', sens: 'Sensibilité' }, t = { mast: (p, h) => fm(h), dist: (p, h) => fm(p.dist + h), zone: p => ZONES[p.zone], sens: p => p.sens };
+  const n = { mast: 'Pose du radar', dist: 'Plafond', zone: 'Zone', sens: 'Sensibilité' }, t = { mast: (p, h) => fm(h), dist: (p, h) => num(r1(p.dist + h), 'max') + ' m', zone: p => ZONES[p.zone], sens: p => p.sens };
   $('kv').innerHTML = changed().map(k => `<span>${n[k]}</span><b>${t[k](radar.p, start.mast)} → ${t[k](edit, mast)}</b>`).join(''); open('vAsk');
 });
 $('yes').addEventListener('click', () => { shut(); write(); });
@@ -507,7 +507,7 @@ function done() { act = 'max'; saved = performance.now() + 2000; setTimeout(draw
 function say(t, p) { draw(); msg(t, p); }                               // problème : une fenêtre courte, impossible à manquer
 function status() {
   const on = ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
-  const [t, c] = box.wait ? [box.dev.gatt.connected ? 'Attente du radar' : 'Attente du boîtier', 'warn'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? [box.dev && !box.user ? 'Connexion…' : 'Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
+  const [t, c] = box.wait ? [box.dev.gatt.connected ? 'Attente du radar' : 'Attente du boîtier', 'warn'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? [box.dev && !box.user ? 'Connexion…' : 'Recherche…', 'warn'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
   if (mute) silent(box.dev);
   if (live == null) { const t2 = box.wait ? 'Reprise automatique' : '\u00a0'; if ($('sub').textContent !== t2) $('sub').textContent = t2; }
   if ($('lk').textContent !== t) $('lk').textContent = t; if (fresh('dot', c)) $('dot').style.background = `var(--${c})`;

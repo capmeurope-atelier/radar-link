@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """src.html -> index.html (app installable)."""
-import hashlib, json, pathlib
+import datetime, hashlib, json, pathlib, zoneinfo
 D = pathlib.Path(__file__).parent; s = (D / 'src.html').read_text('utf-8')
 HEAD = '''<meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radar Link"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -13,6 +13,8 @@ const VER = '__V__';
   sw.addEventListener('controllerchange', () => { if (had) { fresh = true; go(); } had = true; });
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { chk(); go(); } }); } }
 '''
+# numéro de version : date et heure de fabrication, AAAAMMJJHHMM, heure de Paris
+assert s.count('@VERSION@') == 1; s = s.replace('@VERSION@', datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%Y%m%d%H%M'))
 s = s.replace('<title>', HEAD + '<title>', 1).replace('/*APP*/\n', APP, 1)
 v = hashlib.sha1(s.encode()).hexdigest()[:10]
 h = s.replace('__V__', v).encode(); (D / 'index.html').write_bytes(h)

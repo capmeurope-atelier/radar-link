@@ -45,6 +45,7 @@ Affichage : deux calques (faisceau et plafond ; chariot), redessinés seulement 
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+202612241105 — Numéro de version : date et heure (AAAAMMJJHHMM), écrit par `build.py`, visible en touchant l'état en haut à droite. Fenêtre de choix du boîtier à hauteur constante. Contact coupé : la jauge reste, plus de bouton grisé inutile. Point orange pendant la recherche et la connexion. Confirmation du plafond en mètres entiers.
 3.7 (24/12/2026) — Point d'état vert en ligne, orange en attente, gris hors ligne. Liste : tous les boîtiers reconnus affichent « Boîtier CAN ».
 3.6 (24/12/2026) — Jauge : glissement continu, sans saccade (elle avançait par sauts de 0,25 s, vus sur un vrai téléphone).
 3.5 (24/12/2026) — Jauge : retour de l'historique glissant sur une minute. Les morceaux gardent leur largeur en avançant, sans s'étirer.
