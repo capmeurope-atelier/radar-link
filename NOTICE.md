@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 3.2 — 23/12/2026
+Version 3.3 — 24/12/2026
 
 ## Rôle
 Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
@@ -14,10 +14,11 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 - État en haut à droite ; le toucher montre le nom du boîtier et « Déconnecter ». Il n'y a plus de réglages avancés.
 
 ## Réglages
-- Plafond : poignée bleue, à droite, de mètre en mètre ; la flèche rappelle que la hauteur part du sol.
-- Radar : poignée noire, à gauche, par 0,1 m. Elle avance moins vite que le doigt (16 points par dixième). Hors des poignées, la moitié gauche de la scène règle le radar, la droite le plafond.
-- Chariot au centre, jamais plus petit que 96 points : il n'est plus exactement à l'échelle quand le radar est bas ou le plafond très haut. Les valeurs affichées font foi.
-- « Appliquer » n'apparaît que s'il y a un réglage à envoyer ; sinon « ✓ Enregistré dans le radar ». Refus ou silence du radar : une fenêtre courte.
+- Couleurs : bleu, ce qui se touche ; vert, plafond détecté.
+- Plafond : poignée bleue pleine, à droite, de mètre en mètre. La hauteur est posée sur la ligne du plafond et compte depuis le sol. Tenue tout en haut, l'échelle s'agrandit.
+- Radar : poignée bleue creuse, à gauche, par 0,1 m. Elle avance moins vite que le doigt (16 points par dixième). Hors des poignées, la moitié gauche de la scène règle le radar, la droite le plafond.
+- Dessin : le plafond est placé à partir du toit du chariot. Réglé au plus bas, sa ligne reste à 84 points ou plus du radar : poignées et textes ne se touchent jamais. Le dessin n'est donc pas à l'échelle ; les valeurs affichées font foi.
+- En bas, une seule chose à la fois : « Se connecter » hors ligne ; « Annuler / Appliquer » quand un réglage attend ; « ✓ Enregistré dans le radar » pendant 2 s après un envoi réussi ; sinon la jauge de la dernière minute (vert : plafond vu ; gris : pas vu ; clair : pas encore mesuré). Refus ou silence du radar : une fenêtre courte.
 - Hauteur de pose : gardée dans le téléphone, pas dans le radar. La vérifier en changeant de chariot ou d'appareil.
 - Distance écrite = plafond − pose, par pas de 0,1 m, de 2 à 25 m : le plafond réglé reste au moins 2 m au-dessus du radar, et la pose s'arrête 2 m sous le plafond. Radar déjà réglé plus bas : 2 m sont proposés, à appliquer. Zone 20 m et sensibilité 10 proposées d'office.
 - Zone 20 m et sensibilité 10 : proposées d'office à chaque « Appliquer », non modifiables à l'écran.
@@ -39,7 +40,10 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 ## Fichiers
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app s'ouvre depuis le téléphone, sans attendre le réseau. Une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos, jamais pendant une liaison.
 
+Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
+
 ## Historique
+3.3 (24/12/2026) — Nouvel écran clair : une seule chose en valeur à la fois, hauteur posée sur la ligne du plafond, commandes en bleu, chariot redessiné. Poignées et textes ne se chevauchent plus, quelles que soient les hauteurs. « Enregistré » affiché 2 s, puis jauge de la dernière minute. Bluetooth et réglages inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone.
 3.2 (23/12/2026) — Radar réglé à gauche comme le plafond à droite, chariot au centre avec volant, scène d'un bord à l'autre. Règle et graduation retirées. État du réglage à la place du bouton. Testée avec un boîtier virtuel.
 3.1 (23/12/2026) — Écran simplifié : un seul gros réglage, le plafond, compté depuis le sol. Réglages avancés retirés. Débit automatique, 125 en premier. Reprise de liaison dès le retour du contact. Reconnaissance du boîtier confirmée sur le vrai boîtier. Reprise et débit automatique testés avec un boîtier virtuel ; à vérifier sur la machine.
 3.0 (23/12/2026) — App Android : liste des boîtiers propre à l'app, ouverture immédiate. Testée avec un boîtier virtuel ; à vérifier sur un vrai téléphone.
