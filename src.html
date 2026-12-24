@@ -42,12 +42,12 @@ h1 svg{width:20px;height:17.4px;flex:none}
 <div class="state"><div><div id="st" role="status">Pas de mesure</div><div id="sub">&nbsp;</div></div></div>
 
 <style>
-#stage{position:relative;flex:1;min-height:170px;margin:0 -22px;touch-action:none;cursor:ns-resize}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{position:relative;flex:1;min-height:170px;margin:0 -22px;touch-action:none;cursor:ns-resize}#stage{contain:layout style}#scene,#truck{position:absolute;inset:0;width:100%;height:100%;display:block}#truck{pointer-events:none}
 </style>
-<div id="stage"><canvas id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée"></canvas><div id="cells"></div></div>
+<div id="stage"><canvas id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée"></canvas><canvas id="truck" aria-hidden="true"></canvas><div id="cells"></div></div>
 
 <style>
-.cell{position:absolute;right:22px;top:0;height:48px;width:48px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
+.cell{will-change:transform;position:absolute;right:22px;top:0;height:48px;width:48px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
 .cell svg{display:block;width:48px;height:48px;padding:14px 0;border-radius:50%;color:#fff;background:#0b5fd9}.cell[data-k=mast]{right:auto;left:22px}.cell[data-k=mast] svg{color:#0b5fd9;background:#fff;box-shadow:inset 0 0 0 2px #0b5fd9}
 .cell span{position:absolute;right:60px;bottom:34px;width:var(--w);display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:end;text-align:left;font-size:14px;line-height:1.25;pointer-events:none}.cell i{font-style:normal}
 .cell b{display:block;font-size:96px;line-height:.92;font-weight:500;color:var(--ink);letter-spacing:-4.5px}#app.regle .cell[data-k=max] b{color:var(--ink)}.cell small{font-size:26px;font-weight:400;color:var(--mute);margin-left:4px;letter-spacing:0}
@@ -59,14 +59,14 @@ h1 svg{width:20px;height:17.4px;flex:none}
 <style>
 #bas{display:grid}#bas>*{grid-area:1/1}#bas.jauge .acts{visibility:hidden}#bas:not(.jauge) .min{visibility:hidden}
 .min{align-self:center;display:grid;grid-template-columns:1fr auto;gap:8px 0;font-size:14.5px;color:var(--mute)}.min b{font-weight:600;color:var(--ink)}
-#strip{grid-column:1/3;width:100%;height:14px;display:block}
+#strip{grid-column:1/3;height:14px;background:#e8eaed}#strip i{display:block;height:100%;transform:scaleX(0);transform-origin:0 0;background:#0d8a43;transition:transform .5s ease-out}
 .acts{display:flex;gap:10px}
 .big{height:54px;border-radius:3px;font-size:18px;font-weight:600;flex:1;background:#0b5fd9;color:#fff;transition:background .15s}
 .big:active{background:#3a3f46}.big:disabled{background:#eceef0;color:#6b7079;cursor:default}
 .big.alt{flex:0 0 116px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #b4b9bf;font-weight:400}
 [hidden]{display:none!important}
 </style>
-<div id="bas"><div class="min"><span>Dernière minute</span><b id="pct"></b><canvas id="strip"></canvas></div>
+<div id="bas"><div class="min"><span>Dernière minute</span><b id="pct"></b><div id="strip"><i></i></div></div>
 <div class="acts"><button class="big alt" id="undo" hidden>Annuler</button><button class="big" id="apply">Se connecter</button></div></div>
 
 <style>
@@ -80,7 +80,7 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.3</small></h2><p id="boxName"></p>
+<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>3.4</small></h2><p id="boxName"></p>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button><button class="big alt" data-close>Annuler</button></div></div>
 <div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
@@ -133,8 +133,10 @@ function set(k, v) {
 const step = d => { keep = null; set(act, act === 'max' ? d > 0 ? Math.floor(val(act) + 1.001) : Math.ceil(val(act) - 1.001) : val(act) + d); keep = null; };
 
 // ---------- scène à l'échelle ----------
-const scene = $('scene'), stage = $('stage'), IMG = new Image(), CH = document.createElement('canvas');
+const scene = $('scene'), front = $('truck'), calmMQ = matchMedia('(prefers-reduced-motion:reduce)'), stage = $('stage'), IMG = new Image(), CH = document.createElement('canvas');
 IMG.onload = () => { CH.width = IMG.naturalWidth; CH.height = IMG.naturalHeight; CH.getContext('2d').drawImage(IMG, 0, 0); kick(); }; IMG.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -219.5 341 219.5" width="1364" height="878"><path d="M181 -70.5 L198 -77.37" fill="none" stroke="#23272e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.5 -144 L75.5 -107 H101" fill="none" stroke="#23272e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M163 -98 L144 -123.5" fill="none" stroke="#23272e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M132.77 -115.14 L155.23 -131.86" fill="none" stroke="#23272e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M171 -98 L163 -122" fill="none" stroke="#23272e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162.5" cy="-123.5" r="4.6" fill="#23272e"/><path d="M52 -98 L54 -196 C54.2 -201.5 57 -204 62 -204 H128 C139 -204 146 -199.5 151 -189.5 C156 -179.5 160 -168 163 -157 L180 -100" fill="none" stroke="#23272e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M160.5 -62 H184 L183.2 -97 C183 -100.5 181.5 -102 178.5 -102 H168 C164.5 -102 162.8 -100.5 162.4 -97 Z" fill="#23272e"/><path d="M22 -102 H106 C113.5 -102 118 -98.5 120 -92 L123.5 -76.5 C125.5 -69.5 129.5 -66.5 136 -66.5 H189.75 C191.55 -66.5 192.75 -65.1 192.75 -63 C192.75 -60.9 191.55 -59.5 189.75 -59.5 H173.5 V-22 H14 C8 -33 2 -49 2 -68 C2 -90 9 -102 22 -102 Z" fill="#f07f1a"/><circle cx="30" cy="-23" r="27.5" fill="#fff"/><circle cx="173.5" cy="-27.5" r="32.0" fill="#fff"/><rect x="195.5" y="-201" width="14" height="193" rx="2.5" fill="#23272e"/><rect x="208.5" y="-76" width="9.5" height="50" rx="1.5" fill="#23272e"/><path d="M217 -78 C217 -79.5 218 -80.5 219.5 -80.5 C221.5 -80.5 223 -79.5 223 -78 V-28 C223 -23 225.5 -21 230 -20.6 L334 -16.4 C337.5 -16 337.5 -13.5 334 -13.5 H227 C220.5 -13.5 217 -17 217 -23 Z" fill="#23272e"/><circle cx="30" cy="-23" r="23" fill="#4d555f"/><circle cx="30" cy="-23" r="9.200000000000001" fill="#fff"/><circle cx="173.5" cy="-27.5" r="27.5" fill="#4d555f"/><circle cx="173.5" cy="-27.5" r="11.0" fill="#fff"/><path d="M86 -207.5 H114 V-214 C114 -216.8 112.5 -218.3 109.7 -218.3 H90.3 C87.5 -218.3 86 -216.8 86 -214 Z" fill="#23272e"/></svg>');
+let SW = 0, SH = 0;                                                      // taille du dessin, relue seulement quand elle change
+const size = () => { SW = scene.clientWidth; SH = scene.clientHeight; };
 let R = 8, Y1 = -40, big = 1, dragS = null, raf = 0;
 // chariot jamais plus petit que 96 points, même sous un plafond très haut : il reste bien plus grand que la poignée
 // une seule vue : le chariot au centre, le radar se règle à gauche, le plafond à droite ; l'échelle laisse toujours la place aux deux poignées
@@ -143,29 +145,42 @@ const TR = { w: 1.5585, x: .2962, foot: 0, h: .9968 };                  // dessi
 // R : mètres affichés au-dessus de ce minimum
 const goal = () => clamp((edit.dist - 2) * 1.25, 8, 23);
 function geo() {
-  const w = scene.clientWidth, h = scene.clientHeight, top = 100, gnd = h - 40, H = gnd - top, GAP = clamp(H * .23, 84, 100), on = Math.min(w * .385, H * .38) + (mast - 2.5) * 14, hM = on + (Math.max(on, Math.min((w - 92) / TR.w, H * .5)) - on) * big, yM = gnd - hM, px = (yM - GAP - top) / R;
+  const w = SW, h = SH, top = 100, gnd = h - 40, H = gnd - top, GAP = clamp(H * .23, 84, 100), on = Math.min(w * .385, H * .38) + (mast - 2.5) * 14, hM = on + (Math.max(on, Math.min((w - 92) / TR.w, H * .5)) - on) * big, yM = gnd - hM, px = (yM - GAP - top) / R;
   return { w, h, gnd, hM, yM, GAP, px, y1: ok ? yM - GAP - (edit.dist - 2) * px : -40 };
 }
 let pw = 0, tint = 0;                                                // mise en ligne, passage au vert
 const DIM = document.createElement('canvas'), BG = [255, 255, 255], G = (v, al = 1) => `rgba(${v},${v + 1},${v + 3},${al})`, INK = al => `rgba(22,24,28,${al})`, mix = al => `rgba(${[[22, 28], [24, 127], [28, 67]].map(([a, b]) => Math.round(a + (b - a) * tint))},${al})`;
+// deux calques, chacun redessiné seulement si ce qu'il montre a changé : dessous, le faisceau et le plafond ; dessus, le chariot
+const seen = {}, fresh = (k, ...v) => { const n = v.join(); if (seen[k] === n) return false; seen[k] = n; return true; };
+function layer(c, w, h, d) {
+  const W = Math.round(w * d), H = Math.round(h * d); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, w, h);
+  return [x, (a, b, e, f, wd, st) => { x.strokeStyle = st; x.lineWidth = wd; x.beginPath(); x.moveTo(a, b); x.lineTo(e, f); x.stroke(); }];
+}
 function drawScene() {
-  const { w, h, gnd, hM, yM } = geo(), y1 = Y1, d = Math.min(devicePixelRatio || 1, 2); if (scene.width !== Math.round(w * d) || scene.height !== Math.round(h * d)) { scene.width = Math.round(w * d); scene.height = Math.round(h * d); }
-  const x = scene.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.globalAlpha = 1; x.fillStyle = `rgb(${BG})`; x.fillRect(0, 0, w, h);
+  const { w, h, gnd, hM, yM } = geo(), y1 = Y1, d = Math.min(devicePixelRatio || 1, 2); if (!w || !h) return;
   const cx = w / 2, iw = hM * TR.w, ih = hM / TR.h, ix = Math.max(cx - iw * .497, Math.min(62, w - 14 - iw)), iy = gnd - ih * (1 - TR.foot), xs = ix + iw * TR.x;
-  const seg = (a, b, c, e, wd, st) => { x.strokeStyle = st; x.lineWidth = wd; x.beginPath(); x.moveTo(a, b); x.lineTo(c, e); x.stroke(); };
-  // faisceau : un aplat discret, sans animation
-  if (ok) { const up = yM - y1, half = up * .40; x.fillStyle = mix((.055 + .055 * tint) * pw); x.beginPath(); x.moveTo(xs - 4, yM); x.lineTo(xs - half, y1); x.lineTo(xs + half, y1); x.lineTo(xs + 4, yM); x.fill(); }
-  if (CH.width > 300) {
-    x.imageSmoothingQuality = 'high'; x.drawImage(CH, ix, iy, iw, ih);
-    if (pw < 1) { if (DIM.width !== CH.width) { DIM.width = CH.width; DIM.height = CH.height; const q = DIM.getContext('2d'); q.drawImage(CH, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = `rgb(${BG})`; q.fillRect(0, 0, DIM.width, DIM.height); } x.globalAlpha = .12 * (1 - pw); x.drawImage(DIM, ix, iy, iw, ih); x.globalAlpha = 1; }   // hors ligne : estompé
+  if (fresh('fond', w, h, d, ok, y1.toFixed(1), yM.toFixed(1), xs.toFixed(1), pw.toFixed(2), tint.toFixed(2))) {
+    const [x, seg] = layer(scene, w, h, d);
+    if (ok) {
+      const half = (yM - y1) * .40; x.fillStyle = mix((.055 + .055 * tint) * pw); x.beginPath(); x.moveTo(xs - 4, yM); x.lineTo(xs - half, y1); x.lineTo(xs + half, y1); x.lineTo(xs + 4, yM); x.fill();   // faisceau : un aplat discret, sans animation
+      seg(w - 46, y1 + 24, w - 46, gnd, 1, G(120));                        // cote du plafond
+      seg(0, y1, w, y1, 4, '#0b5fd9');                                     // la ligne est le réglage : bleue comme sa poignée, toujours ; la détection se lit dans le titre, le faisceau et la jauge
+    }
   }
-  seg(0, gnd, w, gnd, 1.5, INK(1));                                      // sol, par-dessus le contour blanc des roues
-  if (ok) {                                                              // cotes : deux traits fins ; plafond : le vert part du faisceau et gagne toute la ligne
-    seg(46, yM + 24, 46, gnd, 1, G(120)); seg(70, yM, xs - iw * .05, yM, 1, G(120)); seg(w - 46, y1 + 24, w - 46, gnd, 1, G(120));
-    seg(0, y1, w, y1, 4, INK(1)); if (tint > .01) seg(xs - w * tint, y1, xs + w * tint, y1, 4, '#0d8a43');
+  if (fresh('chariot', w, h, d, ok, hM.toFixed(1), pw.toFixed(2), CH.width)) {
+    const [x, seg] = layer(front, w, h, d);
+    if (CH.width > 300) {
+      x.imageSmoothingQuality = 'high'; x.drawImage(CH, ix, iy, iw, ih);
+      if (pw < 1) { if (DIM.width !== CH.width) { DIM.width = CH.width; DIM.height = CH.height; const q = DIM.getContext('2d'); q.drawImage(CH, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = `rgb(${BG})`; q.fillRect(0, 0, DIM.width, DIM.height); } x.globalAlpha = .12 * (1 - pw); x.drawImage(DIM, ix, iy, iw, ih); x.globalAlpha = 1; }   // hors ligne : estompé
+    }
+    seg(0, gnd, w, gnd, 1.5, INK(1));                                      // sol, par-dessus le contour blanc des roues
+    if (ok) { seg(46, yM + 24, 46, gnd, 1, G(120)); seg(70, yM, xs - iw * .05, yM, 1, G(120)); }   // cote du radar
   }
-  const [cM, cP] = $('cells').children; cM.style.transform = `translateY(${yM - 24}px)`; cM.classList.toggle('serre', ok && yM - y1 < 94); cP.style.transform = `translateY(${y1 - 24}px)`;
-  cP.style.setProperty('--w', w - 104 + 'px');
+  const [cM, cP] = $('cells').children, serre = ok && yM - y1 < 94, at = v => Math.round((v - 24) * d) / d;       // calées sur les pixels : textes toujours nets
+  if (fresh('radar', at(yM), serre)) { cM.style.transform = `translateY(${at(yM)}px)`; cM.classList.toggle('serre', serre); }
+  if (fresh('plafond', at(y1))) cP.style.transform = `translateY(${at(y1)}px)`;
+  if (fresh('large', w)) cP.style.setProperty('--w', w - 104 + 'px');
 }
 // le doigt peut partir de n'importe où : c'est la ligne la plus proche qui bouge
 stage.addEventListener('pointerdown', e => {
@@ -182,38 +197,39 @@ const endS = e => {
 };
 stage.addEventListener('pointerup', endS); stage.addEventListener('pointercancel', endS);
 
-let lastT = 0;
+let lastT = 0, idle = true;
 function frame(t) {
-  const dt = clamp((t - lastT) / 1000, 0, .06); lastT = t; raf = 0; let more = false;
+  const dt = idle ? 1 / 60 : clamp((t - lastT) / 1000, 0, .06), soft = k => 1 - Math.exp(-dt * k); lastT = t; raf = 0; let more = false, vY = null;
   if (dragS && dragS.moved) {
     const rate = () => Math.max(geo().px, 14), mx = () => mast + 2 + R; let v = act === 'mast' ? dragS.v + (dragS.y - dragS.now) / 160 : dragS.v + (dragS.y - dragS.now) / rate();   // radar : 16 points par dixième, quelle que soit l'échelle
     if (act === 'max' && v > mx() - .01 && R < 23) { R = Math.min(23, R + 5 * dt); v = mx(); dragS.v = v - (dragS.y - dragS.now) / rate(); more = true; }   // tenu en haut : l'échelle s'agrandit, 5 m par seconde
-    set(act, act === 'max' ? Math.round(v) : v);                                       // le dessin dégrossit (plafond au mètre, radar au demi-mètre), la règle affine au dixième
-  } else if (!dragS) { const d = goal() - R; if (Math.abs(d) > .01) { R += d * .22; more = true; } else R = goal(); }
+    set(act, act === 'max' ? Math.round(v) : v); if (act === 'max') vY = clamp(v, lo('max'), Math.min(hi('max'), mx()));   // le dessin dégrossit (plafond au mètre, radar au demi-mètre), la règle affine au dixième
+  } else if (!dragS) { const d = goal() - R; if (Math.abs(d) > .01) { R += d * soft(15); more = true; } else R = goal(); }
   // la ligne suit le doigt ; elle ne bouge pas quand on règle le radar, sauf s'il arrive à sa hauteur
-  { const b = big, q = Y1; big += ((ok ? 0 : 1) - big) * .2; if (Math.abs(big - (ok ? 0 : 1)) < .004) big = ok ? 0 : 1; const { y1, yM, GAP } = geo(), mv = dragS && dragS.moved; Y1 = mv && act === 'max' ? y1 : mv ? Math.min(Y1, yM - GAP) : Math.abs(y1 - Y1) < .3 ? y1 : Y1 + (y1 - Y1) * .22; Y1 = Math.min(Y1, yM - GAP); if (big !== b || Y1 !== q) more = true; }
+  { const b = big, q = Y1; big += ((ok ? 0 : 1) - big) * soft(13); if (Math.abs(big - (ok ? 0 : 1)) < .004) big = ok ? 0 : 1; const { y1, yM, GAP, px } = geo(), mv = dragS && dragS.moved; Y1 = vY != null && ok ? yM - GAP - (vY - mast - 2) * px : mv ? Math.min(Y1, yM - GAP) : Math.abs(y1 - Y1) < .3 ? y1 : Y1 + (y1 - Y1) * soft(15); Y1 = Math.min(Y1, yM - GAP); if (big !== b || Y1 !== q) more = true; }
   // animation : seulement aux changements, l'écran reste fixe le reste du temps
-  const calmer = matchMedia('(prefers-reduced-motion:reduce)').matches, go = (v, to, k) => Math.abs(to - v) < .004 ? to : v + (to - v) * Math.min(1, dt * k), dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
+  const calmer = calmMQ.matches, go = (v, to, k) => Math.abs(to - v) < .008 ? to : v + (to - v) * Math.min(1, dt * k), dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
   const p0 = pw, t0 = tint; pw = calmer ? +(ok && !box.wait) : go(pw, ok && !box.wait ? 1 : 0, 3); tint = calmer ? +(live && !ch) : go(tint, live && !ch ? 1 : 0, 4); if (pw !== p0 || tint !== t0) more = true;
-  drawScene(); if (more) kick();
+  drawScene(); idle = !more; if (more) kick();
 }
 const kick = () => { raf = raf || requestAnimationFrame(frame); };
 
-function fit(c) { const d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h]; }
 stage.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY < 0 ? .1 : -.1); }, { passive: false });
 $('cells').addEventListener('keydown', e => { if (e.target.dataset.k) act = e.target.dataset.k; const d = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: 1, PageDown: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
 
 // ---------- textes, cases, boutons ----------
 $('cells').innerHTML = [['mast', 'Radar'], ['max', 'Plafond']].map(([k, n]) => `<button class="cell" data-k="${k}"><span>${n}<b></b><i>depuis le sol</i></span><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M1.500 6L5.500 2L9.500 6M1.500 12L5.500 16L9.500 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('');
+const put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 const num = (v, k) => k === 'max' && Number.isInteger(v) ? v : f1(v);
 function draw() {
-  $('app').classList.toggle('regle', changed().length > 0); $('app').classList.toggle('hors', !ok && !box.dev);
-  for (const c of $('cells').children) { c.setAttribute('aria-pressed', c.dataset.k === act); const on = ok || c.dataset.k === 'mast'; c.hidden = !on; c.querySelector('b').innerHTML = on ? num(val(c.dataset.k), c.dataset.k) + '<small>m</small>' : '—'; }
-  const ch = changed().length > 0; const w8 = !ok && box.wait; $('apply').textContent = ok ? 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'; $('apply').disabled = !w8 && busy || ok && (!ch || !!box.wait);
+  $('app').classList.toggle('regle', changed().some(k => k === 'dist' || k === 'mast')); $('app').classList.toggle('hors', !ok && !box.dev);
+  for (const c of $('cells').children) { const ap = String(c.dataset.k === act); if (c.getAttribute('aria-pressed') !== ap) c.setAttribute('aria-pressed', ap); const on = ok || c.dataset.k === 'mast'; c.hidden = !on; const t = on ? num(val(c.dataset.k), c.dataset.k) + '<small>m</small>' : '—'; if (fresh('n' + c.dataset.k, t)) c.querySelector('b').innerHTML = t; }
+  const ch = changed().length > 0, w8 = !ok && box.wait, calm = ok && !busy && !ch && !box.wait;
+  put($('apply'), ok ? busy && !box.linking ? 'Envoi…' : calm ? '✓ Enregistré dans le radar' : 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'); $('apply').disabled = !w8 && busy || ok && (!ch || !!box.wait);
   $('undo').hidden = busy || !ok || !(Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
   // rien à envoyer : pas de bouton ; après un envoi réussi, la confirmation reste 2 s puis s'efface, sans que rien ne bouge
-  const calm = ok && !busy && !ch && !box.wait; if (ok && busy && !box.linking) $('apply').textContent = 'Envoi…'; else if (calm) $('apply').textContent = '✓ Enregistré dans le radar'; $('apply').classList.toggle('calm', calm); $('apply').classList.toggle('vu', calm && performance.now() < saved); $('bas').classList.toggle('jauge', calm && performance.now() >= saved);
-  $('boxName').textContent = box.dev && box.dev.name || 'Boîtier CAN'; status(); kick();
+  $('apply').classList.toggle('calm', calm); $('apply').classList.toggle('vu', calm && performance.now() < saved); $('bas').classList.toggle('jauge', calm && performance.now() >= saved);
+  put($('boxName'), box.dev && box.dev.name || 'Boîtier CAN'); status(); kick();
 }
 $('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; act = c.dataset.k; keep = null; draw(); });
 $('undo').addEventListener('click', () => { mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; draw(); });
@@ -231,11 +247,9 @@ document.addEventListener('click', e => { if (e.target.matches('[data-close],.ve
 document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 
 // ---------- direct : une mesure tous les 0,25 s, une minute gardée ----------
-function strip() {
-  const [x, w, h] = fit($('strip')), n = 60, bw = w / n;                   // une case par seconde : vert, plafond vu ; gris, pas vu ; clair, pas encore mesuré
-  x.fillStyle = '#e8eaed'; x.fillRect(0, 0, w, h);
-  for (let i = 0; i < n; i++) { const e = hist.length - (n - 1 - i) * 4, q = hist.slice(Math.max(0, e - 4), Math.max(0, e)).filter(v => v != null); if (!q.length) continue; x.fillStyle = q.filter(Boolean).length > q.length / 2 ? '#0d8a43' : '#8d949c'; x.fillRect(i * bw, 0, bw + .6, h); }
-  const seen = hist.filter(v => v != null).length; $('pct').textContent = seen ? Math.round(100 * hist.filter(Boolean).length / seen) + ' % détecté' : '';
+function strip() {                                                         // barre fixe : la part verte est la part de la dernière minute où le plafond a été vu ; rien ne défile
+  const m = hist.filter(v => v != null), p = m.length ? Math.round(100 * m.filter(Boolean).length / m.length) : 0;
+  if (fresh('jauge', m.length > 0, p)) { $('pct').textContent = m.length ? p + ' % détecté' : ''; $('strip').firstChild.style.transform = `scaleX(${p / 100})`; }
 }
 function tick() {
   const was = live; live = ok && performance.now() - st.t < 1500 && st.mode ? st.mode === 1 : null; status(); hist.push(live); if (hist.length > 240) hist.shift();
@@ -476,7 +490,7 @@ function status() {
   const [t, c] = box.wait ? [box.dev.gatt.connected ? 'Attente du radar' : 'Attente du boîtier', 'warn'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'ink'] : busy ? [box.dev && !box.user ? 'Connexion…' : 'Recherche…', 'acc'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
   if (mute) silent(box.dev);
   if (live == null) { const t2 = box.wait ? 'Reprise automatique' : '\u00a0'; if ($('sub').textContent !== t2) $('sub').textContent = t2; }
-  if ($('lk').textContent !== t) $('lk').textContent = t; $('dot').style.background = `var(--${c})`;
+  if ($('lk').textContent !== t) $('lk').textContent = t; if (fresh('dot', c)) $('dot').style.background = `var(--${c})`;
 }
 let lock = null;                                                         // écran allumé tant que l'app est reliée
 async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch { } }
@@ -485,9 +499,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) wake
 /*APP*/
 function boot() {
 
-  R = goal(); draw(); tick(); forget(); setInterval(tick, 250);
+  size(); R = goal(); draw(); tick(); forget(); setInterval(tick, 250);
   if (NAT) connect(false);                                                // app Android : la liste s'ouvre d'elle-même, il ne reste qu'à toucher son boîtier
-  const ro = new ResizeObserver(() => { kick(); strip(); }); ro.observe(scene);
+  const ro = new ResizeObserver(() => { size(); kick(); }); ro.observe(scene);
 }
 boot();
 }
