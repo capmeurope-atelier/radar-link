@@ -63,8 +63,8 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .min{align-self:center;display:grid;grid-template-columns:1fr auto;gap:8px 0;font-size:14.5px;color:var(--mute)}.min b{font-weight:600;color:var(--ink)}
 #strip{grid-column:1/3;height:14px;position:relative;overflow:hidden;background:#e8eaed}#band{position:absolute;left:0;top:0;height:14px;will-change:transform}
 .acts{display:flex;gap:10px}
-.big{height:54px;border-radius:3px;font-size:18px;font-weight:600;flex:1;background:#0b5fd9;color:#fff;transition:background .15s}
-.big:active{background:#3a3f46}.big:disabled{background:#eceef0;color:#6b7079;cursor:default}
+.big{height:54px;border-radius:3px;font-size:18px;font-weight:600;flex:1;background:#0b5fd9;color:#fff;transition:background .18s,transform .18s}
+.big,#link,#ren{touch-action:none}.big.down,.big:active{background:#083f94;transform:scale(.965);transition:none}.big.alt.down,.big.alt:active{background:#dfe4ea}#link.down,#ren.down{opacity:.45}.bx.down{background:var(--soft)}.big:disabled{background:#eceef0;color:#6b7079;cursor:default}
 .big.alt{flex:0 0 116px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #b4b9bf;font-weight:400}
 [hidden]{display:none!important}
 </style>
@@ -78,12 +78,13 @@ h1 svg{width:20px;height:17.4px;flex:none}
 .veil.on .sheet{transform:none}
 .sheet h2{margin:0;font-size:19px;font-weight:650}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right}
-.sheet #boxName{margin-top:-10px;font-size:14px}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
+#nm{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:-6px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}#nm b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ren{height:48px;padding:0 2px 0 14px;font-size:16px;font-weight:600;color:#0b5fd9;flex:none}#ren:disabled{color:#6b7079}#vNam{align-items:flex-start}#vNam .sheet{padding:calc(env(safe-area-inset-top) + 20px) 22px 20px;transform:translateY(-24px)}#vNam.on .sheet{transform:none}#nom{width:100%;height:54px;border:1.5px solid #0b5fd9;border-radius:3px;padding:0 14px;font:600 20px/1 Saira,system-ui,sans-serif;color:var(--ink);background:#fff;outline:0;-webkit-user-select:text;user-select:text}#nomN{display:flex;justify-content:space-between;margin-top:-6px!important;font-size:14px!important}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}#bxW{position:relative}#bxO{position:absolute;left:0;bottom:0}
 </style>
 <div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>202612241105</small></h2><p id="boxName"></p>
+<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>202612241344</small></h2><div id="nm"><b id="boxName"></b><button id="ren">Renommer</button></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
+<div class="veil" id="vNam"><div class="sheet" role="dialog" aria-modal="true" aria-label="Renommer le boîtier"><h2>Renommer le boîtier</h2><input id="nom" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nom du boîtier"><p id="nomN"><span>Sans accents</span><span id="nomC"></span></p><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="nomY">Enregistrer</button></div></div></div>
 <div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxW"><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button></div><button class="big alt" data-close>Annuler</button></div></div>
 <div class="veil" id="vSig"><div class="sheet" role="dialog" aria-modal="true" aria-label="Signature du boîtier"><h2>Signature du boîtier</h2><p id="sigT" style="font:13px/1.5 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text"></p><div class="acts"><button class="big alt" data-close>Fermer</button><button class="big" id="sigC">Copier</button></div></div></div>
 <div class="veil" id="vMsg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><p id="mP"></p><button class="big" id="mAll">Tous les appareils</button><button class="big alt" data-close>Fermer</button></div></div>
@@ -231,13 +232,13 @@ function draw() {
   $('undo').hidden = busy || !ok || !(Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
   // rien à envoyer : pas de bouton ; après un envoi réussi, la confirmation reste 2 s puis s'efface, sans que rien ne bouge
   $('apply').classList.toggle('calm', calm); $('apply').classList.toggle('vu', calm && performance.now() < saved); $('bas').classList.toggle('jauge', calm && performance.now() >= saved);
-  put($('boxName'), box.dev && box.dev.name || 'Boîtier CAN'); status(); kick();
+  put($('boxName'), box.dev && (box.dev.label || box.dev.name) || 'Boîtier CAN'); $('ren').disabled = !ok || busy || !!box.wait; status(); kick();
 }
 $('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; act = c.dataset.k; keep = null; draw(); });
 $('undo').addEventListener('click', () => { mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; draw(); });
 
 // ---------- appliquer ----------
-const open = id => $(id).classList.add('on'), shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
+const open = id => { openT = performance.now(); $(id).classList.add('on'); }, shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
 $('apply').addEventListener('click', () => {
   if (!ok) { if (box.wait) drop(); else connect(false); return; }
   const n = { mast: 'Pose du radar', dist: 'Plafond', zone: 'Zone', sens: 'Sensibilité' }, t = { mast: (p, h) => fm(h), dist: (p, h) => num(r1(p.dist + h), 'max') + ' m', zone: p => ZONES[p.zone], sens: p => p.sens };
@@ -245,6 +246,18 @@ $('apply').addEventListener('click', () => {
 });
 $('yes').addEventListener('click', () => { shut(); write(); });
 $('link').addEventListener('click', () => { if (box.dev && !box.user) open('vNet'); else connect(false); });
+// au doigt : le bouton s'enfonce dès le contact, et l'appui compte au lever, même si le doigt a glissé un peu (le navigateur, lui, l'annule au-delà de 15 points)
+let tap = null, tapT = -1e9, openT = -1e9;
+const near = (b, e) => { const r = b.getBoundingClientRect(), m = 40; return e.clientX > r.left - m && e.clientX < r.right + m && e.clientY > r.top - m && e.clientY < r.bottom + m; };
+addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || tap) return; const b = e.target.closest('button:not(.cell)'); if (!b || b.disabled || b.closest('.veil') && performance.now() - openT < 250) return;   // fenêtre à peine ouverte : un double appui ne valide pas
+  tap = { b, id: e.pointerId, t: performance.now() }; b.classList.add('down'); try { navigator.vibrate && navigator.vibrate(12); } catch { }
+}, true);
+addEventListener('pointermove', e => { if (tap && tap.id === e.pointerId) tap.b.classList.toggle('down', near(tap.b, e)); }, true);
+const rise = (e, go) => { if (!tap || tap.id !== e.pointerId) return; const { b, t } = tap; tap = null; tapT = performance.now(); setTimeout(() => b.classList.remove('down'), Math.max(0, 130 - (tapT - t))); if (go && near(b, e) && !b.disabled && b.isConnected) b.click(); };
+addEventListener('pointerup', e => rise(e, true), true); addEventListener('pointercancel', e => rise(e, false), true);
+addEventListener('click', e => { if (e.isTrusted && e.detail && performance.now() - tapT < 500) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // clic du navigateur en double
+addEventListener('contextmenu', e => { if (e.target.closest('button')) e.preventDefault(); });
 document.addEventListener('click', e => { if (e.target.matches('[data-close],.veil')) shut(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 
@@ -290,7 +303,7 @@ const SVC = ['ffe0', 'ffe5', 'fff0', 'ffb0', 'ff00', 'ffd0', '18f0', 'ae30', 'ff
 const be = v => [v >>> 24 & 255, v >> 16 & 255, v >> 8 & 255, v & 255];
 const FILT = [[0x400, 0xFFFFFF00], [0x711, 0xFFFFFFFF]].map(([i, m], n) => [0x12, 0x24, 11, n, 1, 1, ...be(i), ...be(m)]);   // 0x4EA et 0x404 ; 0x711 : le reste du trafic ne passe pas
 const box = { dev: null, tx: null, q: [], gen: 0, busy: false, part: [], user: false, linking: false, kb: 0, wait: null, eye: false };
-const st = { t: -1e9, any: -1e9, mode: 0 }, RATES = [125, 250, 500, 125]; let waitP = null, linkTxt = '';   // 125 repris à la fin : le boîtier n'est jamais laissé à un mauvais débit
+const st = { t: -1e9, any: -1e9, mode: 0 }, RATES = [125, 250, 500, 125]; let waitP = null, nameP = null, linkTxt = '';   // 125 repris à la fin : le boîtier n'est jamais laissé à un mauvais débit
 
 function feed(u) {                                                       // un paquet peut couper une trame ou en contenir plusieurs
   const q = box.part;
@@ -298,6 +311,7 @@ function feed(u) {                                                       // un p
     if (!q.length && x !== 0x24 && x !== 0x12 && x !== 0x14) continue;
     q.push(x);
     const need = q[0] === 0x24 ? 15 : q.length < 2 ? 99 : { 0xA3: 9, 0xA4: 14, 2: 15, 3: 5 }[q[1]] || 4;
+    if (nameP && q[0] === 0x14 && q[1] === 1 && q.length === 3) { const f = nameP; nameP = null; f(q[2] === 0x81); }
     if (q.length < need) continue;
     const f = q.splice(0);
     if (f[0] === 0x24) st.any = performance.now();
@@ -491,6 +505,17 @@ async function forget() {
 }
 function drop() { hang(); box.dev = null; forget(); box.wait = null; if (lock) { lock.release().catch(() => {}); lock = null; } ok = false; fail(''); st.t = -1e9; hist.length = 0; strip(true); mast = pose('pose', pose('mast', 2.2)); draw(); }
 
+// nom écrit dans le boîtier lui-même : 14 01 longueur nom, 1 à 14 caractères simples ; réponse 14 01 81 = accepté
+const plain = t => t.normalize('NFD').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/[’‘]/g, "'").replace(/[^\x20-\x7e]/g, '').slice(0, 14);
+const nomUi = () => { const i = $('nom'), v = plain(i.value); if (v !== i.value) i.value = v; $('nomC').textContent = v.length + ' / 14'; $('nomY').disabled = !v.trim() || v.trim() === $('boxName').textContent; };
+$('ren').addEventListener('click', () => { shut(); $('nom').value = plain(box.dev && (box.dev.label || box.dev.name) || ''); nomUi(); open('vNam'); $('nom').focus({ preventScroll: true }); $('nom').select(); });
+$('nom').addEventListener('input', nomUi); $('nom').addEventListener('keydown', e => { if (e.key === 'Enter' && !$('nomY').disabled) $('nomY').click(); });
+$('nomY').addEventListener('click', async () => {
+  const n = plain($('nom').value).trim(), dev = box.dev; if (!n || !ok || busy || box.wait || !box.tx) return; $('nom').blur(); busy = true; $('nomY').disabled = true; $('nomY').textContent = 'Envoi…'; draw(); let y = null;
+  for (let k = 0; k < 3 && y == null; k++) { const w = new Promise(f => { nameP = f; }); send([0x14, 1, n.length, ...[...n].map(c => c.charCodeAt(0))]); y = await Promise.race([w, sleep(700).then(() => null)]); }
+  nameP = null; busy = false; $('nomY').textContent = 'Enregistrer'; shut(); if (box.dev !== dev) { draw(); return; }
+  if (y) { dev.label = n; draw(); open('vNet'); } else say('Enregistrement échoué', 'Le boîtier n\'a pas confirmé. Réessaie.');
+});
 $('off').addEventListener('click', () => { shut(); drop(); });
 $('sigC').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('sigT').textContent); $('sigC').textContent = 'Copié ✓'; setTimeout(() => { $('sigC').textContent = 'Copier'; }, 1500); } catch { } });
 $('mAll').addEventListener('click', () => { shut(); box.dev = null; connect(true); });
@@ -519,7 +544,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // l'app s'ouvre depuis le téléphone ; une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos
-const VER = 'b8455bcccc';
+const VER = '57a4b8811d';
 { const sw = navigator.serviceWorker; if (sw && !window.RLN) {      // dans l'app Android, c'est l'app qui s'en charge
   let had = !!sw.controller, fresh = false;
   const chk = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}), go = () => { if (fresh && !ok && !busy && !document.querySelector('.veil.on')) location.reload(); };
