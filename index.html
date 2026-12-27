@@ -17,72 +17,71 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 :focus-visible{outline:3px solid rgba(22,24,28,.5);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{position:relative;display:flex;flex-direction:column;gap:12px;height:100%;min-height:600px;max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 22px calc(env(safe-area-inset-bottom) + 16px);background:var(--bg)}
-@media (min-width:600px){body{background:#f4f5f7;display:grid;place-items:center}#app{height:min(860px,100% - 24px);width:430px;border-radius:26px;box-shadow:0 0 0 1px #e4e6e9;padding:20px 24px 22px;overflow:hidden}}
+@media (min-width:600px){body{background:#f4f5f7;display:grid;place-items:center}#app{height:min(860px,100% - 24px);width:430px;border-radius:26px;box-shadow:0 0 0 1px #e4e6e9;padding:20px 22px 22px;overflow:hidden}}
 </style>
 </head>
 <body>
 <div id="app">
 <style>
 header{display:flex;align-items:center}
-h1{font-size:18px;font-weight:600;margin:0 auto 0 0;display:flex;align-items:baseline;gap:9px;letter-spacing:-.2px}
-h1 svg{width:20px;height:17.4px;flex:none}
-#link{line-height:21px;display:flex;align-items:center;gap:7px;height:44px;margin:-6px -8px -6px 0;padding:0 8px;font-size:14px;color:var(--mute)}
+#inf{width:44px;height:44px;margin:-6px -10px -6px auto;display:grid;place-items:center;color:var(--mute)}#inf svg{width:24px;height:24px}
+#link{line-height:21px;display:flex;align-items:center;gap:7px;height:44px;margin:-6px 0 -6px -8px;padding:0 8px;font-size:15px;color:var(--mute)}
 #link i{width:7px;height:7px;border-radius:50%;background:var(--warn)}
 #link svg{width:7px;height:12px}
-.state{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#st{font-size:clamp(27px,8.2vw,33px);line-height:1.1;font-weight:500;letter-spacing:-.7px;color:var(--faint);white-space:nowrap;transition:color .4s}
+#st{font-size:26px;line-height:1.1;font-weight:500;letter-spacing:-.5px;color:var(--faint);white-space:nowrap;transition:color .4s}
 #st.in{color:var(--good)}#st.out{color:var(--ink)}
-#sub{font-size:14.5px;color:var(--faint);margin-top:4px}
-#app.regle #st{color:var(--faint);font-weight:400}#app.regle #sub{visibility:hidden}#app.hors .state,#app.hors .cell{visibility:hidden}
+#sub{font-size:14px;color:var(--faint);white-space:nowrap}
 
-.big.calm:disabled{background:none;color:var(--ink);visibility:hidden;transition:none}.big.calm.vu:disabled{visibility:visible;animation:vu 2s forwards}@keyframes vu{88%{opacity:1}to{opacity:0}}
+
+.big.calm:disabled{background:none;color:var(--ink);visibility:hidden;transition:none}.big.calm svg{width:20px;height:16px;margin-right:9px;vertical-align:-1px}.big.calm path{stroke-dasharray:1.02;stroke-dashoffset:1.02}.big.calm.vu path{animation:coche .32s .06s ease-out forwards}@keyframes coche{to{stroke-dashoffset:0}}.big.calm.vu:disabled{visibility:visible;animation:vu 2s forwards}@keyframes vu{94%{opacity:1}to{opacity:0}}
 </style>
 <header>
-  <h1><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h1>
-  <button id="link" aria-label="Boîtier"><i id="dot"></i><span id="lk">Hors ligne</span><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="#6b7079" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="link" aria-label="Boîtier"><i id="dot"></i><span id="lk">Hors ligne</span><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="#6b7079" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="sub"></span><button id="inf" aria-label="Informations"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11.2V16.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.35" fill="currentColor"/></svg></button>
 </header>
-<div class="state"><div><div id="st" role="status">Pas de mesure</div><div id="sub">&nbsp;</div></div></div>
 
 <style>
-#stage{position:relative;flex:1;min-height:170px;margin:0 -22px;touch-action:none;cursor:ns-resize}#stage{contain:layout style}#scene,#truck{position:absolute;inset:0;width:100%;height:100%;display:block}#truck{pointer-events:none}
+#stage{position:relative;flex:1;min-height:170px;margin:0 -22px;touch-action:none}#stage{contain:layout style;clip-path:inset(-300px 0)}#truck,.ro{translate:-3000px 0}#onde{position:absolute;opacity:0;pointer-events:none;will-change:transform,opacity;overflow:visible}#scene,#truck{position:absolute;inset:0;width:100%;height:100%;display:block}#truck,#sol,.ro,.roue{pointer-events:none}.roue{position:absolute;left:0;top:0;width:104px;height:192px}#regle2{left:auto;right:0;width:124px}#sol{position:absolute;z-index:1;left:0;width:100%;height:30px}.ro{position:absolute;will-change:transform;opacity:0}
+#bati{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#emet{position:absolute;left:50%;top:44%;width:92px;margin:-40px 0 0 -46px;color:#c6ccd3;pointer-events:none;transition:opacity .25s,color .3s}#emet.non{opacity:0;transition:opacity .12s,color .3s}#emet.act{color:#0b5fd9}
+#emet.act path{animation:emet 1.5s infinite}#emet.act path+path{animation-delay:.2s}@keyframes emet{0%,100%{opacity:.18}12%,42%{opacity:1}75%{opacity:.18}}
 </style>
-<div id="stage"><canvas id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée"></canvas><canvas id="truck" aria-hidden="true"></canvas><div id="cells"></div></div>
+<div id="stage"><svg id="emet" class="non" viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3" fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="round"/><path d="M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="round"/><polygon points="128,146 176,216 80,216" fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/></svg><canvas id="bati" aria-hidden="true"></canvas><canvas id="scene" role="img" aria-label="Chariot, radar et hauteur du plafond réglée"></canvas><canvas id="truck" aria-hidden="true"></canvas><div id="quest" hidden>Hauteur du radar<br>sur ce chariot ?</div><svg id="onde" aria-hidden="true"><path fill="none" stroke-width="3" stroke-linecap="round"/></svg><canvas id="regle" class="roue" aria-hidden="true"></canvas><canvas id="regle2" class="roue" aria-hidden="true"></canvas><canvas id="sol" aria-hidden="true"></canvas><svg class="ro" viewBox="-23 -23 46 46"><path d="M0.00 23.00L5.72 22.28L6.18 21.11L8.27 20.39L9.35 21.01L14.29 18.02L14.24 16.77L15.85 15.26L17.09 15.39L20.38 10.66L19.83 9.53L20.68 7.50L21.87 7.11L22.95 1.44L21.99 0.64L21.94 -1.57L22.87 -2.40L21.56 -8.02L20.35 -8.36L19.41 -10.36L19.92 -11.50L16.43 -16.09L15.19 -15.91L13.52 -17.36L13.52 -18.61L8.47 -21.38L7.41 -20.71L5.29 -21.35L4.78 -22.50L-0.96 -22.98L-1.66 -21.94L-3.85 -21.66L-4.78 -22.50L-10.23 -20.60L-10.44 -19.37L-12.33 -18.22L-13.52 -18.61L-17.72 -14.66L-17.41 -13.45L-18.67 -11.63L-19.92 -11.50L-22.15 -6.19L-21.38 -5.20L-21.79 -3.03L-22.87 -2.40L-22.75 3.36L-21.64 3.94L-21.14 6.09L-21.87 7.11L-19.42 12.32L-18.17 12.40L-16.83 14.16L-17.09 15.39L-12.73 19.16L-11.55 18.72L-9.62 19.79L-9.35 21.01L-3.84 22.68L-2.94 21.80L-0.74 21.99Z" fill="#3b424b"/><circle class="fl" r="22.25" fill="none" stroke="#3b424b" stroke-width="1.5" opacity="0"/><circle r="13.6" fill="#2c323a"/><circle r="12" fill="#e4e7ea"/><g fill="#6b747e"><circle cx="0.00" cy="7.44" r="1.86"/><circle cx="7.08" cy="2.30" r="1.86"/><circle cx="4.37" cy="-6.02" r="1.86"/><circle cx="-4.37" cy="-6.02" r="1.86"/><circle cx="-7.08" cy="2.30" r="1.86"/></g><circle r="2.88" fill="#6b747e"/></svg><svg class="ro" viewBox="-27.5 -27.5 55.0 55.0"><path d="M0.00 27.50L5.72 26.90L6.23 25.76L8.36 25.15L9.41 25.84L14.57 23.32L14.66 22.07L16.46 20.77L17.68 21.07L21.67 16.93L21.33 15.73L22.57 13.89L23.82 13.75L26.15 8.50L25.42 7.48L25.96 5.33L27.08 4.78L27.48 -0.96L26.45 -1.66L26.22 -3.87L27.08 -4.78L25.50 -10.30L24.28 -10.61L23.31 -12.60L23.82 -13.75L20.44 -18.40L19.19 -18.27L17.59 -19.82L17.68 -21.07L12.91 -24.28L11.78 -23.74L9.76 -24.64L9.41 -25.84L3.83 -27.23L2.95 -26.33L0.74 -26.49L0.00 -27.50L-5.72 -26.90L-6.23 -25.76L-8.36 -25.15L-9.41 -25.84L-14.57 -23.32L-14.66 -22.07L-16.46 -20.77L-17.68 -21.07L-21.67 -16.93L-21.33 -15.73L-22.57 -13.89L-23.82 -13.75L-26.15 -8.50L-25.42 -7.48L-25.96 -5.33L-27.08 -4.78L-27.48 0.96L-26.45 1.66L-26.22 3.87L-27.08 4.78L-25.50 10.30L-24.28 10.61L-23.31 12.60L-23.82 13.75L-20.44 18.40L-19.19 18.27L-17.59 19.82L-17.68 21.07L-12.91 24.28L-11.78 23.74L-9.76 24.64L-9.41 25.84L-3.83 27.23L-2.95 26.33L-0.74 26.49Z" fill="#3b424b"/><circle class="fl" r="26.75" fill="none" stroke="#3b424b" stroke-width="1.5" opacity="0"/><circle r="16.0" fill="#2c323a"/><circle r="14.4" fill="#e4e7ea"/><g fill="#6b747e"><circle cx="0.00" cy="8.93" r="2.23"/><circle cx="8.49" cy="2.76" r="2.23"/><circle cx="5.25" cy="-7.22" r="2.23"/><circle cx="-5.25" cy="-7.22" r="2.23"/><circle cx="-8.49" cy="2.76" r="2.23"/></g><circle r="3.46" fill="#6b747e"/></svg><div id="cells"></div></div>
 
 <style>
-.cell{will-change:transform;position:absolute;right:22px;top:0;height:48px;width:48px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
-.cell svg{display:block;width:48px;height:48px;padding:14px 0;border-radius:50%;color:#fff;background:#0b5fd9}.cell[data-k=mast]{right:auto;left:22px}.cell[data-k=mast] svg{color:#0b5fd9;background:#fff;box-shadow:inset 0 0 0 2px #0b5fd9}
-.cell span{position:absolute;right:60px;bottom:34px;width:var(--w);display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:end;text-align:left;font-size:14px;line-height:1.25;pointer-events:none}.cell i{font-style:normal}
-.cell b{display:block;font-size:96px;line-height:.92;font-weight:500;color:var(--ink);letter-spacing:-4.5px}#app.regle .cell[data-k=max] b{color:var(--ink)}.cell small{font-size:26px;font-weight:400;color:var(--mute);margin-left:4px;letter-spacing:0}
-.cell[data-k=max] b{grid-area:1/2/3/3;margin-bottom:-7px}.cell[data-k=mast] span{display:block;width:auto;right:auto;left:2px;bottom:54px}.cell[data-k=mast] b{font-size:22px;font-weight:600;letter-spacing:-.4px;color:var(--ink)}.cell[data-k=mast] small{font-size:15px;margin-left:3px}.cell[data-k=mast] i{display:none}.cell.serre span{font-size:0;bottom:50px}
+.cell{will-change:transform;position:absolute;right:0;top:-36px;height:120px;width:124px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
+.cell svg{display:none}.cell[data-k=mast]{right:auto;left:0;width:104px}
+.cell span{position:absolute;right:124px;bottom:67px;width:var(--w);text-align:right;font-size:14px;line-height:1.25;pointer-events:none}.cell u{text-decoration:none;transition:opacity .2s}.cell i{position:absolute;right:0;bottom:0;font-style:normal;opacity:0;transition:opacity .2s}#app.conseil .cell i{opacity:1}#app.conseil .cell[data-k=max] u{opacity:0}
+.cell b{position:absolute;opacity:0;font-weight:500}
+.cell[data-k=mast] span{width:auto;right:auto;left:98px;bottom:63px;text-align:left}
 
 </style>
 
 
 <style>
-#bas{display:grid}#bas>*{grid-area:1/1}#bas.jauge .acts{visibility:hidden}#bas:not(.jauge) .min{visibility:hidden}
-.min{align-self:center;display:grid;grid-template-columns:1fr auto;gap:8px 0;font-size:14.5px;color:var(--mute)}.min b{font-weight:600;color:var(--ink)}
-#strip{grid-column:1/3;height:14px;position:relative;overflow:hidden;background:#e8eaed}#band{position:absolute;left:0;top:0;height:14px;will-change:transform}
-.acts{display:flex;gap:10px}
+#bas{display:grid}#bas>*{grid-area:1/1}#bas.jauge .acts{visibility:hidden}#bas:not(.jauge) .min{visibility:hidden;opacity:0;transition:none}
+.min{transition:opacity .2s;align-self:center;display:grid;gap:9px;color:var(--mute)}
+#strip{height:14px;position:relative;overflow:hidden;background:#e8eaed}#band{position:absolute;left:0;top:0;height:14px;will-change:transform}
+.acts{display:flex;gap:10px}#quest{position:absolute;left:0;right:0;top:92px;text-align:center;font-size:24px;line-height:1.3;font-weight:500;pointer-events:none;animation:monte .3s}@keyframes monte{from{opacity:0;transform:translateY(8px)}}
 .big{height:54px;border-radius:3px;font-size:18px;font-weight:600;flex:1;background:#0b5fd9;color:#fff;transition:background .18s,transform .18s}
-.big,#link,#ren{touch-action:none}.big.down,.big:active{background:#083f94;transform:scale(.965);transition:none}.big.alt.down,.big.alt:active{background:#dfe4ea}#link.down,#ren.down{opacity:.45}.bx.down{background:var(--soft)}.big:disabled{background:#eceef0;color:#6b7079;cursor:default}
+.big,#link,#ren,#inf{touch-action:none}.big.down,.big:active{background:#083f94;transform:scale(.965);transition:none}.big.alt.down,.big.alt:active{background:#dfe4ea}#link.down,#ren.down,#inf.down{opacity:.45}.bx.down{background:var(--soft)}.big:disabled{background:#eceef0;color:#6b7079;cursor:default}
 .big.alt{flex:0 0 116px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #b4b9bf;font-weight:400}
 [hidden]{display:none!important}
 </style>
-<div id="bas"><div class="min"><span>Dernière minute</span><b id="pct"></b><div id="strip"><canvas id="band"></canvas></div></div>
+<div id="bas"><div class="min"><div id="st" role="status">Pas de mesure</div><div id="strip"><canvas id="band"></canvas></div></div>
 <div class="acts"><button class="big alt" id="undo" hidden>Annuler</button><button class="big" id="apply">Se connecter</button></div></div>
 
 <style>
-.veil{position:absolute;inset:0;overflow:hidden;z-index:5;background:rgba(22,24,28,.38);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .18s}
-.veil.on{opacity:1;pointer-events:auto}
-.sheet{width:100%;max-height:92%;overflow:auto;background:#fff;padding:22px 22px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(24px);transition:transform .2s;display:grid;gap:16px}
+.veil{position:absolute;inset:0;overflow:hidden;z-index:5;background:rgba(22,24,28,0);display:flex;align-items:flex-end;visibility:hidden;pointer-events:none;transition:background .24s,visibility 0s .26s}
+.veil.on{background:rgba(22,24,28,.38);visibility:visible;pointer-events:auto;transition:background .24s}
+.sheet{width:100%;max-height:92%;overflow:auto;background:#fff;padding:22px 22px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(101%);transition:transform .26s cubic-bezier(.3,.1,.2,1);display:grid;gap:16px}
 .veil.on .sheet{transform:none}
-.sheet h2{margin:0;font-size:19px;font-weight:650}
+.nom{display:flex;align-items:baseline;gap:9px}.nom svg{width:20px;height:17.4px;flex:none}#ver{-webkit-user-select:text;user-select:text}.sheet h2{margin:0;font-size:19px;font-weight:650}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right}
-#nm{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:-6px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}#nm b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ren{height:48px;padding:0 2px 0 14px;font-size:16px;font-weight:600;color:#0b5fd9;flex:none}#ren:disabled{color:#6b7079}#vNam{align-items:flex-start}#vNam .sheet{padding:calc(env(safe-area-inset-top) + 20px) 22px 20px;transform:translateY(-24px)}#vNam.on .sheet{transform:none}#nom{width:100%;height:54px;border:1.5px solid #0b5fd9;border-radius:3px;padding:0 14px;font:600 20px/1 Saira,system-ui,sans-serif;color:var(--ink);background:#fff;outline:0;-webkit-user-select:text;user-select:text}#nomN{display:flex;justify-content:space-between;margin-top:-6px!important;font-size:14px!important}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
+#nm{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:-6px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}#nm b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ren{height:48px;padding:0 2px 0 14px;font-size:16px;font-weight:600;color:#0b5fd9;flex:none}#ren:disabled{color:#6b7079}#vNam{align-items:flex-start}#vNam .sheet{padding:calc(env(safe-area-inset-top) + 20px) 22px 20px;transform:translateY(-101%)}#vNam.on .sheet{transform:none}#nom{width:100%;height:54px;border:1.5px solid #0b5fd9;border-radius:3px;padding:0 14px;font:600 20px/1 Saira,system-ui,sans-serif;color:var(--ink);background:#fff;outline:0;-webkit-user-select:text;user-select:text}#nomN{display:flex;justify-content:space-between;margin-top:-6px!important;font-size:14px!important}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}#bxW{position:relative}#bxO{position:absolute;left:0;bottom:0}
 </style>
-<div class="veil" id="vAsk"><div class="sheet" role="dialog" aria-modal="true" aria-label="Appliquer au radar"><h2>Appliquer au radar ?</h2><div class="kv" id="kv"></div><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="yes">Appliquer</button></div></div></div>
-<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier<small>202612241344</small></h2><div id="nm"><b id="boxName"></b><button id="ren">Renommer</button></div>
+<div class="veil" id="vInf"><div class="sheet" role="dialog" aria-modal="true" aria-label="Radar Link"><h2 class="nom"><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h2><div class="kv"><span>Version</span><b id="ver">202612272125</b></div><button class="big" data-close>Fermer</button></div></div>
+<div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier</h2><div id="nm"><b id="boxName"></b><button id="ren">Renommer</button></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vNam"><div class="sheet" role="dialog" aria-modal="true" aria-label="Renommer le boîtier"><h2>Renommer le boîtier</h2><input id="nom" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nom du boîtier"><p id="nomN"><span>Sans accents</span><span id="nomC"></span></p><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="nomY">Enregistrer</button></div></div></div>
 <div class="veil" id="vBox"><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisis le boîtier"><h2>Choisis le boîtier<small id="bxS"></small></h2><div id="bxW"><div id="bxL"></div><button class="big alt" id="bxO" hidden>Voir les autres appareils</button></div><button class="big alt" data-close>Annuler</button></div></div>
@@ -103,55 +102,70 @@ const radar = { p: { dist: 0, zone: 3, sens: 10, baud: 1 } };
 
 // ---------- état ----------
 // « mast » gardé = pose du dernier réglage appliqué ; « pose » = pose affichée, appliquée ou non
-const pose = (k, d) => clamp(+store.get(k, d) || d, 1, 4);
-let mast = pose('mast', 2.2), edit = { ...radar.p }, start = { ...edit, mast }, act = 'max';
+const POSE = { min: 0, max: 5, def: 2 }, pose = (k, d) => { const v = store.get(k, d); return typeof v === 'number' && isFinite(v) ? r1(clamp(v, POSE.min, POSE.max)) : d; };      // hauteur du radar depuis le sol, en mètres ; 0 est une vraie valeur
+let mast = pose('mast', POSE.def), edit = { ...radar.p }, start = { ...edit, mast }, act = 'max';
 // réglages lus dans le radar : la pose changée sans appliquer garde le plafond à sa hauteur, la distance est à récrire
+// le radar ne connaît que sa distance limite ; la hauteur du radar est gardée ici. Distance lue différente de la dernière connue : c'est un autre chariot (ou la première fois). « inconnu » : on voit tout de suite ce que le radar sait vraiment, le plafond compté au-dessus de lui, et sa hauteur vaut « ? ». « demande » : l'utilisateur veut régler, l'app demande alors la hauteur
+let inconnu = false, demande = false;
+function demander() { demande = true; act = 'mast'; mast = pose('mast', POSE.def); ROUE.mast.p = val('mast') / ROUE.mast.u; draw(); }
+// plafond toujours montré au mètre entier : celui du dessous, donc un toit de cette hauteur est bien détecté par le radar. « eq » : la distance qui correspond à cette valeur ronde ; rien n'est à renvoyer pour autant
+function entier(p, m) { const c = Math.floor(r1(p.dist + m)), b = Math.ceil(r1(m + GAP)); radar.eq = c >= b ? r1(c - m) : p.dist; return r1(Math.max(c, b) - m); }
 function load(p, preset) {
-  const was = pose('mast', 2.2); mast = pose('pose', was); radar.p = { ...p }; start = { ...p, mast: was };
-  if (preset) { start.zone = 3; start.sens = 10; start.dist = Math.max(r1(Math.ceil(r1(was + GAP)) - was), start.dist); }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
-  edit = { ...start, dist: r1(clamp(start.dist + was - mast, GAP, 25)) }; act = 'max'; ok = true; keep = null; draw();
+  const vu = store.get('dist', null), encore = inconnu && Math.abs(radar.p.dist - p.dist) < .05;
+  if (preset && (vu == null || Math.abs(vu - p.dist) > .05)) {
+    if (!encore) { mast = pose('mast', POSE.def); demande = false; deploi = 0; } inconnu = true; radar.p = { ...p }; edit = { ...p }; start = { ...p, mast }; act = 'mast'; ok = true; keep = null; touche = false;
+    for (const k in ROUE) ROUE[k].p = val(k) / ROUE[k].u; draw(); return;
+  }
+  inconnu = demande = false; const was = pose('mast', POSE.def); mast = pose('pose', was); radar.p = { ...p }; start = { ...p, mast: was };
+  if (preset) { start.zone = 3; start.sens = 10; start.dist = entier(p, was); }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
+  edit = { ...start, dist: r1(clamp(start.dist + was - mast, GAP, 25)) }; act = 'max'; ok = true; keep = null; touche = false;
+  for (const k in ROUE) ROUE[k].p = val(k) / ROUE[k].u;
+  draw();
 }
+// hauteur confirmée : rien n'est envoyé au radar, le plafond réellement réglé se déduit (distance + hauteur)
+function valide() { cale(); inconnu = demande = false; garde('mast', 0); store.set('mast', mast); store.set('pose', mast); store.set('dist', radar.p.dist); load(radar.p, true); act = 'max'; draw(); rangerH(mast); }
 let live = null, busy = false;
 const hist = [];
 const val = k => k === 'mast' ? mast : r1(edit.dist + mast);
 const GAP = 2;                                                           // le plafond réglé reste au moins 2 m au-dessus du radar
-const lo = k => k === 'mast' ? 1 : Math.ceil(r1(mast + GAP));
-const hi = k => k === 'mast' ? ok ? Math.max(1, Math.min(4, r1((keep ? keep.max : edit.dist + mast) - GAP))) : 4 : Math.floor(r1(mast + 25));
+const lo = k => k === 'mast' ? POSE.min : Math.ceil(r1(mast + GAP));
+const hi = k => k === 'mast' ? ok && !demande ? Math.max(POSE.min, Math.min(POSE.max, r1((keep ? keep.max : edit.dist + mast) - GAP))) : POSE.max : Math.floor(r1(mast + 25));
 // le plafond se compare en hauteur depuis le sol : bouger la pose seule ne compte pas comme un changement de plafond
-const off = { mast: () => mast - start.mast, dist: () => edit.dist + mast - radar.p.dist - start.mast, zone: () => edit.zone - radar.p.zone, sens: () => edit.sens - radar.p.sens };
-const changed = () => !ok ? [] : Object.keys(off).filter(k => Math.abs(off[k]()) > .05);
+const off = { mast: () => mast - start.mast, dist: () => edit.dist + mast - (radar.eq ?? radar.p.dist) - start.mast, zone: () => edit.zone - radar.p.zone, sens: () => edit.sens - radar.p.sens };
+const changed = () => !ok || inconnu ? [] : Object.keys(off).filter(k => Math.abs(off[k]()) > .05);
+// roue touchée : le réglage reste ouvert (Annuler / Appliquer) jusqu'à ce que l'utilisateur choisisse, même s'il revient à la valeur d'origine
+let touche = false, conseil = false; const enCours = () => ok && (touche || changed().some(k => k === 'dist' || k === 'mast'));
 let keep = null;
 const hold = () => { keep = { max: edit.dist + mast }; };
 
 function set(k, v) {
   if (k !== 'mast' && !ok) return false;
   v = r1(clamp(v, lo(k), hi(k))); if (v === val(k)) return false;
-  if (k === 'mast') {                                                    // les hauteurs de plafond ne bougent pas, la distance est recalculée
+  if (demande) { if (k !== 'mast') return false; mast = v; }              // autre chariot : la distance du radar est la vraie, c'est le plafond qui s'en déduit
+  else if (k === 'mast') {                                               // les hauteurs de plafond ne bougent pas, la distance est recalculée
     if (!keep) hold();
     mast = v; edit.dist = r1(clamp(keep.max - mast, GAP, 25)); store.set('pose', mast);
   } else edit.dist = r1(v - mast);
-  try { navigator.vibrate && navigator.vibrate(Number.isInteger(v) ? 14 : 5); } catch { }
+  try { navigator.vibrate && navigator.vibrate(k === 'max' ? 10 : Number.isInteger(v) ? 14 : 5); } catch { }
   draw(); return true;
 }
-const step = d => { keep = null; set(act, act === 'max' ? d > 0 ? Math.floor(val(act) + 1.001) : Math.ceil(val(act) - 1.001) : val(act) + d); keep = null; };
+const step = d => { if (inconnu && !demande) { demander(); return; } keep = null; touche = ok && !demande; if (demande) act = 'mast'; set(act, act === 'max' ? d > 0 ? Math.floor(val(act) + 1.001) : Math.ceil(val(act) - 1.001) : val(act) + d); keep = null; };
 
 // ---------- scène à l'échelle ----------
 const scene = $('scene'), front = $('truck'), calmMQ = matchMedia('(prefers-reduced-motion:reduce)'), stage = $('stage'), IMG = new Image(), CH = document.createElement('canvas');
-IMG.onload = () => { CH.width = IMG.naturalWidth; CH.height = IMG.naturalHeight; CH.getContext('2d').drawImage(IMG, 0, 0); kick(); }; IMG.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -219.5 341 219.5" width="1364" height="878"><path d="M181 -70.5 L198 -77.37" fill="none" stroke="#23272e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.5 -144 L75.5 -107 H101" fill="none" stroke="#23272e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M163 -98 L144 -123.5" fill="none" stroke="#23272e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M132.77 -115.14 L155.23 -131.86" fill="none" stroke="#23272e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M171 -98 L163 -122" fill="none" stroke="#23272e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162.5" cy="-123.5" r="4.6" fill="#23272e"/><path d="M52 -98 L54 -196 C54.2 -201.5 57 -204 62 -204 H128 C139 -204 146 -199.5 151 -189.5 C156 -179.5 160 -168 163 -157 L180 -100" fill="none" stroke="#23272e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M160.5 -62 H184 L183.2 -97 C183 -100.5 181.5 -102 178.5 -102 H168 C164.5 -102 162.8 -100.5 162.4 -97 Z" fill="#23272e"/><path d="M22 -102 H106 C113.5 -102 118 -98.5 120 -92 L123.5 -76.5 C125.5 -69.5 129.5 -66.5 136 -66.5 H189.75 C191.55 -66.5 192.75 -65.1 192.75 -63 C192.75 -60.9 191.55 -59.5 189.75 -59.5 H173.5 V-22 H14 C8 -33 2 -49 2 -68 C2 -90 9 -102 22 -102 Z" fill="#f07f1a"/><circle cx="30" cy="-23" r="27.5" fill="#fff"/><circle cx="173.5" cy="-27.5" r="32.0" fill="#fff"/><rect x="195.5" y="-201" width="14" height="193" rx="2.5" fill="#23272e"/><rect x="208.5" y="-76" width="9.5" height="50" rx="1.5" fill="#23272e"/><path d="M217 -78 C217 -79.5 218 -80.5 219.5 -80.5 C221.5 -80.5 223 -79.5 223 -78 V-28 C223 -23 225.5 -21 230 -20.6 L334 -16.4 C337.5 -16 337.5 -13.5 334 -13.5 H227 C220.5 -13.5 217 -17 217 -23 Z" fill="#23272e"/><circle cx="30" cy="-23" r="23" fill="#4d555f"/><circle cx="30" cy="-23" r="9.200000000000001" fill="#fff"/><circle cx="173.5" cy="-27.5" r="27.5" fill="#4d555f"/><circle cx="173.5" cy="-27.5" r="11.0" fill="#fff"/><path d="M86 -207.5 H114 V-214 C114 -216.8 112.5 -218.3 109.7 -218.3 H90.3 C87.5 -218.3 86 -216.8 86 -214 Z" fill="#23272e"/></svg>');
+IMG.onload = () => { CH.width = IMG.naturalWidth; CH.height = IMG.naturalHeight; CH.getContext('2d').drawImage(IMG, 0, 0); kick(); }; IMG.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -219.5 341 219.5" width="1364" height="878"><path d="M181 -70.5 L198 -77.37" fill="none" stroke="#23272e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.5 -144 L75.5 -107 H101" fill="none" stroke="#23272e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 -98 L54 -196 C54.2 -201.5 57 -204 62 -204 H128 C139 -204 146 -199.5 151 -189.5 C156 -179.5 160 -168 163 -157 L180 -100" fill="none" stroke="#23272e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M151.5 -62 L146.2 -97 C145.4 -102.4 146.8 -105.2 151.2 -107 L174.6 -116.4 L183.35 -101 C184 -98.8 184.2 -97 184.3 -95 L185.6 -62 Z" fill="#23272e"/><path d="M124.38 -124.50 L148.62 -138.50" fill="none" stroke="#23272e" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M131.65 -128.70 L141.35 -134.30 C142.63 -130.88 141.68 -128.72 143.68 -125.26 L155.96 -105.79 L149.04 -101.79 L138.32 -122.16 C136.32 -125.62 133.97 -125.88 131.65 -128.70 Z" fill="#23272e"/><path d="M165 -109 L162.7 -119.6 Q162.2 -121.7 160.1 -122.3 L154.6 -123.9" fill="none" stroke="#23272e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="153.3" cy="-124.3" r="3.3" fill="#23272e"/><path d="M22 -102 H106 C113.5 -102 118 -98.5 120 -92 L123.5 -76.5 C125.5 -69.5 129.5 -66.5 136 -66.5 H189.75 C191.55 -66.5 192.75 -65.1 192.75 -63 C192.75 -60.9 191.55 -59.5 189.75 -59.5 H173.5 V-22 H14 C8 -33 2 -49 2 -68 C2 -90 9 -102 22 -102 Z" fill="#e2720f"/><circle cx="30" cy="-23" r="27.5" fill="#fff"/><circle cx="173.5" cy="-27.5" r="32.0" fill="#fff"/><rect x="195.5" y="-201" width="14" height="193" rx="2.5" fill="#23272e"/><rect x="208.5" y="-76" width="9.5" height="50" rx="1.5" fill="#23272e"/><path d="M217 -78 C217 -79.5 218 -80.5 219.5 -80.5 C221.5 -80.5 223 -79.5 223 -78 V-28 C223 -23 225.5 -21 230 -20.6 L334 -16.4 C337.5 -16 337.5 -13.5 334 -13.5 H227 C220.5 -13.5 217 -17 217 -23 Z" fill="#23272e"/><path d="M86 -207.5 H114 V-214 C114 -216.8 112.5 -218.3 109.7 -218.3 H90.3 C87.5 -218.3 86 -216.8 86 -214 Z" fill="#23272e"/></svg>');
 let SW = 0, SH = 0;                                                      // taille du dessin, relue seulement quand elle change
 const size = () => { SW = scene.clientWidth; SH = scene.clientHeight; };
-let R = 8, Y1 = -40, big = 1, dragS = null, raf = 0;
-// chariot jamais plus petit que 96 points, même sous un plafond très haut : il reste bien plus grand que la poignée
+let dragS = null, raf = 0;
 // une seule vue : le chariot au centre, le radar se règle à gauche, le plafond à droite ; l'échelle laisse toujours la place aux deux poignées
+const ECRASE = 1.7;                                                       // les pneus portent à plat : ils descendent un peu plus que la hauteur des crampons sous le bord du sol, dessiné par-dessus
 const TR = { w: 1.5585, x: .2962, foot: 0, h: .9968 };                  // dessin du chariot : largeur pour 1 de hauteur, axe du radar, sol, hauteur utile
-// le plafond se mesure depuis le toit du chariot : réglé au plus bas (2 m au-dessus du radar), sa ligne reste à GAP points du radar ; les deux réglages ne peuvent pas se toucher
-// R : mètres affichés au-dessus de ce minimum
-const goal = () => clamp((edit.dist - 2) * 1.25, 8, 23);
+// le dessin ne bouge jamais : chariot et ligne du plafond restent en place, seuls les chiffres tournent ; la ligne est le plus haut possible, sans s'éloigner de plus de 300 points du toit
 function geo() {
-  const w = SW, h = SH, top = 100, gnd = h - 40, H = gnd - top, GAP = clamp(H * .23, 84, 100), on = Math.min(w * .385, H * .38) + (mast - 2.5) * 14, hM = on + (Math.max(on, Math.min((w - 92) / TR.w, H * .5)) - on) * big, yM = gnd - hM, px = (yM - GAP - top) / R;
-  return { w, h, gnd, hM, yM, GAP, px, y1: ok ? yM - GAP - (edit.dist - 2) * px : -40 };
+  const w = SW, h = SH, top = 52, gnd = h - 40, H = gnd - top, hM = Math.min(w * .385, H * .38), yM = gnd - hM;
+  return { w, h, gnd, hM, yM, y1: Math.max(92, yM - 300) };
 }
-let pw = 0, tint = 0;                                                // mise en ligne, passage au vert
+let pw = 0, tint = 0, vis = 0, deploi = 0;                                       // mise en ligne, passage au vert, apparition de la ligne et des cases
 const DIM = document.createElement('canvas'), BG = [255, 255, 255], G = (v, al = 1) => `rgba(${v},${v + 1},${v + 3},${al})`, INK = al => `rgba(22,24,28,${al})`, mix = al => `rgba(${[[22, 28], [24, 127], [28, 67]].map(([a, b]) => Math.round(a + (b - a) * tint))},${al})`;
 // deux calques, chacun redessiné seulement si ce qu'il montre a changé : dessous, le faisceau et le plafond ; dessus, le chariot
 const seen = {}, fresh = (k, ...v) => { const n = v.join(); if (seen[k] === n) return false; seen[k] = n; return true; };
@@ -161,90 +175,286 @@ function layer(c, w, h, d) {
   return [x, (a, b, e, f, wd, st) => { x.strokeStyle = st; x.lineWidth = wd; x.beginPath(); x.moveTo(a, b); x.lineTo(e, f); x.stroke(); }];
 }
 function drawScene() {
-  const { w, h, gnd, hM, yM } = geo(), y1 = Y1, d = Math.min(devicePixelRatio || 1, 2); if (!w || !h) return;
-  const cx = w / 2, iw = hM * TR.w, ih = hM / TR.h, ix = Math.max(cx - iw * .497, Math.min(62, w - 14 - iw)), iy = gnd - ih * (1 - TR.foot), xs = ix + iw * TR.x;
-  if (fresh('fond', w, h, d, ok, y1.toFixed(1), yM.toFixed(1), xs.toFixed(1), pw.toFixed(2), tint.toFixed(2))) {
+  const { w, h, gnd, hM, yM, y1 } = geo(), d = Math.min(devicePixelRatio || 1, 2); if (!w || !h) return;
+  const cx = w / 2, iw = hM * TR.w, ih = hM / TR.h, ix = Math.max(cx - iw * .497, Math.min(62, w - 14 - iw)) + 10, iy = gnd - ih * (1 - TR.foot) + ECRASE * iw / 341, xs = ix + iw * TR.x;
+  const oM = ROUE.mast.f + (ROUE.mast.q - ROUE.mast.f) * ROUE.mast.vu, oP = ROUE.max.f + (ROUE.max.q - ROUE.max.f) * ROUE.max.vu, lu = inconnu && !demande;
+  if (fresh('fond', oM.toFixed(1), oP.toFixed(1), lu, w, h, d, vis.toFixed(2), deploi.toFixed(3), y1.toFixed(1), yM.toFixed(1), xs.toFixed(1), pw.toFixed(2), tint.toFixed(2))) {
     const [x, seg] = layer(scene, w, h, d);
-    if (ok) {
-      const half = (yM - y1) * .40; x.fillStyle = mix((.055 + .055 * tint) * pw); x.beginPath(); x.moveTo(xs - 4, yM); x.lineTo(xs - half, y1); x.lineTo(xs + half, y1); x.lineTo(xs + 4, yM); x.fill();   // faisceau : un aplat discret, sans animation
-      seg(w - 46, y1 + 24, w - 46, gnd, 1, G(120));                        // cote du plafond
-      seg(0, y1, w, y1, 4, '#0b5fd9');                                     // la ligne est le réglage : bleue comme sa poignée, toujours ; la détection se lit dans le titre, le faisceau et la jauge
+    if (vis) {
+      x.globalAlpha = vis; seg(94, yM, xs - iw * .05, yM, 1, G(120));      // de la case au radar
+
+const e = lisse((deploi - .45) / .4);
+      const cote = (X, a, b) => { seg(X, a, X, b - 1, 1.5, '#0b5fd9'); x.fillStyle = '#0b5fd9'; x.beginPath(); x.moveTo(X, b); x.lineTo(X - 4, b - 9); x.lineTo(X + 4, b - 9); x.fill(); };
+      cote(28, yM + oM, gnd - 1); if (e) { x.globalAlpha = vis * e; if (lu) seg(xs + iw * .05, yM, w - 14, yM, 1, G(120)); cote(w - 28, y1 + oP, lu ? yM - 1 : gnd - 1); x.globalAlpha = vis; }      // chariot inconnu : le radar compte la limite depuis lui-même, la cote s'arrête à sa hauteur
+      if (e) seg(xs * (1 - e), y1, xs + (w - xs) * e, y1, 4, '#0b5fd9');                                     // d'un bord à l'autre, bleue, toujours ; la détection se lit dans le titre, le faisceau et la jauge
     }
   }
-  if (fresh('chariot', w, h, d, ok, hM.toFixed(1), pw.toFixed(2), CH.width)) {
+  if (fresh('chariot', yM.toFixed(1), w, h, d, hM.toFixed(1), pw.toFixed(2), CH.width)) {
     const [x, seg] = layer(front, w, h, d);
     if (CH.width > 300) {
       x.imageSmoothingQuality = 'high'; x.drawImage(CH, ix, iy, iw, ih);
       if (pw < 1) { if (DIM.width !== CH.width) { DIM.width = CH.width; DIM.height = CH.height; const q = DIM.getContext('2d'); q.drawImage(CH, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = `rgb(${BG})`; q.fillRect(0, 0, DIM.width, DIM.height); } x.globalAlpha = .12 * (1 - pw); x.drawImage(DIM, ix, iy, iw, ih); x.globalAlpha = 1; }   // hors ligne : estompé
     }
-    seg(0, gnd, w, gnd, 1.5, INK(1));                                      // sol, par-dessus le contour blanc des roues
-    if (ok) { seg(46, yM + 24, 46, gnd, 1, G(120)); seg(70, yM, xs - iw * .05, yM, 1, G(120)); }   // cote du radar
+    //                                      // sol, par-dessus le contour blanc des roues
   }
-  const [cM, cP] = $('cells').children, serre = ok && yM - y1 < 94, at = v => Math.round((v - 24) * d) / d;       // calées sur les pixels : textes toujours nets
-  if (fresh('radar', at(yM), serre)) { cM.style.transform = `translateY(${at(yM)}px)`; cM.classList.toggle('serre', serre); }
-  if (fresh('plafond', at(y1))) cP.style.transform = `translateY(${at(y1)}px)`;
-  if (fresh('large', w)) cP.style.setProperty('--w', w - 104 + 'px');
+  TJ.ix = ix; TJ.iw = iw; if (fresh('roues', ix.toFixed(1), gnd, iw.toFixed(1))) wheels(ix, gnd, iw / 341);
+  if (fresh('pneus', pw.toFixed(2), CH.width > 300)) for (const e of document.querySelectorAll('.ro')) e.style.opacity = CH.width > 300 ? 1 - .12 * (1 - pw) : 0;
+  const [cM, cP] = $('cells').children, at = v => Math.round((v - 24) * d) / d;       // calées sur les pixels : textes toujours nets
+  if (fresh('radar', at(yM))) { cM.style.transform = `translateY(${at(yM)}px)`; $('regle').style.transform = `translateY(${at(yM) - 72}px)`; }
+  if (fresh('vis', vis.toFixed(2), deploi.toFixed(2))) { const a = Math.min(1, vis * 2.5), b = a * lisse((deploi - .5) / .22); for (const e of [$('regle'), cM]) e.style.opacity = a; for (const e of [$('regle2'), cP]) e.style.opacity = b; }
+  TJ.xs = xs; TJ.half = Math.min((yM - y1) * .4, w - 120 - xs); batir(d); if (fresh('onde', xs.toFixed(1), yM.toFixed(1), y1.toFixed(1), w)) { const R = yM - y1, o = $('onde'), A = Math.atan(Math.min((yM - y1) * .4, w - 120 - xs) / R) * .94, X = Math.sin(A) * R, Y = R - Math.cos(A) * R; o.setAttribute('viewBox', `${-X - 4} -4 ${2 * X + 8} ${Y + 8}`); o.style.cssText += `;left:${xs - X - 4}px;top:${y1 - 4}px;width:${2 * X + 8}px;height:${Y + 8}px;transform-origin:${X + 4}px ${R + 4}px`; o.firstElementChild.setAttribute('d', `M${-X} ${Y}A${R} ${R} 0 0 1 ${X} ${Y}`); }
+  if (ok) for (const k in ROUE) molette(k, d);
+  if (fresh('plafond', at(y1))) { cP.style.transform = `translateY(${at(y1)}px)`; $('regle2').style.transform = `translateY(${at(y1) - 72}px)`; }
+  if (fresh('large', w)) cP.style.setProperty('--w', w - 146 + 'px');
 }
-// le doigt peut partir de n'importe où : c'est la ligne la plus proche qui bouge
+// ce que voit le radar : un plafond plus bas que la limite passe au-dessus du chariot ; sinon rien. Ni intérieur ni extérieur : un grand local à plafond haut compte comme l'extérieur. Ce plafond est posé sur le sol : il avance exactement avec lui
+// m : bâtiments en cours, de a à b, en points de sol ; vu : dernier état dessiné ; t : depuis quand l'état a changé (un clignotement de moins de 0,35 s ne construit rien) ; bv : apparition ; choc : l'onde vient de toucher le toit
+const BAT = { m: [], vu: null, t: 0, bv: 0, choc: 0 }, TOIT = 58;       // TOIT : dessous du toit, en points sous la ligne du plafond réglé (il est forcément plus bas, puisque détecté)
+const sous = x => BAT.m.some(z => RO.sol + x >= z.a && RO.sol + x < z.b);
+function suivre(dt, t) {
+  if (TJ.e === 'dehors') { BAT.m = []; BAT.vu = null; BAT.bv = 0; return false; }
+  if (ok && live != null && live !== BAT.vu) {
+    const debut = BAT.vu == null && !BAT.bv; if (!BAT.t) BAT.t = t;
+    if (debut || calmMQ.matches) { BAT.m = live ? [{ a: -1e9, b: 1e9 }] : []; BAT.vu = live; BAT.t = 0; }                    // à l'arrivée, le bâtiment est déjà là
+    else if (t - BAT.t > 350) { const bord = RO.sol + SW + 12; if (live) BAT.m.push({ a: bord, b: 1e9 }); else for (const z of BAT.m) z.b = Math.min(z.b, bord); BAT.vu = live; BAT.t = 0; }
+  } else BAT.t = 0;
+  BAT.m = BAT.m.filter(z => z.b > RO.sol - 20);
+  const a = ok && !demande && vis > .5 ? 1 : 0, v0 = BAT.bv, c0 = BAT.choc; BAT.bv = calmMQ.matches || Math.abs(a - BAT.bv) < .01 ? a : BAT.bv + (a - BAT.bv) * (1 - Math.exp(-dt * (a ? 7 : 22))); BAT.choc = Math.max(0, BAT.choc - dt / .55);
+  return BAT.bv !== v0 || BAT.choc !== c0 || BAT.t > 0;
+}
+function batir(d) {
+  const { w, h, gnd, yM, y1 } = geo(), xs = TJ.xs, yT = y1 + TOIT, Z = BAT.m.map(z => [z.a - RO.sol, z.b - RO.sol]).filter(z => z[0] < w + 12 && z[1] > -12), bv = Z.length ? BAT.bv : 0;
+  if (!fresh('bati', w, h, d, y1, bv.toFixed(2), bv ? (RO.sol * d).toFixed(0) : 0, Z.map(z => z.map(v => Math.max(-99, Math.min(9999, v)).toFixed(1))).join(), vis.toFixed(2), deploi.toFixed(3), pw.toFixed(2), tint.toFixed(2), BAT.choc.toFixed(2), xs.toFixed(1))) return;
+  const [x] = layer($('bati'), w, h, d), px = v => Math.round(v * d) / d;
+  if (bv) for (const [a, b] of Z) {                                      // poteaux, lampes, plafond
+    const A = Math.max(-20, a), B = Math.min(w + 20, b); x.globalAlpha = bv; 
+    const t0 = RO.sol + A, t1 = RO.sol + B;
+    x.fillStyle = '#e3e7eb'; for (let n = Math.ceil((t0 - 10) / 260); n * 260 < t1; n++) { const X = n * 260 - RO.sol; if (X > a + 14 && X < b - 14) x.fillRect(px(X), yT, 9, gnd - yT); }
+    for (let n = Math.ceil((t0 - 50) / 130 - .5); (n + .5) * 130 < t1; n++) { const X = (n + .5) * 130 - RO.sol; if (X < a + 30 || X > b - 60) continue; x.fillStyle = '#a7aeb6'; x.fillRect(px(X) + 4, yT, 1.5, 9); x.fillRect(px(X) + 26.5, yT, 1.5, 9); x.beginPath(); x.roundRect(px(X), yT + 8, 32, 5, 1.5); x.fill(); }
+    x.fillStyle = '#a7aeb6'; x.fillRect(A === a ? a - 10 : A, yT - 10, (B === b ? b + 10 : B) - (A === a ? a - 10 : A), 10);
+  }
+  if (!vis) return; x.globalAlpha = vis;
+  // faisceau : dehors, il monte jusqu'à la hauteur réglée ; dans le bâtiment, le toit l'arrête
+  const f = lisse(deploi / .6), hy = yM + 3 + (y1 - yM - 3) * f, hx = 4 + (TJ.half - 4) * f; if (!f) return;
+  const cone = (X0, X1, top, c) => { if (X1 <= X0) return; x.save(); x.beginPath(); x.rect(X0, top, X1 - X0, gnd); x.clip(); x.fillStyle = c; x.beginPath(); x.moveTo(xs - 4, yM + 3); x.lineTo(xs - hx, hy); x.lineTo(xs + hx, hy); x.lineTo(xs + 4, yM + 3); x.fill(); x.restore(); };
+  const S = bv > .5 ? Z : []; let q = 0; for (const [a, b] of S) { cone(q, a, 0, INK(.055 * pw)); cone(Math.max(0, a), Math.min(w, b), yT, mix((.055 + .075 * tint) * pw)); q = Math.max(q, b); } cone(q, w, 0, INK(.055 * pw));
+  if (BAT.choc && sous(xs)) { const l = TJ.half * (yM - yT) / (yM - y1); x.globalAlpha = lisse(BAT.choc); x.fillStyle = '#0d8a43'; x.beginPath(); x.roundRect(xs - l, yT - 2, 2 * l, 4, 2); x.fill(); }      // écho : le toit s'éclaire là où l'onde l'a touché
+}
+// le chariot roule : le sol défile et les roues tournent de la même longueur (angle = distance / rayon), donc sans glisser.
+// deux tambours identiques, comme ceux d'un cadenas à chiffres : le radar à gauche, à hauteur du toit ; le plafond à droite, sur sa ligne. Au repos, une case fermée : la valeur entre deux flèches ; sous le doigt, elle s'ouvre et le tambour apparaît. Doigt vers le haut : la valeur monte
+// u : mètres par cran ; pas : points de doigt par cran ; q : rayon du tambour ; g, l : bord gauche et largeur ; f : demi-hauteur de la fenêtre au repos ; p : position au centre, en crans, en continu ; vu : 0 au repos, 1 fenêtre grande ouverte, le temps du réglage ; reste : heure jusqu'à laquelle elle reste ouverte
+const ROUE = {
+  mast: { id: 'regle', u: .1, pas: 41, q: 84, W: 104, g: 12, l: 78, f: 36, b: 17, gros: 25, fin: 19 },
+  max: { id: 'regle2', u: 1, pas: 41, q: 90, W: 124, g: 10, l: 92, f: 42, b: 21, gros: 34, fin: 25 },
+};
+for (const k in ROUE) Object.assign(ROUE[k], { p: val(k) / ROUE[k].u, vu: 0, reste: 0 });
+let spin = null;                                                         // la roue qui tourne seule : k laquelle, v crans par seconde, to cran d'arrivée une fois connu
+const garde = (k, ms) => { ROUE[k].reste = performance.now() + ms; setTimeout(kick, ms + 20); };
+const haut = k => Math.round(hi(k) / ROUE[k].u), bas = k => Math.round(lo(k) / ROUE[k].u), cran = (k, n) => clamp(Math.round(n), bas(k), haut(k)), pose1 = (k, n) => set(k, k === 'max' ? Math.round(n) : n * ROUE[k].u), axe = k => k === 'max' ? geo().y1 : geo().yM;
+function molette(k, d) {
+  const w = ROUE[k], top = haut(k), bot = bas(k), { p, vu, q, b, W } = w, c = $(w.id), H = 192, m = H / 2, v = val(k) / w.u, bat = Math.abs(v - Math.round(v)) > .01 ? v : null;   // bat : valeur lue dans le radar qui tombe entre deux crans, montrée telle quelle
+  const lit = inconnu && !demande ? k === 'max' ? String(Math.floor(radar.p.dist + 1e-6)) : '?' : '';      // autre chariot, simple lecture
+  if (!fresh(w.id, p.toFixed(3), top, bot, d, vu.toFixed(3), ok, bat, lit)) return; c.width = W * d; c.height = H * d;
+  const x = c.getContext('2d'), h = w.f + (q - w.f) * vu, G = k === 'max' && bat != null ? 25 : w.gros, A = clamp((vu - .15) / .55, 0, 1), F = clamp(1 - vu * 3 - Math.abs(p - v) * 5, 0, 1);   // A : le tambour (chiffres voisins, crans), F : les flèches
+  x.scale(d, d); x.textBaseline = 'middle';
+  x.beginPath(); x.roundRect(w.g, m - h, w.l, 2 * h, 6); x.clip();
+  const o = x.createLinearGradient(0, m - q, 0, m + q); for (let i = 0; i <= 12; i++) { const t = i / 6 - 1, e = 1 - Math.sqrt(Math.max(0, 1 - t * t)); o.addColorStop(i / 12, `rgb(${[[250, 168], [251, 175], [252, 184]].map(([a, z]) => Math.round(a + (z - a) * vu * Math.min(1, e * 1.35)))})`); }   // presque blanc, plus gris là où le tambour tourne le dos
+  x.fillStyle = o; x.fillRect(w.g, 0, w.l, H);
+  const en = (n, f) => { const a = (n - p) * w.pas / q; if (Math.abs(a) > 1.5) return; x.save(); x.translate(0, m + q * Math.sin(a)); x.scale(1, Math.cos(a)); f(Math.cos(a)); x.restore(); };
+  x.fillStyle = '#8d949c'; for (let n = Math.floor(p) - 5; n < p + 5; n++) if (n >= bot && n < top) for (const t of [0, .25, .5, .75]) en(n + t, e => { x.globalAlpha = .9 * e * A; const L = t ? 4 : 8; x.fillRect(w.g, -.75, L, 1.5); x.fillRect(w.g + w.l - L, -.75, L, 1.5); });   // crans sur les deux bords : ils tournent avec les chiffres
+  const X = w.g + w.l / 2;                                             // « 8 m » est un seul bloc, même couleur et même graisse, centré sur l'axe des flèches
+  // chaque valeur grossit et bleuit peu à peu en approchant du centre : jamais coupée, jamais deux tailles à la fois
+  const fn = `600 ${G}px Saira,sans-serif`, fu = `600 ${G * .66}px Saira,sans-serif`; x.font = fu; const lu = x.measureText('m').width, e0 = G * .16; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  const un = (n, t) => en(n, e => {
+    const u = bat != null && n !== bat ? 0 : clamp((.85 - Math.abs(n - p)) / .75, 0, 1), c = u * u * (3 - 2 * u), z = (w.fin + (G - w.fin) * c) / G, al = c + (1 - c) * .9 * e * A; if (al < .01) return;
+    x.globalAlpha = al; x.fillStyle = `rgb(${[[95, 11], [103, 95], [112, 217]].map(([a, b]) => Math.round(a + (b - a) * c))})`; x.translate(X, 0); x.scale(z, z);
+    x.font = fn; const l = x.measureText(t).width, a = -(l + e0 + lu) / 2; x.fillText(t, a, G * .355); x.font = fu; x.fillText('m', a + l + e0, G * .355);
+  });
+  if (lit) { x.save(); x.translate(X, m); x.fillStyle = '#0b5fd9'; x.font = fn; const g = k === 'max' ? 34 : G; x.font = `600 ${g}px Saira,sans-serif`; const l = x.measureText(lit).width, u = `600 ${g * .66}px Saira,sans-serif`, z = lit === '?' ? 0 : (x.font = u, x.measureText('m').width + g * .16), a = -(l + z) / 2; x.font = `600 ${g}px Saira,sans-serif`; x.fillText(lit, a, g * .355); if (z) { x.font = u; x.fillText('m', a + l + g * .16, g * .355); } x.restore(); }
+  else for (let n = bot; n <= top; n++) if (bat == null || n !== Math.round(bat)) un(n, k === 'max' ? n : f1(n / 10));
+  if (bat != null && !lit) un(bat, f1(bat * w.u));
+  x.globalAlpha = 1;
+  if (F) { x.globalAlpha = F; x.strokeStyle = '#0b5fd9'; x.lineWidth = 2.4; x.lineCap = x.lineJoin = 'round'; for (const n of [-1, 1]) { if (lit ? k === 'max' : n < 0 ? v >= top : v <= bot) continue; const y = m + n * (b + 5); x.beginPath(); x.moveTo(X - 7, y); x.lineTo(X, y + n * 6); x.lineTo(X + 7, y); x.stroke(); } x.globalAlpha = 1; }
+  x.strokeStyle = '#aab1b9'; x.lineWidth = 2; x.beginPath(); x.roundRect(w.g, m - h, w.l, 2 * h, 6); x.stroke();                      // liseré (la moitié extérieure est coupée)
+}
+// roue lancée : elle garde l'élan du doigt et freine, dépasse un peu son cran et y revient ; arrivée au bout, elle tape et rebondit d'autant plus qu'elle allait vite. Un seul rebond : le retour ne repasse jamais de l'autre côté
+function lance(k, to, v) { spin = { k, to: to == null ? null : cran(k, to), v, w: 15, z: 1, s: 0 }; kick(); }      // to : cran visé (sans élan), sinon v, l'élan
+function tourne(dt) {
+  const S = spin, k = S.k, w = ROUE[k], top = haut(k), bot = bas(k), n = Math.ceil(dt / .002), h = dt / n;
+  for (let i = 0; i < n; i++) {
+    if (S.to == null) {
+      w.p += S.v * h; S.v *= Math.exp(-h / .3);
+      if (w.p >= top || w.p <= bot) { S.to = w.p >= top ? top : bot; if (Math.abs(S.v) > 4) try { navigator.vibrate && navigator.vibrate([35, 45, 35]); } catch { } S.v = 36 * Math.tanh(S.v / 36); S.w = 14; S.z = .36; S.s = Math.sign(S.v); }
+      else if (Math.abs(S.v) < 5) { S.to = cran(k, w.p + S.v * .3); S.w = 14; S.z = .42; S.s = Math.sign(S.v); }
+    } else { S.v += (S.w * S.w * (S.to - w.p) - 2 * S.z * S.w * S.v) * h; w.p += S.v * h; if (S.s && S.v * S.s <= 0) { S.s = 0; S.z = 1; } }
+  }
+  if (S.to != null && (calmMQ.matches || Math.abs(w.p - S.to) < .012 && Math.abs(S.v) < .15)) { w.p = S.to; spin = null; garde(k, 120); }
+  pose1(k, S.to != null && Math.abs(w.p - S.to) < 1 ? S.to : w.p); if (!spin) keep = null;                         // pendant le rebond, la valeur ne bouge plus
+}
+const cale = () => { if (!spin) return false; const k = spin.k; spin = null; pose1(k, ROUE[k].p); keep = null; garde(k, 120); return true; };   // un doigt se pose : la roue s'arrête net
+const elast = e => 16 * (1 - Math.exp(-Math.max(0, e) / 50));             // tirée au-delà du bout : 16 points au plus, de plus en plus dur
+function stop(side) { if (dragS.stop === side) return; dragS.stop = side; if (side) try { navigator.vibrate && navigator.vibrate([35, 45, 35]); } catch { } }   // side : 1 bout haut, -1 bout bas, 0 rien
+// le chariot roule : le sol et les deux roues sont trois animations de la puce graphique, menées à la même vitesse ; la roue fait un tour pendant que le sol avance de son périmètre, donc rien ne glisse
+// vite sans plafond, lentement sous un plafond (ce que le radar commande au vrai chariot), à l'arrêt pendant un réglage ou sans mesure
+const VMAX = 230, LENT = 60, RO = { v: 0, go: 0, sol: 0, roue: 0, r: null, on: 0 };      // points par seconde ; sol, roue : distance parcourue par le sol et par les roues ; r : rayon des deux roues
+// béton calculé au fur et à mesure : fond marbré et cailloux tirés au hasard, par tranches préparées juste avant d'arriver à l'écran, puis oubliées ; il ne se répète jamais et n'a aucun raccord (le hasard dépend de la position dans l'entrepôt, donc deux tranches voisines se prolongent)
+const GRAINE = Math.random() * 1e9 | 0, BT = { d: 0, M: 0, H: 0, t: new Map(), libre: [], petit: document.createElement('canvas') };
+const hasard = (a, b) => { let h = Math.imul(a ^ GRAINE, 0x27d4eb2d) ^ Math.imul(b + 0x9e37, 0x165667b1); h = Math.imul(h ^ h >>> 15, 0x2c1b3c6d); h = Math.imul(h ^ h >>> 12, 0x297a2d39); return ((h ^ h >>> 15) >>> 0) / 4294967296; };
+const marbre = (x, y, e, k) => { x /= e; y /= e; const i = Math.floor(x), j = Math.floor(y), u = lisse(x - i), v = lisse(y - j), g = (a, b) => hasard(a + k * 7919, b + k * 104729); return (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v - .5; };
+function tranche(n) {
+  const { d, M, H } = BT, l = M / d, c = BT.libre.pop() || document.createElement('canvas'); c.width = M; c.height = H; const x = c.getContext('2d');
+  const w = Math.ceil(l) + 6, x0 = Math.floor(n * l) - 3, p = BT.petit; p.width = w; p.height = 34; const q = p.getContext('2d'), I = q.createImageData(w, 34), D = I.data;      // fond : un point de calcul par point d'écran, avec une marge qui assure la continuité
+  for (let j = 0, o = 0; j < 34; j++) for (let i = 0; i < w; i++, o += 4) { const a = x0 + i, s = marbre(a, j, 46, 1) * 13 + marbre(a, j, 9, 2) * 5 + marbre(a, j, 2.4, 3) * 5 + (hasard(a, j + 5000) - .5) * 3; D[o] = 209 + s; D[o + 1] = 211 + s; D[o + 2] = 213 + s; D[o + 3] = 255; }
+  q.putImageData(I, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(p, (x0 - n * l) * d, -2 * d, w * d, 34 * d); x.scale(d, d);
+  for (let m = n - 1; m <= n + 1; m++) for (let k = 0; k < 9; k++) {      // cailloux, ceux des voisines compris quand ils dépassent
+    const h = z => hasard(m * 64 + k, 9000 + z); if (h(0) > .86) continue; const X = (m - n + (k + .1 + .8 * h(1)) / 9) * l, Y = 5 + 23.5 * h(2), clair = h(3) > .8, r = 1 + 2 * h(4) ** 1.6; if (X < -5 || X > l + 5) continue;
+    x.fillStyle = clair ? `rgba(240,241,242,${.55 + .35 * h(5)})` : `rgba(116,120,126,${.35 + .4 * h(5)})`; x.beginPath(); for (let s = 0; s < 7; s++) { const a = s / 7 * 2 * Math.PI, R = r * (.82 + .3 * h(6 + s)); x[s ? 'lineTo' : 'moveTo'](X + Math.cos(a) * R * 1.12, Y + Math.sin(a) * R * .8); } x.closePath(); x.fill();
+  }
+  x.fillStyle = '#24272e'; x.fillRect(0, 0, l, 1.4); return c;
+}
+function peint() {                                                       // sol et roues, à partir des deux distances : une roue tourne exactement de ce qu'elle parcourt
+  const c = $('sol'), d = devicePixelRatio || 1, W = Math.round(SW * d), H = Math.round(30 * d); if (!W) return;
+  if (BT.d !== d) { BT.d = d; BT.M = Math.round(120 * d); BT.H = H; BT.t.clear(); } if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const x = c.getContext('2d'), M = BT.M, o = Math.round(RO.sol * d), a = Math.floor(o / M), b = Math.floor((o + W - 1) / M);
+  for (const [n, t] of BT.t) if (n < a || n > b + 1) { BT.t.delete(n); BT.libre.push(t); }
+  let neuf = 0; for (let n = a; n <= b + 1; n++) { if (!BT.t.has(n)) { if (n > b && neuf) break; BT.t.set(n, tranche(n)); neuf++; } if (n <= b) x.drawImage(BT.t.get(n), n * M - o, 0); }      // la suivante est prête d'avance
+  if (RO.r) document.querySelectorAll('.ro').forEach((e, n) => { e.style.transform = `rotate(${(RO.roue / RO.r[n] % (2 * Math.PI)).toFixed(4)}rad)`; });
+}
+// onde du radar : elle monte toujours, jamais l'inverse ; plafond détecté, elle est verte et va jusqu'à la ligne ; aucun plafond, elle est grise et s'efface en route.
+const OND = { t: 0, vert: false, k: 0 };
+function onde(dt) {
+  const o = $('onde'), P = 3; let e = 0, a = 0, c = '#6b747e';
+  if (ok && (OND.k = clamp(OND.k + (live != null && ok && deploi === 1 && !enCours() ? dt : -dt) * 5, 0, 1)) > 0) {      // réglage en cours : l'onde s'efface
+    OND.t = (OND.t + dt) % P; const t = OND.t; if (t < .1) { OND.vert = !!live && sous(TJ.xs); OND.touche = false; } const { yM, y1 } = geo(), eT = sous(TJ.xs) ? (yM - y1 - TOIT) / (yM - y1) : 1;
+    const u = t / 1.5; if (u < 1) { e = .06 + .94 * u; a = Math.min(1, u * 5) * (OND.vert ? .75 * (1 - lisse((u - .86) / .14)) : .42 * (1 - lisse((u - .4) / .5))); if (OND.vert) { c = '#0d8a43'; a = Math.min(1, u * 5) * .75; } if (e >= eT) { a = 0; if (OND.vert && !OND.touche && eT < 1 && OND.k > .9) { BAT.choc = 1; OND.touche = true; kick(); } } }
+  } else OND.t = 0;
+  a *= OND.k; if (fresh('ondeT', e.toFixed(3), a.toFixed(3), c)) { o.style.transform = `scale(${e.toFixed(4)})`; o.style.opacity = a; o.firstElementChild.setAttribute('stroke', c); o.firstElementChild.setAttribute('stroke-width', (2.6 / Math.max(.18, e)).toFixed(2)); }
+}
+// inertie : les pneus se tassent un peu quand le chariot freine ou accélère, la caisse pique ou se cabre de moins d'un degré
+const INC = { a: 0, v: 0 };
+function penche(dt, acc) {
+  for (let i = 0; i < 8; i++) { const h = dt / 8; INC.v += (110 * (clamp(-acc * .0021, -.6, 1.1) - INC.a) - 11 * INC.v) * h; INC.a += INC.v * h; }
+  if (Math.abs(INC.a) < .004 && Math.abs(INC.v) < .02) INC.a = INC.v = 0; if (fresh('penche', INC.a.toFixed(3))) { front.style.transformOrigin = `${TJ.ix + TJ.iw * .51}px ${geo().gnd}px`; front.style.rotate = INC.a.toFixed(3) + 'deg'; }
+}
+let roT = 0; function avance(t) {                                         // une image de roulage
+  if (TJ.e !== 'la' || !RO.v && !RO.go && !INC.a) { RO.on = 0; INC.a = INC.v = 0; penche(0, 0); OND.k = OND.t = 0; onde(0); return; }      // plus rien ne roule (déconnexion, plus de mesure) : l'onde disparaît avec le reste
+  const dt = Math.min(.1, Math.max(0, (t - roT) / 1000)); roT = t; RO.on = requestAnimationFrame(avance);
+  if (ok && live) RO.go = sous(TJ.xs) || BAT.bv < .5 ? LENT : VMAX;                                 // il ralentit en passant sous le toit
+  const v0 = RO.v; RO.v += (RO.go - RO.v) * (1 - Math.exp(-dt * (RO.go ? 2.6 : 8))); if (Math.abs(RO.go - RO.v) < 1.5) RO.v = RO.go;      // accélère et ralentit en douceur
+  RO.sol += RO.v * dt; RO.roue += RO.v * dt; flou(RO.v); peint(); if (BAT.m.length && BAT.m[0].b < RO.sol - 20) BAT.m.shift(); if (!raf) batir(Math.min(devicePixelRatio || 1, 2)); penche(dt, dt ? (RO.v - v0) / dt : 0); onde(dt);
+}
+const roule = () => { if (!RO.on) { roT = performance.now(); RO.on = requestAnimationFrame(avance); } };
+function wheels(ix, gnd, k) {
+  const E = document.querySelectorAll('.ro'); $('sol').style.top = gnd - .7 + 'px';
+  RO.r = [[31, 23], [174.5, 27.5]].map(([x, r], n) => { const s = E[n].style, q = r * k; s.width = s.height = 2 * q + 'px'; s.left = ix + x * k - q + 'px'; s.top = gnd - 2 * q + ECRASE * k + 'px'; return q; }); peint();
+}
+// entrée et sortie du chariot. Hors ligne, l'entrepôt est vide ; relié, le chariot entre par la gauche en roulant sur un sol fixe, puis la caméra le suit : il reste en place et c'est le sol qui défile. Déconnecté, il repart par la droite
+// V : vitesse du chariot sur le sol ; K : part de cette vitesse que suit la caméra. À l'écran, le chariot avance de V × (1 - K), le sol recule de V × K, et les roues tournent toujours de V : aucun glissement
+const TJ = { e: 'dehors', x: 0, t: 0, d: 0, n: 0, pas: null, base: null, ix: 0, iw: 0 };
+const lisse = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+function trajet(D, dur, v0, v1, K, libre) {                              // tableau des distances cumulées ; la vitesse libre (v0 ou v1) est calculée pour que le chariot tombe pile au bout
+  const N = 240, h = dur / N; let a = 0, b = 0; for (let i = 0; i < N; i++) { const u = (i + .5) / N, f = lisse(u), c = 1 - K(u); a += (1 - f) * c * h; b += f * c * h; }
+  if (libre === 0) v0 = (D - v1 * b) / a; else v1 = (D - v0 * a) / b;
+  const T = [[0, 0, 0]]; for (let i = 0; i < N; i++) { const u = (i + .5) / N, V = v0 + (v1 - v0) * lisse(u), k = K(u), q = T[i]; T.push([q[0] + V * (1 - k) * h, q[1] + V * k * h, q[2] + V * h]); }
+  return T;
+}
+const flou = V => { const o = lisse((V - 100) / 90).toFixed(2); if (fresh('flou', o)) for (const e of document.querySelectorAll('.fl')) e.setAttribute('opacity', o); };   // V : points par seconde
+function place(x) { if (!fresh('trajet', x.toFixed(2))) return; TJ.x = x; for (const e of [front, ...document.querySelectorAll('.ro')]) e.style.translate = x + 'px 0'; }
+function bouge(dt) {                                                      // vrai tant que le chariot est en route
+  if (!RO.r) return false;
+  if (ok ? TJ.e === 'dehors' || TJ.e === 'sort' : TJ.e === 'la' || TJ.e === 'entre') {
+    const entre = ok; TJ.e = entre ? 'entre' : 'sort'; TJ.t = 0; TJ.d = entre ? 1.5 : .95; TJ.x0 = entre ? -(TJ.ix + TJ.iw + 12) : TJ.x; const D = entre ? -TJ.x0 : SW - TJ.ix + 12 - TJ.x; if (entre) pw = 1;
+    TJ.pas = entre ? trajet(D, TJ.d, 0, VMAX, u => lisse((u - .45) / .55), 0) : trajet(D, TJ.d, RO.v, 0, u => 1 - lisse(u / .45), 1);
+    TJ.base = [RO.sol, RO.roue];
+  }
+  if (TJ.e === 'dehors' || TJ.e === 'la') { place(TJ.e === 'la' ? 0 : -3000); return false; }
+  TJ.t += calmMQ.matches ? 9 : dt; const u = Math.min(1, TJ.t / TJ.d), i = Math.min(239, Math.floor(u * 240)), f = u * 240 - i, q = [0, 1, 2].map(k => TJ.pas[i][k] + (TJ.pas[i + 1][k] - TJ.pas[i][k]) * f);
+  place(TJ.x0 + q[0]); flou((TJ.pas[i + 1][2] - TJ.pas[i][2]) / TJ.d * 240); RO.sol = TJ.base[0] + q[1]; RO.roue = TJ.base[1] + q[2]; peint();
+  if (u < 1) return true;
+  if (TJ.e === 'entre') { TJ.e = 'la'; place(0); RO.v = RO.go = VMAX; roule(); } else { TJ.e = 'dehors'; place(-3000); RO.v = RO.go = 0; }
+  return true;
+}
+function roll() {
+  if (TJ.e !== 'la') return;                                              // en route : le sol et les roues sont menés par le trajet
+  RO.go = !ok || live == null || calmMQ.matches ? 0 : live && (sous(TJ.xs) || BAT.bv < .5) ? LENT : VMAX; if (RO.v !== RO.go) roule();
+}
+let prisA = -1; addEventListener('pointerdown', e => { if (cale()) prisA = e.timeStamp; }, true);
+// une roue ne s'attrape que sur sa valeur, avec 14 points de marge au-dessus et en dessous. Ailleurs, le doigt ne règle rien
+const prise = e => { const r = scene.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return Object.keys(ROUE).find(k => { if (k === 'max' && (demande || deploi < 1)) return false; const w = ROUE[k], d = y - axe(k); return (k === 'max' ? x > SW - w.W : x < w.W) && Math.abs(d) < (w.vu > .5 ? w.q : w.f + 14); }); };
 stage.addEventListener('pointerdown', e => {
-  const r = scene.getBoundingClientRect(), y = e.clientY - r.top, c = e.target.closest('.cell');
-  act = c ? c.dataset.k : ok && e.clientX - r.left > r.width / 2 ? 'max' : 'mast';                      // ailleurs : moitié gauche, le radar ; moitié droite, le plafond
-  stage.setPointerCapture(e.pointerId); keep = null; if (act === 'mast') hold();
-  dragS = { y, v: val(act), now: y, moved: false, h: [[e.timeStamp, y]] }; draw();
+  const k = ok && vis > .5 && prise(e); if (!k) return;
+  if (inconnu && !demande) { demander(); return; }                        // regarder ne demande rien ; toucher un réglage, si
+  const pris = prisA === e.timeStamp, y = e.clientY - scene.getBoundingClientRect().top; act = k; touche = ok && !demande; if (k === 'max') conseil = true;
+  stage.setPointerCapture(e.pointerId); keep = null; if (act === 'mast' && !demande) hold();
+  dragS = { y, now: y, moved: false, stop: 0, p: ROUE[act].p, pris, vu: ROUE[act].vu > .5, h: [[e.timeStamp, y]] }; draw();
 });
-stage.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.clientY - scene.getBoundingClientRect().top; dragS.h.push([e.timeStamp, dragS.now]); if (Math.abs(dragS.now - dragS.y) > 4) dragS.moved = true; kick(); });
+stage.addEventListener('pointermove', e => { if (!dragS) return; dragS.now = e.clientY - scene.getBoundingClientRect().top; dragS.h.push([e.timeStamp, dragS.now]); if (!dragS.moved && Math.abs(dragS.now - dragS.y) > 4) { dragS.moved = true; dragS.y = dragS.now; } kick(); });
 const endS = e => {
-  const d = dragS; dragS = null;
-  if (d && d.moved && act === 'mast') { const q = d.h.filter(p => p[0] <= e.timeStamp - 60).pop(), y = q && Math.abs(q[1] - d.now) < 9 ? q[1] : d.now; set(act, d.v + (d.y - y) / 160); }   // un peu de roulis en levant le doigt : la hauteur d'avant est gardée
-  keep = null; kick();
+  const d = dragS, k = act, w = ROUE[k]; dragS = null;
+  if (d) {                                                               // lâchée : elle continue sur son élan ; appui sur un chiffre : il vient au centre
+    const u = d.h.filter(p => p[0] >= e.timeStamp - 120), a = u[0], z = u[u.length - 1], v = e.type === 'pointerup' && d.moved && u.length > 1 && z[0] > a[0] ? clamp((a[1] - z[1]) / (z[0] - a[0]) * 1000, -5200, 5200) : 0, dy = (d.y - axe(k)) / w.q;
+    if (!d.moved && !d.pris && !d.vu && Math.abs(d.y - axe(k)) > w.b) lance(k, d.y < axe(k) ? Math.floor(w.p + 1.05) : Math.ceil(w.p - 1.05), 0);   // case fermée : appui sur une flèche, un cran
+    else if (!d.moved && !d.pris && Math.abs(d.y - axe(k)) > w.b && Math.abs(dy) < 1) lance(k, w.p + Math.round(Math.asin(dy) * w.q / w.pas), 0);
+    else if (!d.moved && !d.pris) garde(k, 1200);                        // simple appui sur la valeur : la fenêtre s'ouvre un instant, rien ne change
+    else { const l = d.h.filter(p => p[0] <= e.timeStamp - 60).pop(), mou = Math.abs(v) < 130; w.p > haut(k) || w.p < bas(k) || mou ? lance(k, w.p + (mou && u.length && l && Math.abs(l[1] - d.now) < 9 ? (d.now - l[1]) / w.pas : 0), 0) : lance(k, null, v / w.pas); }
+  }
+  if (!spin) keep = null; kick();
 };
 stage.addEventListener('pointerup', endS); stage.addEventListener('pointercancel', endS);
 
 let lastT = 0, idle = true;
 function frame(t) {
-  const dt = idle ? 1 / 60 : clamp((t - lastT) / 1000, 0, .06), soft = k => 1 - Math.exp(-dt * k); lastT = t; raf = 0; let more = false, vY = null;
-  if (dragS && dragS.moved) {
-    const rate = () => Math.max(geo().px, 14), mx = () => mast + 2 + R; let v = act === 'mast' ? dragS.v + (dragS.y - dragS.now) / 160 : dragS.v + (dragS.y - dragS.now) / rate();   // radar : 16 points par dixième, quelle que soit l'échelle
-    if (act === 'max' && v > mx() - .01 && R < 23) { R = Math.min(23, R + 5 * dt); v = mx(); dragS.v = v - (dragS.y - dragS.now) / rate(); more = true; }   // tenu en haut : l'échelle s'agrandit, 5 m par seconde
-    set(act, act === 'max' ? Math.round(v) : v); if (act === 'max') vY = clamp(v, lo('max'), Math.min(hi('max'), mx()));   // le dessin dégrossit (plafond au mètre, radar au demi-mètre), la règle affine au dixième
-  } else if (!dragS) { const d = goal() - R; if (Math.abs(d) > .01) { R += d * soft(15); more = true; } else R = goal(); }
-  // la ligne suit le doigt ; elle ne bouge pas quand on règle le radar, sauf s'il arrive à sa hauteur
-  { const b = big, q = Y1; big += ((ok ? 0 : 1) - big) * soft(13); if (Math.abs(big - (ok ? 0 : 1)) < .004) big = ok ? 0 : 1; const { y1, yM, GAP, px } = geo(), mv = dragS && dragS.moved; Y1 = vY != null && ok ? yM - GAP - (vY - mast - 2) * px : mv ? Math.min(Y1, yM - GAP) : Math.abs(y1 - Y1) < .3 ? y1 : Y1 + (y1 - Y1) * soft(15); Y1 = Math.min(Y1, yM - GAP); if (big !== b || Y1 !== q) more = true; }
+  const dt = idle ? 1 / 60 : clamp((t - lastT) / 1000, 0, .06), soft = k => 1 - Math.exp(-dt * k); lastT = t; raf = 0; let more = false;
+  if (dragS && dragS.moved) {                                            // les chiffres suivent le doigt ; aux bouts, la roue résiste et vibre
+    const w = ROUE[act], q = dragS.p + (dragS.y - dragS.now) / w.pas, a = haut(act), b = bas(act), v = clamp(q, b, a);
+    w.p = v + (elast((q - a) * w.pas) - elast((b - q) * w.pas)) / w.pas; stop(q > a + 2 / w.pas ? 1 : q < b - 2 / w.pas ? -1 : 0); pose1(act, v);
+  }
+  if (spin) { tourne(dt); more = true; }
+  for (const k in ROUE) {
+    const w = ROUE[k], v = val(k) / w.u, moi = dragS && act === k, a = +(ok && (!!moi || !!spin && spin.k === k || t < w.reste || demande && k === 'mast' && vis > .9));
+    if (!moi && !(spin && spin.k === k) && w.p !== v) { w.p = Math.abs(w.p - v) < .012 || calmMQ.matches ? v : w.p + (v - w.p) * soft(14); more = true; }
+    if (w.vu !== a) { w.vu = calmMQ.matches || Math.abs(a - w.vu) < .01 ? a : w.vu + (a - w.vu) * soft(a ? 26 : 13); more = true; }
+  }
+  if (bouge(dt)) more = true;
+  { const a = +(ok && (TJ.e === 'la' || TJ.e === 'entre' && TJ.t > TJ.d * .85)); if (vis !== a) { vis = calmMQ.matches || Math.abs(a - vis) < .01 ? a : vis + (a - vis) * soft(a ? 9 : 22); more = true; } }
+  { const a = +(ok && !demande && vis > .9); if (!vis) deploi = 0; else if (a && deploi < 1) { deploi = calmMQ.matches ? 1 : Math.min(1, deploi + dt / .95); more = true; } else if (demande && deploi) { deploi = 0; more = true; } }
   // animation : seulement aux changements, l'écran reste fixe le reste du temps
-  const calmer = calmMQ.matches, go = (v, to, k) => Math.abs(to - v) < .008 ? to : v + (to - v) * Math.min(1, dt * k), dif = changed(), ch = dif.includes('dist') || dif.includes('mast');
+  const calmer = calmMQ.matches, go = (v, to, k) => Math.abs(to - v) < .008 ? to : v + (to - v) * Math.min(1, dt * k), ch = enCours();
   const p0 = pw, t0 = tint; pw = calmer ? +(ok && !box.wait) : go(pw, ok && !box.wait ? 1 : 0, 3); tint = calmer ? +(live && !ch) : go(tint, live && !ch ? 1 : 0, 4); if (pw !== p0 || tint !== t0) more = true;
-  drawScene(); idle = !more; if (more) kick();
+  if (suivre(dt, t)) more = true; { const n = !ok && TJ.e === 'dehors'; $('emet').classList.toggle('non', !n); $('emet').classList.toggle('act', n && (busy || !!box.wait)); }
+  drawScene(); roll(); idle = !more; if (more) kick();
 }
 const kick = () => { raf = raf || requestAnimationFrame(frame); };
 
-stage.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY < 0 ? .1 : -.1); }, { passive: false });
+stage.addEventListener('wheel', e => { const k = ok && vis > .5 && prise(e); if (!k) return; e.preventDefault(); act = k; step(e.deltaY < 0 ? .1 : -.1); }, { passive: false });
 $('cells').addEventListener('keydown', e => { if (e.target.dataset.k) act = e.target.dataset.k; const d = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1, PageUp: 1, PageDown: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
 
 // ---------- textes, cases, boutons ----------
-$('cells').innerHTML = [['mast', 'Radar'], ['max', 'Plafond']].map(([k, n]) => `<button class="cell" data-k="${k}"><span>${n}<b></b><i>depuis le sol</i></span><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M1.500 6L5.500 2L9.500 6M1.500 12L5.500 16L9.500 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('');
+$('cells').innerHTML = [['mast', 'Radar'], ['max', 'Ralentit si plafond sous']].map(([k, n]) => `<button class="cell" data-k="${k}"><span><u>${n}</u><b></b>${k === 'max' ? '<i>Toit + 2 m au moins</i>' : ''}</span><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M1.500 6L5.500 2L9.500 6M1.500 12L5.500 16L9.500 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('');
 const put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 const num = (v, k) => k === 'max' && Number.isInteger(v) ? v : f1(v);
 function draw() {
-  $('app').classList.toggle('regle', changed().some(k => k === 'dist' || k === 'mast')); $('app').classList.toggle('hors', !ok && !box.dev);
-  for (const c of $('cells').children) { const ap = String(c.dataset.k === act); if (c.getAttribute('aria-pressed') !== ap) c.setAttribute('aria-pressed', ap); const on = ok || c.dataset.k === 'mast'; c.hidden = !on; const t = on ? num(val(c.dataset.k), c.dataset.k) + '<small>m</small>' : '—'; if (fresh('n' + c.dataset.k, t)) c.querySelector('b').innerHTML = t; }
-  const ch = changed().length > 0, w8 = !ok && box.wait, calm = ok && !ch && (!busy || !!box.linking);
-  put($('apply'), ok ? busy && !box.linking ? 'Envoi…' : calm ? '✓ Enregistré dans le radar' : 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'); $('apply').disabled = !w8 && busy || ok && (!ch || !!box.wait);
-  $('undo').hidden = busy || !ok || !(Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
+  if (!enCours()) conseil = false; $('app').classList.toggle('conseil', conseil);
+  for (const c of $('cells').children) { const ap = String(c.dataset.k === act); if (c.getAttribute('aria-pressed') !== ap) c.setAttribute('aria-pressed', ap); const on = ok; c.hidden = !on; const t = on ? num(val(c.dataset.k), c.dataset.k) + '<small>m</small>' : '—'; if (fresh('n' + c.dataset.k, t)) c.querySelector('b').innerHTML = t; }
+  const ch = touche || changed().length > 0, w8 = !ok && box.wait, calm = ok && !demande && !ch && (!busy || !!box.linking);
+  { fresh('nomP', inconnu) && ($('cells').querySelector('[data-k=max] u').textContent = inconnu ? 'Au-dessus du radar' : 'Ralentit si plafond sous'); const T = ok && calm, b = $('apply'); if (T !== b.classList.contains('calm') || !b.firstChild) { b.textContent = ''; if (T) b.innerHTML = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8.5L7.500 14L18 2" pathLength="1" fill="none" stroke="#0d8a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Enregistré dans le radar'; } } if (!(ok && calm)) put($('apply'), ok ? busy && !box.linking ? 'Envoi…' : 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'); if (demande && ok) put($('apply'), 'Valider'); $('quest').hidden = !(demande && ok); $('apply').disabled = !w8 && busy || ok && !demande && (!ch || !!box.wait);
+  $('undo').hidden = busy || !ok || !demande && !(touche || Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
   // rien à envoyer : pas de bouton ; après un envoi réussi, la confirmation reste 2 s puis s'efface, sans que rien ne bouge
   $('apply').classList.toggle('calm', calm); $('apply').classList.toggle('vu', calm && performance.now() < saved); $('bas').classList.toggle('jauge', calm && performance.now() >= saved);
   put($('boxName'), box.dev && (box.dev.label || box.dev.name) || 'Boîtier CAN'); $('ren').disabled = !ok || busy || !!box.wait; status(); kick();
 }
-$('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; act = c.dataset.k; keep = null; draw(); });
-$('undo').addEventListener('click', () => { mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; draw(); });
+$('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; act = c.dataset.k; if (!spin) keep = null; draw(); });
+$('undo').addEventListener('click', () => { if (demande) { cale(); demande = false; draw(); return; } touche = false; mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; draw(); });
 
 // ---------- appliquer ----------
 const open = id => { openT = performance.now(); $(id).classList.add('on'); }, shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
 $('apply').addEventListener('click', () => {
   if (!ok) { if (box.wait) drop(); else connect(false); return; }
-  const n = { mast: 'Pose du radar', dist: 'Plafond', zone: 'Zone', sens: 'Sensibilité' }, t = { mast: (p, h) => fm(h), dist: (p, h) => num(r1(p.dist + h), 'max') + ' m', zone: p => ZONES[p.zone], sens: p => p.sens };
-  $('kv').innerHTML = changed().map(k => `<span>${n[k]}</span><b>${t[k](radar.p, start.mast)} → ${t[k](edit, mast)}</b>`).join(''); open('vAsk');
+  if (demande) { valide(); return; }
+  if (!changed().length && Math.abs(edit.dist - radar.p.dist) < .05) { touche = false; saved = performance.now() + 2000; setTimeout(draw, 2010); draw(); return; }      // valeur déjà dans le radar : rien à envoyer, on le dit et on referme
+  write();
 });
-$('yes').addEventListener('click', () => { shut(); write(); });
+$('inf').addEventListener('click', () => open('vInf'));                     // nom et version ; l'aide viendra ici
 $('link').addEventListener('click', () => { if (box.dev && !box.user) open('vNet'); else connect(false); });
 // au doigt : le bouton s'enfonce dès le contact, et l'appui compte au lever, même si le doigt a glissé un peu (le navigateur, lui, l'annule au-delà de 15 points)
 let tap = null, tapT = -1e9, openT = -1e9;
@@ -274,7 +484,7 @@ function slide() {
 function strip(all) {                                                    // all : bande à refaire (première mesure, taille changée, déconnexion)
   const c = $('band'), now = performance.now(), d = devicePixelRatio || 1;
   while (hist.length && hist[0][0] < now - MIN) hist.shift();
-  const m = hist.filter(h => h[1] != null); put($('pct'), m.length ? Math.round(100 * m.filter(h => h[1]).length / m.length) + ' % détecté' : '');
+  const m = hist.filter(h => h[1] != null);
   if (!m.length) { if (band.w) { band.w = 0; band.anim && band.anim.cancel(); band.anim = null; c.width = 1; } return; }
   if (all || !band.w || now - band.last > MIN) {
     band.w = Math.round($('strip').clientWidth * d); if (!band.w) return; band.t0 = now - MIN; c.width = Math.round(band.w * 2.1); c.height = Math.round(14 * d); c.style.width = c.width / d + 'px';
@@ -289,11 +499,10 @@ function strip(all) {                                                    // all 
 function tick() {
   const was = live; live = ok && performance.now() - st.t < 1500 && st.mode ? st.mode === 1 : null; status(); hist.push([performance.now(), live]);
   if (was !== live) {
-    $('st').textContent = live == null ? 'Pas de mesure' : live ? 'Plafond détecté' : 'Aucun plafond'; $('st').className = live == null ? '' : live ? 'in' : 'out'; $('sub').textContent = '\u00a0';
     if (was !== null && live !== null) { try { navigator.vibrate && navigator.vibrate(live ? 60 : [60, 80, 60]); } catch { } }
     kick();
   }
-  strip();
+  strip(); roll();
 }
 
 // ================= boîtier Bluetooth (même protocole que la console : service 0xFFE0, écriture 0xFFE9) =================
@@ -301,9 +510,10 @@ function tick() {
 const sleep = ms => new Promise(f => setTimeout(f, ms)), uu = s => `0000${s}-0000-1000-8000-00805f9b34fb`;
 const SVC = ['ffe0', 'ffe5', 'fff0', 'ffb0', 'ff00', 'ffd0', '18f0', 'ae30', 'ffc0'].map(uu);
 const be = v => [v >>> 24 & 255, v >> 16 & 255, v >> 8 & 255, v & 255];
-const FILT = [[0x400, 0xFFFFFF00], [0x711, 0xFFFFFFFF]].map(([i, m], n) => [0x12, 0x24, 11, n, 1, 1, ...be(i), ...be(m)]);   // 0x4EA et 0x404 ; 0x711 : le reste du trafic ne passe pas
+const MEMO = false;                                                      // hauteur rangée dans le radar : coupé tant que l'essai sur un vrai radar n'est pas fait (rien n'est lu ni écrit en 0x500)
+const FILT = [[0x400, 0xFFFFFF00], [0x711, 0xFFFFFFFF], [0x501, 0xFFFFFFFF]].slice(0, MEMO ? 3 : 2).map(([i, m], n) => [0x12, 0x24, 11, n, 1, 1, ...be(i), ...be(m)]);   // 0x4EA et 0x404 ; 0x711 : le reste du trafic ne passe pas
 const box = { dev: null, tx: null, q: [], gen: 0, busy: false, part: [], user: false, linking: false, kb: 0, wait: null, eye: false };
-const st = { t: -1e9, any: -1e9, mode: 0 }, RATES = [125, 250, 500, 125]; let waitP = null, nameP = null, linkTxt = '';   // 125 repris à la fin : le boîtier n'est jamais laissé à un mauvais débit
+const st = { t: -1e9, any: -1e9, mode: 0 }, RATES = [125, 250, 500, 125]; let waitP = null, waitH = null, nameP = null, linkTxt = '';   // 125 repris à la fin : le boîtier n'est jamais laissé à un mauvais débit
 
 function feed(u) {                                                       // un paquet peut couper une trame ou en contenir plusieurs
   const q = box.part;
@@ -320,6 +530,7 @@ function feed(u) {                                                       // un p
 }
 function onCan(id, d) {
   if (id === 0x4EA || id === 0x711) { st.t = performance.now(); st.mode = d[4] & 3; }
+  else if (id === 0x501 && d[0] === 0xA1 && waitH) { const f = waitH; waitH = null; f(d); }
   else if (id === 0x404 && waitP) { const f = waitP; waitP = null; f({ zone: d[0] & 3, dist: d[1] / 10, sens: d[2], baud: d[3] }); }
 }
 const limit = (p, ms) => Promise.race([p, new Promise((_, ko) => setTimeout(() => ko(new Error('Boîtier sans réponse')), ms))]);
@@ -334,6 +545,21 @@ async function send(b) {
   } finally { if (gen === box.gen) box.busy = false; }
 }
 const can = (id, d) => send([0x24, 1, 8, ...be(id), ...d]);
+// hauteur du radar rangée dans le radar lui-même : son filtre de distance reste coupé (octet 1 = 0), sa valeur mini porte la hauteur en centimètres et sa valeur maxi une marque « RL ».
+// Ainsi, n'importe quel téléphone ou PC connaît la hauteur dès la connexion. Filtre déjà utilisé par quelqu'un d'autre, ou radar qui ne répond pas : on n'y touche pas, la hauteur reste gardée ici
+const MEM = { h: null, libre: false };                                   // h : hauteur lue dans le radar ; libre : la place est vide ou déjà à nous
+async function lireH(ms = 500) {
+  if (!MEMO) return false;
+  for (let k = 0; k < 2; k++) {
+    const w = new Promise(f => { waitH = f; }); can(0x500, [0x21, 0, 0, 0, 0, 0, 0, 0]); const d = await Promise.race([w, sleep(ms)]);
+    if (d) { const m = d[4] === 0x52 && d[5] === 0x4C, h = (d[2] << 8 | d[3]) / 100; MEM.h = !d[1] && m && h >= POSE.min && h <= POSE.max ? r1(h) : null; MEM.libre = !d[1] && (m || !(d[2] | d[3] | d[4] | d[5])); return true; }
+  }
+  waitH = null; MEM.h = null; MEM.libre = false; return false;
+}
+async function rangerH(h) {                                              // seulement après « Valider » ou « Appliquer » ; relue pour être sûr
+  if (!MEMO || !MEM.libre || !box.tx || MEM.h === h) return; const c = Math.round(h * 100), n = box.gen;
+  can(0x500, [0xA1, 0, c >> 8, c & 255, 0x52, 0x4C, 0, 0]); await sleep(120); if (n === box.gen) await lireH(1500);
+}
 async function ask(d) {                                                  // lecture DD ou écriture CC : le radar répond en 0x404
   for (let k = 0; k < 2; k++) { const w = new Promise(f => { waitP = f; }); can(0x403, k ? [0xDD, 0, 0, 0, 0, 0, 0, 0] : d); const p = await Promise.race([w, sleep(1500)]); if (p) return p; }
   waitP = null; return null;
@@ -380,8 +606,9 @@ async function link(dev, again) {
     await gatt(dev, again); status();
     const p = await (box.kb ? back(dev) : find(dev));
     if (box.user) return false;
-    linkTxt = ''; const pend = ok && changed().length ? { edit: { ...edit }, mast } : null; load(p, true); wake();
-    if (pend) { edit = { ...pend.edit, baud: p.baud }; mast = pend.mast; draw(); }         // liaison revenue : le réglage en cours est gardé
+    if (await lireH()) { if (MEM.h != null) { store.set('mast', MEM.h); store.set('pose', MEM.h); store.set('dist', p.dist); } else if (MEM.libre) store.set('dist', null); } if (box.user) return false;      // hauteur écrite dans le radar : c'est elle qui compte ; place vide : chariot jamais réglé, même si sa distance nous est connue
+    linkTxt = ''; const tt = ok && touche, pend = ok && changed().length ? { edit: { ...edit }, mast } : null; load(p, true); touche = tt && !inconnu; wake();
+    if (pend && !inconnu) { edit = { ...pend.edit, baud: p.baud }; mast = pend.mast; draw(); }         // liaison revenue : le réglage en cours est gardé
     return true;
   } catch (e) {
     if (box.user) return false;
@@ -503,7 +730,7 @@ async function why(e, ms, all) {
 async function forget() {
   try { localStorage.removeItem('rl.box'); localStorage.removeItem('rl.kin'); localStorage.removeItem('rl.rate'); localStorage.removeItem('rl.kb'); for (const d of await navigator.bluetooth.getDevices()) if (d !== box.dev && d.forget) await d.forget(); } catch { }
 }
-function drop() { hang(); box.dev = null; forget(); box.wait = null; if (lock) { lock.release().catch(() => {}); lock = null; } ok = false; fail(''); st.t = -1e9; hist.length = 0; strip(true); mast = pose('pose', pose('mast', 2.2)); draw(); }
+function drop() { hang(); box.dev = null; forget(); box.wait = null; if (lock) { lock.release().catch(() => {}); lock = null; } ok = inconnu = demande = false; fail(''); st.t = -1e9; hist.length = 0; strip(true); mast = pose('pose', pose('mast', POSE.def)); draw(); }
 
 // nom écrit dans le boîtier lui-même : 14 01 longueur nom, 1 à 14 caractères simples ; réponse 14 01 81 = accepté
 const plain = t => t.normalize('NFD').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/[’‘]/g, "'").replace(/[^\x20-\x7e]/g, '').slice(0, 14);
@@ -527,16 +754,18 @@ async function write() {
   busy = false;
   if (!p) { say('Pas de réponse du radar', 'Le réglage n\'est peut-être pas passé. Réessaie.'); return; }
   const same = p.zone === want.zone && Math.abs(p.dist - want.dist) < .05 && p.sens === want.sens; radar.p = p;
-  if (same) done(); else { start = { ...p, dist: Math.max(GAP, p.dist), mast: start.mast }; edit = { ...want }; say('Réglage refusé', 'Le radar a gardé un autre réglage. Réessaie.'); }
+  if (same) done(); else { start = { ...p, dist: entier(p, start.mast), mast: start.mast }; edit = { ...want }; say('Réglage refusé', 'Le radar a gardé un autre réglage. Réessaie.'); }
 }
 let saved = 0;
-function done() { act = 'max'; saved = performance.now() + 2000; setTimeout(draw, 2010); start = { ...edit, mast }; store.set('mast', mast); store.set('pose', mast); draw(); }
+function done() { radar.eq = edit.dist; store.set('dist', radar.p.dist); touche = false; act = 'max'; saved = performance.now() + 2000; setTimeout(draw, 2010); start = { ...edit, mast }; store.set('mast', mast); store.set('pose', mast); draw(); rangerH(mast); }
 function say(t, p) { draw(); msg(t, p); }                               // problème : une fenêtre courte, impossible à manquer
 function status() {
   const on = ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
   const [t, c] = box.wait ? [box.dev.gatt.connected ? 'Attente du radar' : 'Attente du boîtier', 'warn'] : mute ? ['Radar muet', 'warn'] : on ? ['En ligne', 'good'] : busy ? [box.dev && !box.user ? 'Connexion…' : 'Recherche…', 'warn'] : linkTxt ? [linkTxt, 'err'] : ['Hors ligne', 'faint'];
   if (mute) silent(box.dev);
-  if (live == null) { const t2 = box.wait ? 'Reprise automatique' : '\u00a0'; if ($('sub').textContent !== t2) $('sub').textContent = t2; }
+  const T = live == null ? 'Pas de mesure' : live ? 'Vitesse réduite' : 'Vitesse normale', K = live == null ? '' : live ? 'in' : 'out';
+  if ($('st').textContent !== T) { $('st').textContent = T; if (!calmMQ.matches) $('st').animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); } if ($('st').className !== K) $('st').className = K;
+  { const t2 = live == null && box.wait ? 'Reprise automatique' : ''; if ($('sub').textContent !== t2) $('sub').textContent = t2; }
   if ($('lk').textContent !== t) $('lk').textContent = t; if (fresh('dot', c)) $('dot').style.background = `var(--${c})`;
 }
 let lock = null;                                                         // écran allumé tant que l'app est reliée
@@ -544,7 +773,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // l'app s'ouvre depuis le téléphone ; une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos
-const VER = '57a4b8811d';
+const VER = '6c6e2b3475';
 { const sw = navigator.serviceWorker; if (sw && !window.RLN) {      // dans l'app Android, c'est l'app qui s'en charge
   let had = !!sw.controller, fresh = false;
   const chk = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}), go = () => { if (fresh && !ok && !busy && !document.querySelector('.veil.on')) location.reload(); };
@@ -552,7 +781,7 @@ const VER = '57a4b8811d';
   chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { chk(); go(); } }); } }
 function boot() {
 
-  size(); R = goal(); draw(); tick(); forget(); setInterval(tick, 250);
+  size(); draw(); tick(); forget(); setInterval(tick, 250);
   if (NAT) connect(false);                                                // app Android : la liste s'ouvre d'elle-même, il ne reste qu'à toucher son boîtier
   const ro = new ResizeObserver(() => { size(); kick(); strip(true); }); ro.observe(scene);
 }

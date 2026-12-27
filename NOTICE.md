@@ -1,35 +1,39 @@
 # Radar Link (téléphone) — notice technique
-Version 3.3 — 24/12/2026
+Version 202612272125 — 27/12/2026
 
 ## Rôle
-Régler la hauteur du plafond détecté par le radar du chariot, depuis le téléphone, par le boîtier CAN Bluetooth.
-Le radar commande la réduction de vitesse en intérieur : après chaque réglage, vérifier la détection sous le plafond.
+Régler, depuis le téléphone et par le boîtier CAN Bluetooth, la hauteur de plafond sous laquelle le chariot ralentit.
+Le radar commande la réduction de vitesse : après chaque réglage, vérifier la détection sous chaque plafond, en roulant.
 
 ## Utilisation
 - Téléphone Android, avec Chrome. Menu ⋮ → « Ajouter à l'écran d'accueil » pour l'installer. Autoriser les « appareils à proximité » (et la position avant Android 12).
-- App Android : la liste des boîtiers s'ouvre d'elle-même ; toucher le sien. Version web : « Se connecter » d'abord. Régler, puis « Appliquer » et confirmer.
+- App Android : la liste des boîtiers s'ouvre d'elle-même ; toucher le sien. Version web : « Se connecter » d'abord. Régler, puis « Appliquer ».
 - La liste ne montre que les boîtiers CAN (marque « systech » ou « nations » dans les données fabricant de l'annonce, ou service de module série annoncé : FFE0, FFE5, FFF0, FFB0, FF00, FFD0, 18F0, AE30 ou FFC0 ; le nom n'est pas utilisé, il est modifiable). Absent ? Fermer la liste, puis « Tous les appareils ».
 - Aucun boîtier n'est retenu : la liste s'ouvre à chaque connexion, et l'autorisation du navigateur est rendue à la déconnexion et à l'ouverture.
 - Le boîtier est alimenté par la machine. Une fois choisi, il est guetté sans limite de temps, jusqu'à « Déconnecter » ou la fermeture de l'app : contact remis = liaison reprise seule, au même débit, réglage en cours gardé. App Android : écoute radio de ce boîtier, liaison dès qu'il émet ; une coupure trop courte pour être vue par le téléphone est repérée au silence du radar (1,5 s). Version web : nouvel essai toutes les 0,5 s.
-- État en haut à droite (point vert : en ligne ; orange : attente ; gris : hors ligne) ; le toucher montre le nom du boîtier et « Déconnecter ». Il n'y a plus de réglages avancés.
+- État de la liaison en haut à gauche (point vert : en ligne ; orange : attente ; gris : hors ligne) ; le toucher montre le nom du boîtier, « Renommer » et « Déconnecter ». Bouton « i » en haut à droite : version de l'app.
 
 ## Réglages
-- Couleurs : bleu, ce qui se règle (poignées et ligne du plafond, toujours bleue) ; vert, plafond détecté (titre, faisceau, jauge). Pendant un réglage, titre et faisceau passent au gris : la nouvelle hauteur n'est pas encore dans le radar.
-- Plafond : poignée bleue pleine, à droite, de mètre en mètre : elle suit le doigt, puis se pose sur le mètre. La hauteur est posée sur la ligne du plafond et compte depuis le sol. Tenue tout en haut, l'échelle s'agrandit.
-- Radar : poignée bleue creuse, à gauche, par 0,1 m. Elle avance moins vite que le doigt (16 points par dixième). Hors des poignées, la moitié gauche de la scène règle le radar, la droite le plafond.
-- Dessin : le plafond est placé à partir du toit du chariot. Réglé au plus bas, sa ligne reste à 84 points ou plus du radar : poignées et textes ne se touchent jamais. Le dessin n'est donc pas à l'échelle ; les valeurs affichées font foi.
-- En bas, une seule chose à la fois : « Se connecter » hors ligne ; « Annuler / Appliquer » quand un réglage attend ; « ✓ Enregistré dans le radar » pendant 2 s après un envoi réussi ; sinon la jauge de la dernière minute (historique glissant, le plus récent à droite ; vert : plafond vu ; gris : pas vu ; clair : pas de mesure). Refus ou silence du radar : une fenêtre courte.
-- Hauteur de pose : gardée dans le téléphone, pas dans le radar. La vérifier en changeant de chariot ou d'appareil.
-- Distance écrite = plafond − pose, par pas de 0,1 m, de 2 à 25 m : le plafond réglé reste au moins 2 m au-dessus du radar, et la pose s'arrête 2 m sous le plafond. Radar déjà réglé plus bas : 2 m sont proposés, à appliquer. Zone 20 m et sensibilité 10 proposées d'office.
+- À l'écran : « Ralentit si plafond sous … m », comptée depuis le sol ; hauteur du radar, à gauche, comptée aussi depuis le sol. Une flèche de cote part du sol vers chaque valeur.
+- En bas : « Vitesse réduite » (vert) si le radar voit un plafond plus bas que la limite, « Vitesse normale » sinon. C'est l'ordre donné par le radar, pas la vitesse mesurée du chariot. Un grand local à plafond haut donne « Vitesse normale », comme dehors.
+- Jauge : la dernière minute, le plus récent à droite ; vert : plafond bas vu ; gris : pas vu ; clair : pas de mesure.
+- Toucher une valeur ouvre sa roue (façon réveil) ; elle se referme seule. Limite : de mètre en mètre, conseil « Toit + 2 m au moins ». Radar : par 0,1 m, de 0 à 5 m, 2 m par défaut.
+- Dès qu'une roue est touchée, « Annuler / Appliquer » restent affichés. « Annuler » remet les valeurs enregistrées. « Appliquer » écrit dans le radar ; « ✓ Enregistré dans le radar » reste 2 s. Refus ou silence du radar : une fenêtre courte.
+- Distance écrite = limite − hauteur du radar, de 2 à 25 m : la limite reste au moins 2 m au-dessus du radar.
+- Limite toujours affichée en mètres entiers. Si le radar contient une valeur intermédiaire (8,2 m), l'app affiche le mètre du dessous ; rien n'est écrit tant que « Appliquer » n'est pas touché, mais « Appliquer » écrit exactement la valeur affichée.
+- Hauteur du radar : le radar ne la connaît pas, elle est gardée dans le téléphone. Si la distance lue n'est pas celle du dernier chariot réglé, l'app montre seulement ce que le radar sait (« Au-dessus du radar ») et « ? » pour sa hauteur. Toucher un réglage pose la question « Hauteur du radar sur ce chariot ? » ; « Valider » n'écrit rien dans le radar.
+- Limite connue : deux chariots réglés sur la même distance ne sont pas distingués. Vérifier la hauteur du radar en changeant de chariot.
+- Le dessin n'est pas à l'échelle ; les valeurs affichées font foi. Le plafond dessiné est toujours à la même place sous la limite : le radar dit seulement s'il en voit un, pas à quelle hauteur.
 - Zone 20 m et sensibilité 10 : proposées d'office à chaque « Appliquer », non modifiables à l'écran.
 - Débit : cherché seul, 125 puis 250 puis 500 kbit/s, avec un retour à 125 si rien ne répond. Radar entendu : arrêt immédiat. Sinon, si d'autres trames passent, le débit est bon et aucun autre n'est essayé. Le boîtier n'a pas d'écoute seule : un essai au mauvais débit peut perturber le bus, se connecter chariot à l'arrêt.
-- Rien n'est écrit sans confirmation. La réponse du radar est comparée au réglage demandé.
+- Rien n'est écrit sans « Appliquer ». La réponse du radar est comparée au réglage demandé.
 
 ## Protocole
 - Service 0xFFE0, écriture 0xFFE9, réception par notification.
 - `14 05 01 03` cadence ; `12 23 06 00 00 débit(4)` ; `12 24 0B banc 01 01 id(4) masque(4)` filtre ; `12 27 01 01` ouvre le CAN.
 - Trame CAN : `24 01 info id(4) données(8)`. Filtres : 0x400-0x4FF et 0x711.
 - Radar : état 0x4EA ou 0x711 (octet 4, bits 0-1 : 1 intérieur, 2 extérieur) ; 0x403 `DD` lecture, `CC 00 zone distance×10 sensibilité 00 débit 00` écriture ; réponse 0x404.
+- En attente d'essai sur un vrai radar, coupé dans cette version (`MEMO = false` dans `src.html`) : hauteur du radar rangée dans le radar. Lecture 0x500 `21`, écriture 0x500 `A1 00 hauteur_cm(2) 52 4C 00 00`, réponse 0x501 `A1 …` ; le filtre de distance reste coupé (octet 1 à 0). Filtre déjà utilisé : l'app n'y touche pas. Remise d'origine : `A1 00 00 00 00 00 00 00`.
 
 ## App Android
 - Installation : page `installer/` (QR code). Android 8 et plus. Autorisation « Appareils à proximité » (« Position » et localisation activée avant Android 12).
@@ -40,11 +44,12 @@ Le radar commande la réduction de vitesse en intérieur : après chaque réglag
 ## Fichiers
 `src.html` : source. `python3 build.py` produit `index.html`, `sw.js` et `version.json`. L'app s'ouvre depuis le téléphone, sans attendre le réseau. Une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos, jamais pendant une liaison.
 
-Affichage : deux calques (faisceau et plafond ; chariot), redessinés seulement si leur contenu change ; textes écrits seulement s'ils changent. Au repos, rien n'est redessiné ; seule la jauge glisse, déplacée par la puce graphique.
+Affichage : calques séparés (faisceau et plafond ; lignes et cotes ; valeurs ; sol ; chariot), redessinés seulement si leur contenu change. Sol en béton calculé au fur et à mesure, sans motif répété. Le chariot freine en passant sous un plafond bas ; l'onde du radar monte seulement, et s'arrête au plafond. Un changement d'état de moins de 0,35 s n'est pas dessiné. « Réduire les animations » du téléphone est respecté.
 
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+202612272125 — Nouvel écran. Réglage dit en une phrase, « Ralentit si plafond sous », et état « Vitesse normale / réduite » à la place de « plafond détecté ». Cotes depuis le sol. Roues pour les deux hauteurs. Radar de 0 à 5 m par 0,1 m, 2 m par défaut. Limite en mètres entiers. Lecture de la configuration sans rien demander ; hauteur du radar demandée seulement pour régler un autre chariot. Chariot redessiné, qui roule, freine et passe sous le plafond bas. Protocole et réglages envoyés inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone et sur la machine.
 202612241344 — Boutons : retour immédiat (enfoncement, vibration) et appui pris en compte même si le doigt glisse (marge de 40 points autour du bouton) ; avant, le navigateur annulait l'appui au-delà de 15 points. Une fenêtre à peine ouverte (250 ms) ignore l'appui, pour qu'un double appui ne valide rien. Renommage du boîtier : menu « En ligne », bouton « Renommer ». Trame `14 01 longueur nom` écrite en 0xFFE9, réponse `14 01 81` = accepté ; 1 à 14 caractères ASCII imprimables, accents convertis ; 3 essais de 700 ms, sinon « Enregistrement échoué ». Testé avec un boîtier virtuel ; renommage à vérifier sur un vrai boîtier.
 202612241105 — Numéro de version : date et heure (AAAAMMJJHHMM), écrit par `build.py`, visible en touchant l'état en haut à droite. Fenêtre de choix du boîtier à hauteur constante. Contact coupé : la jauge reste, plus de bouton grisé inutile. Point orange pendant la recherche et la connexion. Confirmation du plafond en mètres entiers.
 3.7 (24/12/2026) — Point d'état vert en ligne, orange en attente, gris hors ligne. Liste : tous les boîtiers reconnus affichent « Boîtier CAN ».
