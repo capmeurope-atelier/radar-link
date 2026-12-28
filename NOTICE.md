@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 202612281359 — 28/12/2026
+Version 202612281644 — 28/12/2026
 
 ## Rôle
 Régler, depuis le téléphone et par le boîtier CAN Bluetooth, la hauteur de plafond sous laquelle le chariot ralentit.
@@ -50,6 +50,7 @@ Affichage : calques séparés (faisceau et plafond ; lignes et cotes ; valeurs ;
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+202612281644 — Aide en trois dessins dans le bouton « i » (hauteur du radar, ligne bleue, vitesse réduite) ; la version passe en haut à droite de ce panneau.
 202612281359 — Plus aucune copie de la hauteur du radar dans le téléphone : elle est lue dans le radar, sinon « ? ». « Enregistré » affiché seulement après relecture.
 202612281250 — Hauteur du radar rangée dans le radar : relue par tout téléphone, plus de question sur un chariot déjà réglé.
 202612280911 — Limite toujours tout en haut de l'écran, quelle que soit sa taille. Flèches de cote centrées sous des cases identiques, à gauche et à droite. Le bouton « i » s'efface pendant le réglage du plafond. Protocole inchangé.
