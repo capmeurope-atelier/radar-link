@@ -50,9 +50,9 @@ header{display:flex;align-items:center}
 <style>
 .cell{will-change:transform;position:absolute;right:0;top:-36px;height:120px;width:124px;color:var(--mute);white-space:nowrap;touch-action:none;cursor:ns-resize}
 .cell svg{display:none}.cell[data-k=mast]{right:auto;left:0;width:104px}
-.cell span{position:absolute;right:124px;bottom:67px;width:var(--w);text-align:right;font-size:14px;line-height:1.25;pointer-events:none}.cell u{text-decoration:none;transition:opacity .2s}.cell i{position:absolute;right:0;bottom:0;font-style:normal;opacity:0;transition:opacity .2s}#app.conseil .cell i{opacity:1}#app.conseil .cell[data-k=max] u{opacity:0}
+.cell span{position:absolute;right:103px;bottom:67px;width:var(--w);text-align:right;font-size:14px;line-height:1.25;pointer-events:none}.cell u{text-decoration:none;transition:opacity .2s}.cell i{position:absolute;right:0;bottom:0;font-style:normal;opacity:0;transition:opacity .2s}#app.conseil .cell i{opacity:1}#app.conseil .cell[data-k=max] u{opacity:0}
 .cell b{position:absolute;opacity:0;font-weight:500}
-.cell[data-k=mast] span{width:auto;right:auto;left:98px;bottom:63px;text-align:left}
+.cell[data-k=mast] span{width:auto;right:auto;left:101px;bottom:63px;text-align:left}
 
 </style>
 
@@ -80,7 +80,7 @@ header{display:flex;align-items:center}
 #nm{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:-6px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}#nm b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ren{height:48px;padding:0 2px 0 14px;font-size:16px;font-weight:600;color:#0b5fd9;flex:none}#ren:disabled{color:#6b7079}#vNam{align-items:flex-start}#vNam .sheet{padding:calc(env(safe-area-inset-top) + 20px) 22px 20px;transform:translateY(-101%)}#vNam.on .sheet{transform:none}#nom{width:100%;height:54px;border:1.5px solid #0b5fd9;border-radius:3px;padding:0 14px;font:600 20px/1 Saira,system-ui,sans-serif;color:var(--ink);background:#fff;outline:0;-webkit-user-select:text;user-select:text}#nomN{display:flex;justify-content:space-between;margin-top:-6px!important;font-size:14px!important}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}#bxW{position:relative}#bxO{position:absolute;left:0;bottom:0}
 </style>
-<div class="veil" id="vInf"><div class="sheet" role="dialog" aria-modal="true" aria-label="Radar Link"><h2 class="nom"><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h2><div class="kv"><span>Version</span><b id="ver">202612272125</b></div><button class="big" data-close>Fermer</button></div></div>
+<div class="veil" id="vInf"><div class="sheet" role="dialog" aria-modal="true" aria-label="Radar Link"><h2 class="nom"><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h2><div class="kv"><span>Version</span><b id="ver">202612280911</b></div><button class="big" data-close>Fermer</button></div></div>
 <div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier</h2><div id="nm"><b id="boxName"></b><button id="ren">Renommer</button></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vNam"><div class="sheet" role="dialog" aria-modal="true" aria-label="Renommer le boîtier"><h2>Renommer le boîtier</h2><input id="nom" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nom du boîtier"><p id="nomN"><span>Sans accents</span><span id="nomC"></span></p><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="nomY">Enregistrer</button></div></div></div>
@@ -160,10 +160,10 @@ let dragS = null, raf = 0;
 // une seule vue : le chariot au centre, le radar se règle à gauche, le plafond à droite ; l'échelle laisse toujours la place aux deux poignées
 const ECRASE = 1.7;                                                       // les pneus portent à plat : ils descendent un peu plus que la hauteur des crampons sous le bord du sol, dessiné par-dessus
 const TR = { w: 1.5585, x: .2962, foot: 0, h: .9968 };                  // dessin du chariot : largeur pour 1 de hauteur, axe du radar, sol, hauteur utile
-// le dessin ne bouge jamais : chariot et ligne du plafond restent en place, seuls les chiffres tournent ; la ligne est le plus haut possible, sans s'éloigner de plus de 300 points du toit
+// le dessin ne bouge jamais : chariot et ligne du plafond restent en place, seuls les chiffres tournent ; la ligne est toujours tout en haut, quelle que soit la taille de l'écran ; ouverte, sa roue passe par-dessus le bouton « i », caché pendant ce temps
 function geo() {
   const w = SW, h = SH, top = 52, gnd = h - 40, H = gnd - top, hM = Math.min(w * .385, H * .38), yM = gnd - hM;
-  return { w, h, gnd, hM, yM, y1: Math.max(92, yM - 300) };
+  return { w, h, gnd, hM, yM, y1: 58 };
 }
 let pw = 0, tint = 0, vis = 0, deploi = 0;                                       // mise en ligne, passage au vert, apparition de la ligne et des cases
 const DIM = document.createElement('canvas'), BG = [255, 255, 255], G = (v, al = 1) => `rgba(${v},${v + 1},${v + 3},${al})`, INK = al => `rgba(22,24,28,${al})`, mix = al => `rgba(${[[22, 28], [24, 127], [28, 67]].map(([a, b]) => Math.round(a + (b - a) * tint))},${al})`;
@@ -181,11 +181,11 @@ function drawScene() {
   if (fresh('fond', oM.toFixed(1), oP.toFixed(1), lu, w, h, d, vis.toFixed(2), deploi.toFixed(3), y1.toFixed(1), yM.toFixed(1), xs.toFixed(1), pw.toFixed(2), tint.toFixed(2))) {
     const [x, seg] = layer(scene, w, h, d);
     if (vis) {
-      x.globalAlpha = vis; seg(94, yM, xs - iw * .05, yM, 1, G(120));      // de la case au radar
+      x.globalAlpha = vis; seg(97, yM, xs - iw * .05, yM, 1, G(120));      // de la case au radar
 
 const e = lisse((deploi - .45) / .4);
       const cote = (X, a, b) => { seg(X, a, X, b - 1, 1.5, '#0b5fd9'); x.fillStyle = '#0b5fd9'; x.beginPath(); x.moveTo(X, b); x.lineTo(X - 4, b - 9); x.lineTo(X + 4, b - 9); x.fill(); };
-      cote(28, yM + oM, gnd - 1); if (e) { x.globalAlpha = vis * e; if (lu) seg(xs + iw * .05, yM, w - 14, yM, 1, G(120)); cote(w - 28, y1 + oP, lu ? yM - 1 : gnd - 1); x.globalAlpha = vis; }      // chariot inconnu : le radar compte la limite depuis lui-même, la cote s'arrête à sa hauteur
+      cote(ROUE.mast.g + ROUE.mast.l / 2, yM + oM, gnd - 1); if (e) { x.globalAlpha = vis * e; if (lu) seg(xs + iw * .05, yM, w - 14, yM, 1, G(120)); cote(w - ROUE.max.W + ROUE.max.g + ROUE.max.l / 2, y1 + oP, lu ? yM - 1 : gnd - 1); x.globalAlpha = vis; }      // chariot inconnu : le radar compte la limite depuis lui-même, la cote s'arrête à sa hauteur
       if (e) seg(xs * (1 - e), y1, xs + (w - xs) * e, y1, 4, '#0b5fd9');                                     // d'un bord à l'autre, bleue, toujours ; la détection se lit dans le titre, le faisceau et la jauge
     }
   }
@@ -205,7 +205,7 @@ const e = lisse((deploi - .45) / .4);
   TJ.xs = xs; TJ.half = Math.min((yM - y1) * .4, w - 120 - xs); batir(d); if (fresh('onde', xs.toFixed(1), yM.toFixed(1), y1.toFixed(1), w)) { const R = yM - y1, o = $('onde'), A = Math.atan(Math.min((yM - y1) * .4, w - 120 - xs) / R) * .94, X = Math.sin(A) * R, Y = R - Math.cos(A) * R; o.setAttribute('viewBox', `${-X - 4} -4 ${2 * X + 8} ${Y + 8}`); o.style.cssText += `;left:${xs - X - 4}px;top:${y1 - 4}px;width:${2 * X + 8}px;height:${Y + 8}px;transform-origin:${X + 4}px ${R + 4}px`; o.firstElementChild.setAttribute('d', `M${-X} ${Y}A${R} ${R} 0 0 1 ${X} ${Y}`); }
   if (ok) for (const k in ROUE) molette(k, d);
   if (fresh('plafond', at(y1))) { cP.style.transform = `translateY(${at(y1)}px)`; $('regle2').style.transform = `translateY(${at(y1) - 72}px)`; }
-  if (fresh('large', w)) cP.style.setProperty('--w', w - 146 + 'px');
+  if (fresh('large', w)) cP.style.setProperty('--w', w - 125 + 'px');
 }
 // ce que voit le radar : un plafond plus bas que la limite passe au-dessus du chariot ; sinon rien. Ni intérieur ni extérieur : un grand local à plafond haut compte comme l'extérieur. Ce plafond est posé sur le sol : il avance exactement avec lui
 // m : bâtiments en cours, de a à b, en points de sol ; vu : dernier état dessiné ; t : depuis quand l'état a changé (un clignotement de moins de 0,35 s ne construit rien) ; bv : apparition ; choc : l'onde vient de toucher le toit
@@ -244,8 +244,8 @@ function batir(d) {
 // deux tambours identiques, comme ceux d'un cadenas à chiffres : le radar à gauche, à hauteur du toit ; le plafond à droite, sur sa ligne. Au repos, une case fermée : la valeur entre deux flèches ; sous le doigt, elle s'ouvre et le tambour apparaît. Doigt vers le haut : la valeur monte
 // u : mètres par cran ; pas : points de doigt par cran ; q : rayon du tambour ; g, l : bord gauche et largeur ; f : demi-hauteur de la fenêtre au repos ; p : position au centre, en crans, en continu ; vu : 0 au repos, 1 fenêtre grande ouverte, le temps du réglage ; reste : heure jusqu'à laquelle elle reste ouverte
 const ROUE = {
-  mast: { id: 'regle', u: .1, pas: 41, q: 84, W: 104, g: 12, l: 78, f: 36, b: 17, gros: 25, fin: 19 },
-  max: { id: 'regle2', u: 1, pas: 41, q: 90, W: 124, g: 10, l: 92, f: 42, b: 21, gros: 34, fin: 25 },
+  mast: { id: 'regle', u: .1, pas: 41, q: 84, W: 104, g: 9, l: 84, f: 36, b: 17, gros: 25, fin: 19 },
+  max: { id: 'regle2', u: 1, pas: 41, q: 90, W: 124, g: 31, l: 84, f: 42, b: 21, gros: 34, fin: 25 },
 };
 for (const k in ROUE) Object.assign(ROUE[k], { p: val(k) / ROUE[k].u, vu: 0, reste: 0 });
 let spin = null;                                                         // la roue qui tourne seule : k laquelle, v crans par seconde, to cran d'arrivée une fois connu
@@ -254,7 +254,7 @@ const haut = k => Math.round(hi(k) / ROUE[k].u), bas = k => Math.round(lo(k) / R
 function molette(k, d) {
   const w = ROUE[k], top = haut(k), bot = bas(k), { p, vu, q, b, W } = w, c = $(w.id), H = 192, m = H / 2, v = val(k) / w.u, bat = Math.abs(v - Math.round(v)) > .01 ? v : null;   // bat : valeur lue dans le radar qui tombe entre deux crans, montrée telle quelle
   const lit = inconnu && !demande ? k === 'max' ? String(Math.floor(radar.p.dist + 1e-6)) : '?' : '';      // autre chariot, simple lecture
-  if (!fresh(w.id, p.toFixed(3), top, bot, d, vu.toFixed(3), ok, bat, lit)) return; c.width = W * d; c.height = H * d;
+  if (!fresh(w.id, p.toFixed(3), top, bot, d, vu.toFixed(3), ok, bat, lit)) return; c.width = W * d; c.height = H * d; if (k === 'max') $('inf').style.visibility = vu > .02 ? 'hidden' : '';
   const x = c.getContext('2d'), h = w.f + (q - w.f) * vu, G = k === 'max' && bat != null ? 25 : w.gros, A = clamp((vu - .15) / .55, 0, 1), F = clamp(1 - vu * 3 - Math.abs(p - v) * 5, 0, 1);   // A : le tambour (chiffres voisins, crans), F : les flèches
   x.scale(d, d); x.textBaseline = 'middle';
   x.beginPath(); x.roundRect(w.g, m - h, w.l, 2 * h, 6); x.clip();
@@ -773,7 +773,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // l'app s'ouvre depuis le téléphone ; une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos
-const VER = '6c6e2b3475';
+const VER = '94bf2928bb';
 { const sw = navigator.serviceWorker; if (sw && !window.RLN) {      // dans l'app Android, c'est l'app qui s'en charge
   let had = !!sw.controller, fresh = false;
   const chk = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}), go = () => { if (fresh && !ok && !busy && !document.querySelector('.veil.on')) location.reload(); };

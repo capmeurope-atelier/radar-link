@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 202612272125 — 27/12/2026
+Version 202612280911 — 28/12/2026
 
 ## Rôle
 Régler, depuis le téléphone et par le boîtier CAN Bluetooth, la hauteur de plafond sous laquelle le chariot ralentit.
@@ -49,6 +49,7 @@ Affichage : calques séparés (faisceau et plafond ; lignes et cotes ; valeurs ;
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+202612280911 — Limite toujours tout en haut de l'écran, quelle que soit sa taille. Flèches de cote centrées sous des cases identiques, à gauche et à droite. Le bouton « i » s'efface pendant le réglage du plafond. Protocole inchangé.
 202612272125 — Nouvel écran. Réglage dit en une phrase, « Ralentit si plafond sous », et état « Vitesse normale / réduite » à la place de « plafond détecté ». Cotes depuis le sol. Roues pour les deux hauteurs. Radar de 0 à 5 m par 0,1 m, 2 m par défaut. Limite en mètres entiers. Lecture de la configuration sans rien demander ; hauteur du radar demandée seulement pour régler un autre chariot. Chariot redessiné, qui roule, freine et passe sous le plafond bas. Protocole et réglages envoyés inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone et sur la machine.
 202612241344 — Boutons : retour immédiat (enfoncement, vibration) et appui pris en compte même si le doigt glisse (marge de 40 points autour du bouton) ; avant, le navigateur annulait l'appui au-delà de 15 points. Une fenêtre à peine ouverte (250 ms) ignore l'appui, pour qu'un double appui ne valide rien. Renommage du boîtier : menu « En ligne », bouton « Renommer ». Trame `14 01 longueur nom` écrite en 0xFFE9, réponse `14 01 81` = accepté ; 1 à 14 caractères ASCII imprimables, accents convertis ; 3 essais de 700 ms, sinon « Enregistrement échoué ». Testé avec un boîtier virtuel ; renommage à vérifier sur un vrai boîtier.
 202612241105 — Numéro de version : date et heure (AAAAMMJJHHMM), écrit par `build.py`, visible en touchant l'état en haut à droite. Fenêtre de choix du boîtier à hauteur constante. Contact coupé : la jauge reste, plus de bouton grisé inutile. Point orange pendant la recherche et la connexion. Confirmation du plafond en mètres entiers.
