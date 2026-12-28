@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 202612280911 — 28/12/2026
+Version 202612281250 — 28/12/2026
 
 ## Rôle
 Régler, depuis le téléphone et par le boîtier CAN Bluetooth, la hauteur de plafond sous laquelle le chariot ralentit.
@@ -21,8 +21,8 @@ Le radar commande la réduction de vitesse : après chaque réglage, vérifier l
 - Dès qu'une roue est touchée, « Annuler / Appliquer » restent affichés. « Annuler » remet les valeurs enregistrées. « Appliquer » écrit dans le radar ; « ✓ Enregistré dans le radar » reste 2 s. Refus ou silence du radar : une fenêtre courte.
 - Distance écrite = limite − hauteur du radar, de 2 à 25 m : la limite reste au moins 2 m au-dessus du radar.
 - Limite toujours affichée en mètres entiers. Si le radar contient une valeur intermédiaire (8,2 m), l'app affiche le mètre du dessous ; rien n'est écrit tant que « Appliquer » n'est pas touché, mais « Appliquer » écrit exactement la valeur affichée.
-- Hauteur du radar : le radar ne la connaît pas, elle est gardée dans le téléphone. Si la distance lue n'est pas celle du dernier chariot réglé, l'app montre seulement ce que le radar sait (« Au-dessus du radar ») et « ? » pour sa hauteur. Toucher un réglage pose la question « Hauteur du radar sur ce chariot ? » ; « Valider » n'écrit rien dans le radar.
-- Limite connue : deux chariots réglés sur la même distance ne sont pas distingués. Vérifier la hauteur du radar en changeant de chariot.
+- Hauteur du radar : rangée dans le radar à « Valider » ou « Appliquer », puis relue. Tout téléphone l'affiche donc dès la connexion. Chariot jamais réglé : l'app montre seulement ce que le radar sait (« Au-dessus du radar ») et « ? » pour sa hauteur ; toucher un réglage pose la question « Hauteur du radar sur ce chariot ? ». Regarder n'écrit rien.
+- Radar qui refuse, ne répond pas, ou dont le filtre sert déjà : la hauteur reste gardée dans le téléphone. Dans ce cas seulement, deux chariots réglés sur la même distance ne sont pas distingués.
 - Le dessin n'est pas à l'échelle ; les valeurs affichées font foi. Le plafond dessiné est toujours à la même place sous la limite : le radar dit seulement s'il en voit un, pas à quelle hauteur.
 - Zone 20 m et sensibilité 10 : proposées d'office à chaque « Appliquer », non modifiables à l'écran.
 - Débit : cherché seul, 125 puis 250 puis 500 kbit/s, avec un retour à 125 si rien ne répond. Radar entendu : arrêt immédiat. Sinon, si d'autres trames passent, le débit est bon et aucun autre n'est essayé. Le boîtier n'a pas d'écoute seule : un essai au mauvais débit peut perturber le bus, se connecter chariot à l'arrêt.
@@ -33,7 +33,8 @@ Le radar commande la réduction de vitesse : après chaque réglage, vérifier l
 - `14 05 01 03` cadence ; `12 23 06 00 00 débit(4)` ; `12 24 0B banc 01 01 id(4) masque(4)` filtre ; `12 27 01 01` ouvre le CAN.
 - Trame CAN : `24 01 info id(4) données(8)`. Filtres : 0x400-0x4FF et 0x711.
 - Radar : état 0x4EA ou 0x711 (octet 4, bits 0-1 : 1 intérieur, 2 extérieur) ; 0x403 `DD` lecture, `CC 00 zone distance×10 sensibilité 00 débit 00` écriture ; réponse 0x404.
-- En attente d'essai sur un vrai radar, coupé dans cette version (`MEMO = false` dans `src.html`) : hauteur du radar rangée dans le radar. Lecture 0x500 `21`, écriture 0x500 `A1 00 hauteur_cm(2) 52 4C 00 00`, réponse 0x501 `A1 …` ; le filtre de distance reste coupé (octet 1 à 0). Filtre déjà utilisé : l'app n'y touche pas. Remise d'origine : `A1 00 00 00 00 00 00 00`.
+- Hauteur du radar rangée dans le filtre de distance du radar : lecture 0x500 `21`, réponse 0x501 `A1 01 0000 maxi(2)` ; écriture 0x500 `A1 01 00 00 maxi(2) 00 00`, maxi = 2500 + hauteur en centimètres. Le filtre va donc de 0 à 25 m au moins : il laisse passer tous les plafonds réglables. Le radar ne confirme pas l'écriture et se tait plus d'une seconde : l'app relit. Filtre déjà utilisé par autre chose : l'app n'y touche pas. Remise d'origine : `A1 00 00 00 00 00 00 00`.
+- Essais sur le vrai radar (version 1.0.2.0) : 28/12/2026, valeur écrite et relue, réglages inchangés, remise d'origine confirmée ; filtre coupé, le radar oublie les valeurs. 23/12/2026, filtre de 26 à 27 m : gardé après coupure, toit à 9 m toujours détecté. RESTE À VÉRIFIER avec 0 à 27 m : détection sous un plafond bas, à l'arrêt et en roulant.
 
 ## App Android
 - Installation : page `installer/` (QR code). Android 8 et plus. Autorisation « Appareils à proximité » (« Position » et localisation activée avant Android 12).
@@ -49,6 +50,7 @@ Affichage : calques séparés (faisceau et plafond ; lignes et cotes ; valeurs ;
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+202612281250 — Hauteur du radar rangée dans le radar : relue par tout téléphone, plus de question sur un chariot déjà réglé.
 202612280911 — Limite toujours tout en haut de l'écran, quelle que soit sa taille. Flèches de cote centrées sous des cases identiques, à gauche et à droite. Le bouton « i » s'efface pendant le réglage du plafond. Protocole inchangé.
 202612272125 — Nouvel écran. Réglage dit en une phrase, « Ralentit si plafond sous », et état « Vitesse normale / réduite » à la place de « plafond détecté ». Cotes depuis le sol. Roues pour les deux hauteurs. Radar de 0 à 5 m par 0,1 m, 2 m par défaut. Limite en mètres entiers. Lecture de la configuration sans rien demander ; hauteur du radar demandée seulement pour régler un autre chariot. Chariot redessiné, qui roule, freine et passe sous le plafond bas. Protocole et réglages envoyés inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone et sur la machine.
 202612241344 — Boutons : retour immédiat (enfoncement, vibration) et appui pris en compte même si le doigt glisse (marge de 40 points autour du bouton) ; avant, le navigateur annulait l'appui au-delà de 15 points. Une fenêtre à peine ouverte (250 ms) ignore l'appui, pour qu'un double appui ne valide rien. Renommage du boîtier : menu « En ligne », bouton « Renommer ». Trame `14 01 longueur nom` écrite en 0xFFE9, réponse `14 01 81` = accepté ; 1 à 14 caractères ASCII imprimables, accents convertis ; 3 essais de 700 ms, sinon « Enregistrement échoué ». Testé avec un boîtier virtuel ; renommage à vérifier sur un vrai boîtier.

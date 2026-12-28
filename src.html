@@ -508,7 +508,7 @@ function tick() {
 const sleep = ms => new Promise(f => setTimeout(f, ms)), uu = s => `0000${s}-0000-1000-8000-00805f9b34fb`;
 const SVC = ['ffe0', 'ffe5', 'fff0', 'ffb0', 'ff00', 'ffd0', '18f0', 'ae30', 'ffc0'].map(uu);
 const be = v => [v >>> 24 & 255, v >> 16 & 255, v >> 8 & 255, v & 255];
-const MEMO = false;                                                      // hauteur rangée dans le radar : coupé tant que l'essai sur un vrai radar n'est pas fait (rien n'est lu ni écrit en 0x500)
+const MEMO = true;                                                       // hauteur rangée dans le radar : écrite et relue sur un vrai radar le 28/12/2026
 const FILT = [[0x400, 0xFFFFFF00], [0x711, 0xFFFFFFFF], [0x501, 0xFFFFFFFF]].slice(0, MEMO ? 3 : 2).map(([i, m], n) => [0x12, 0x24, 11, n, 1, 1, ...be(i), ...be(m)]);   // 0x4EA et 0x404 ; 0x711 : le reste du trafic ne passe pas
 const box = { dev: null, tx: null, q: [], gen: 0, busy: false, part: [], user: false, linking: false, kb: 0, wait: null, eye: false };
 const st = { t: -1e9, any: -1e9, mode: 0 }, RATES = [125, 250, 500, 125]; let waitP = null, waitH = null, nameP = null, linkTxt = '';   // 125 repris à la fin : le boîtier n'est jamais laissé à un mauvais débit
@@ -543,20 +543,21 @@ async function send(b) {
   } finally { if (gen === box.gen) box.busy = false; }
 }
 const can = (id, d) => send([0x24, 1, 8, ...be(id), ...d]);
-// hauteur du radar rangée dans le radar lui-même : son filtre de distance reste coupé (octet 1 = 0), sa valeur mini porte la hauteur en centimètres et sa valeur maxi une marque « RL ».
+// hauteur du radar rangée dans le radar lui-même : dans son filtre de distance, de 0 à 25 m + la hauteur. Il laisse donc passer tous les plafonds réglables (25 m au plus). Filtre coupé, le radar oublie ses valeurs (essai du 28/12/2026).
 // Ainsi, n'importe quel téléphone ou PC connaît la hauteur dès la connexion. Filtre déjà utilisé par quelqu'un d'autre, ou radar qui ne répond pas : on n'y touche pas, la hauteur reste gardée ici
 const MEM = { h: null, libre: false };                                   // h : hauteur lue dans le radar ; libre : la place est vide ou déjà à nous
 async function lireH(ms = 500) {
   if (!MEMO) return false;
   for (let k = 0; k < 2; k++) {
     const w = new Promise(f => { waitH = f; }); can(0x500, [0x21, 0, 0, 0, 0, 0, 0, 0]); const d = await Promise.race([w, sleep(ms)]);
-    if (d) { const m = d[4] === 0x52 && d[5] === 0x4C, h = (d[2] << 8 | d[3]) / 100; MEM.h = !d[1] && m && h >= POSE.min && h <= POSE.max ? r1(h) : null; MEM.libre = !d[1] && (m || !(d[2] | d[3] | d[4] | d[5])); return true; }
+    if (d) { const mi = d[2] << 8 | d[3], h = ((d[4] << 8 | d[5]) - 2500) / 100, m = d[1] === 1 && !mi && h >= POSE.min && h <= POSE.max; MEM.h = m ? r1(h) : null; MEM.libre = m || !(d[1] | mi | d[4] | d[5]); return true; }
   }
   waitH = null; MEM.h = null; MEM.libre = false; return false;
 }
 async function rangerH(h) {                                              // seulement après « Valider » ou « Appliquer » ; relue pour être sûr
-  if (!MEMO || !MEM.libre || !box.tx || MEM.h === h) return; const c = Math.round(h * 100), n = box.gen;
-  can(0x500, [0xA1, 0, c >> 8, c & 255, 0x52, 0x4C, 0, 0]); await sleep(120); if (n === box.gen) await lireH(1500);
+  if (!MEMO || !MEM.libre || !box.tx || MEM.h === h) return; const c = 2500 + Math.round(h * 100), n = box.gen;
+  can(0x500, [0xA1, 1, 0, 0, c >> 8, c & 255, 0, 0]); await sleep(1200);      // le radar ne confirme pas et se tait plus d'une seconde : on relit ensuite
+  if (n === box.gen) await lireH(1500);
 }
 async function ask(d) {                                                  // lecture DD ou écriture CC : le radar répond en 0x404
   for (let k = 0; k < 2; k++) { const w = new Promise(f => { waitP = f; }); can(0x403, k ? [0xDD, 0, 0, 0, 0, 0, 0, 0] : d); const p = await Promise.race([w, sleep(1500)]); if (p) return p; }

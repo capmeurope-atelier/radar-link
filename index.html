@@ -80,7 +80,7 @@ header{display:flex;align-items:center}
 #nm{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:-6px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}#nm b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ren{height:48px;padding:0 2px 0 14px;font-size:16px;font-weight:600;color:#0b5fd9;flex:none}#ren:disabled{color:#6b7079}#vNam{align-items:flex-start}#vNam .sheet{padding:calc(env(safe-area-inset-top) + 20px) 22px 20px;transform:translateY(-101%)}#vNam.on .sheet{transform:none}#nom{width:100%;height:54px;border:1.5px solid #0b5fd9;border-radius:3px;padding:0 14px;font:600 20px/1 Saira,system-ui,sans-serif;color:var(--ink);background:#fff;outline:0;-webkit-user-select:text;user-select:text}#nomN{display:flex;justify-content:space-between;margin-top:-6px!important;font-size:14px!important}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}#bxW{position:relative}#bxO{position:absolute;left:0;bottom:0}
 </style>
-<div class="veil" id="vInf"><div class="sheet" role="dialog" aria-modal="true" aria-label="Radar Link"><h2 class="nom"><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h2><div class="kv"><span>Version</span><b id="ver">202612280911</b></div><button class="big" data-close>Fermer</button></div></div>
+<div class="veil" id="vInf"><div class="sheet" role="dialog" aria-modal="true" aria-label="Radar Link"><h2 class="nom"><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h2><div class="kv"><span>Version</span><b id="ver">202612281250</b></div><button class="big" data-close>Fermer</button></div></div>
 <div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier</h2><div id="nm"><b id="boxName"></b><button id="ren">Renommer</button></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vNam"><div class="sheet" role="dialog" aria-modal="true" aria-label="Renommer le boîtier"><h2>Renommer le boîtier</h2><input id="nom" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nom du boîtier"><p id="nomN"><span>Sans accents</span><span id="nomC"></span></p><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="nomY">Enregistrer</button></div></div></div>
@@ -510,7 +510,7 @@ function tick() {
 const sleep = ms => new Promise(f => setTimeout(f, ms)), uu = s => `0000${s}-0000-1000-8000-00805f9b34fb`;
 const SVC = ['ffe0', 'ffe5', 'fff0', 'ffb0', 'ff00', 'ffd0', '18f0', 'ae30', 'ffc0'].map(uu);
 const be = v => [v >>> 24 & 255, v >> 16 & 255, v >> 8 & 255, v & 255];
-const MEMO = false;                                                      // hauteur rangée dans le radar : coupé tant que l'essai sur un vrai radar n'est pas fait (rien n'est lu ni écrit en 0x500)
+const MEMO = true;                                                       // hauteur rangée dans le radar : écrite et relue sur un vrai radar le 28/12/2026
 const FILT = [[0x400, 0xFFFFFF00], [0x711, 0xFFFFFFFF], [0x501, 0xFFFFFFFF]].slice(0, MEMO ? 3 : 2).map(([i, m], n) => [0x12, 0x24, 11, n, 1, 1, ...be(i), ...be(m)]);   // 0x4EA et 0x404 ; 0x711 : le reste du trafic ne passe pas
 const box = { dev: null, tx: null, q: [], gen: 0, busy: false, part: [], user: false, linking: false, kb: 0, wait: null, eye: false };
 const st = { t: -1e9, any: -1e9, mode: 0 }, RATES = [125, 250, 500, 125]; let waitP = null, waitH = null, nameP = null, linkTxt = '';   // 125 repris à la fin : le boîtier n'est jamais laissé à un mauvais débit
@@ -545,20 +545,21 @@ async function send(b) {
   } finally { if (gen === box.gen) box.busy = false; }
 }
 const can = (id, d) => send([0x24, 1, 8, ...be(id), ...d]);
-// hauteur du radar rangée dans le radar lui-même : son filtre de distance reste coupé (octet 1 = 0), sa valeur mini porte la hauteur en centimètres et sa valeur maxi une marque « RL ».
+// hauteur du radar rangée dans le radar lui-même : dans son filtre de distance, de 0 à 25 m + la hauteur. Il laisse donc passer tous les plafonds réglables (25 m au plus). Filtre coupé, le radar oublie ses valeurs (essai du 28/12/2026).
 // Ainsi, n'importe quel téléphone ou PC connaît la hauteur dès la connexion. Filtre déjà utilisé par quelqu'un d'autre, ou radar qui ne répond pas : on n'y touche pas, la hauteur reste gardée ici
 const MEM = { h: null, libre: false };                                   // h : hauteur lue dans le radar ; libre : la place est vide ou déjà à nous
 async function lireH(ms = 500) {
   if (!MEMO) return false;
   for (let k = 0; k < 2; k++) {
     const w = new Promise(f => { waitH = f; }); can(0x500, [0x21, 0, 0, 0, 0, 0, 0, 0]); const d = await Promise.race([w, sleep(ms)]);
-    if (d) { const m = d[4] === 0x52 && d[5] === 0x4C, h = (d[2] << 8 | d[3]) / 100; MEM.h = !d[1] && m && h >= POSE.min && h <= POSE.max ? r1(h) : null; MEM.libre = !d[1] && (m || !(d[2] | d[3] | d[4] | d[5])); return true; }
+    if (d) { const mi = d[2] << 8 | d[3], h = ((d[4] << 8 | d[5]) - 2500) / 100, m = d[1] === 1 && !mi && h >= POSE.min && h <= POSE.max; MEM.h = m ? r1(h) : null; MEM.libre = m || !(d[1] | mi | d[4] | d[5]); return true; }
   }
   waitH = null; MEM.h = null; MEM.libre = false; return false;
 }
 async function rangerH(h) {                                              // seulement après « Valider » ou « Appliquer » ; relue pour être sûr
-  if (!MEMO || !MEM.libre || !box.tx || MEM.h === h) return; const c = Math.round(h * 100), n = box.gen;
-  can(0x500, [0xA1, 0, c >> 8, c & 255, 0x52, 0x4C, 0, 0]); await sleep(120); if (n === box.gen) await lireH(1500);
+  if (!MEMO || !MEM.libre || !box.tx || MEM.h === h) return; const c = 2500 + Math.round(h * 100), n = box.gen;
+  can(0x500, [0xA1, 1, 0, 0, c >> 8, c & 255, 0, 0]); await sleep(1200);      // le radar ne confirme pas et se tait plus d'une seconde : on relit ensuite
+  if (n === box.gen) await lireH(1500);
 }
 async function ask(d) {                                                  // lecture DD ou écriture CC : le radar répond en 0x404
   for (let k = 0; k < 2; k++) { const w = new Promise(f => { waitP = f; }); can(0x403, k ? [0xDD, 0, 0, 0, 0, 0, 0, 0] : d); const p = await Promise.race([w, sleep(1500)]); if (p) return p; }
@@ -773,7 +774,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // l'app s'ouvre depuis le téléphone ; une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos
-const VER = '94bf2928bb';
+const VER = '4c7831c0e4';
 { const sw = navigator.serviceWorker; if (sw && !window.RLN) {      // dans l'app Android, c'est l'app qui s'en charge
   let had = !!sw.controller, fresh = false;
   const chk = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}), go = () => { if (fresh && !ok && !busy && !document.querySelector('.veil.on')) location.reload(); };
