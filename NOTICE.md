@@ -1,5 +1,5 @@
 # Radar Link (téléphone) — notice technique
-Version 202612281250 — 28/12/2026
+Version 202612281359 — 28/12/2026
 
 ## Rôle
 Régler, depuis le téléphone et par le boîtier CAN Bluetooth, la hauteur de plafond sous laquelle le chariot ralentit.
@@ -21,8 +21,8 @@ Le radar commande la réduction de vitesse : après chaque réglage, vérifier l
 - Dès qu'une roue est touchée, « Annuler / Appliquer » restent affichés. « Annuler » remet les valeurs enregistrées. « Appliquer » écrit dans le radar ; « ✓ Enregistré dans le radar » reste 2 s. Refus ou silence du radar : une fenêtre courte.
 - Distance écrite = limite − hauteur du radar, de 2 à 25 m : la limite reste au moins 2 m au-dessus du radar.
 - Limite toujours affichée en mètres entiers. Si le radar contient une valeur intermédiaire (8,2 m), l'app affiche le mètre du dessous ; rien n'est écrit tant que « Appliquer » n'est pas touché, mais « Appliquer » écrit exactement la valeur affichée.
-- Hauteur du radar : rangée dans le radar à « Valider » ou « Appliquer », puis relue. Tout téléphone l'affiche donc dès la connexion. Chariot jamais réglé : l'app montre seulement ce que le radar sait (« Au-dessus du radar ») et « ? » pour sa hauteur ; toucher un réglage pose la question « Hauteur du radar sur ce chariot ? ». Regarder n'écrit rien.
-- Radar qui refuse, ne répond pas, ou dont le filtre sert déjà : la hauteur reste gardée dans le téléphone. Dans ce cas seulement, deux chariots réglés sur la même distance ne sont pas distingués.
+- Hauteur du radar : elle vient toujours du radar, le téléphone n'en garde aucune copie. Rangée à « Valider » ou « Appliquer », puis relue : « Enregistré dans le radar » n'est affiché qu'après cette relecture (« Envoi… » pendant ce temps, 1 à 2 s). Chariot jamais réglé, ou hauteur illisible : l'app montre seulement ce que le radar sait (« Au-dessus du radar ») et « ? » pour sa hauteur ; toucher un réglage pose la question « Hauteur du radar sur ce chariot ? », en partant de 2 m. Regarder n'écrit rien.
+- Radar qui refuse, ne répond pas, ou dont le filtre sert déjà : « Hauteur non enregistrée ». La limite se règle quand même, mais la hauteur est redemandée à la connexion suivante.
 - Le dessin n'est pas à l'échelle ; les valeurs affichées font foi. Le plafond dessiné est toujours à la même place sous la limite : le radar dit seulement s'il en voit un, pas à quelle hauteur.
 - Zone 20 m et sensibilité 10 : proposées d'office à chaque « Appliquer », non modifiables à l'écran.
 - Débit : cherché seul, 125 puis 250 puis 500 kbit/s, avec un retour à 125 si rien ne répond. Radar entendu : arrêt immédiat. Sinon, si d'autres trames passent, le débit est bon et aucun autre n'est essayé. Le boîtier n'a pas d'écoute seule : un essai au mauvais débit peut perturber le bus, se connecter chariot à l'arrêt.
@@ -50,6 +50,7 @@ Affichage : calques séparés (faisceau et plafond ; lignes et cotes ; valeurs ;
 Chariot : dessin vectoriel compris dans `src.html`. Police : Saira (licence SIL OFL 1.1), réduite aux caractères utiles et comprise dans la page.
 
 ## Historique
+202612281359 — Plus aucune copie de la hauteur du radar dans le téléphone : elle est lue dans le radar, sinon « ? ». « Enregistré » affiché seulement après relecture.
 202612281250 — Hauteur du radar rangée dans le radar : relue par tout téléphone, plus de question sur un chariot déjà réglé.
 202612280911 — Limite toujours tout en haut de l'écran, quelle que soit sa taille. Flèches de cote centrées sous des cases identiques, à gauche et à droite. Le bouton « i » s'efface pendant le réglage du plafond. Protocole inchangé.
 202612272125 — Nouvel écran. Réglage dit en une phrase, « Ralentit si plafond sous », et état « Vitesse normale / réduite » à la place de « plafond détecté ». Cotes depuis le sol. Roues pour les deux hauteurs. Radar de 0 à 5 m par 0,1 m, 2 m par défaut. Limite en mètres entiers. Lecture de la configuration sans rien demander ; hauteur du radar demandée seulement pour régler un autre chariot. Chariot redessiné, qui roule, freine et passe sous le plafond bas. Protocole et réglages envoyés inchangés. Testée avec un boîtier et un radar virtuels ; à vérifier sur un vrai téléphone et sur la machine.

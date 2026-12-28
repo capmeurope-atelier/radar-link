@@ -80,7 +80,7 @@ header{display:flex;align-items:center}
 #nm{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:-6px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}#nm b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ren{height:48px;padding:0 2px 0 14px;font-size:16px;font-weight:600;color:#0b5fd9;flex:none}#ren:disabled{color:#6b7079}#vNam{align-items:flex-start}#vNam .sheet{padding:calc(env(safe-area-inset-top) + 20px) 22px 20px;transform:translateY(-101%)}#vNam.on .sheet{transform:none}#nom{width:100%;height:54px;border:1.5px solid #0b5fd9;border-radius:3px;padding:0 14px;font:600 20px/1 Saira,system-ui,sans-serif;color:var(--ink);background:#fff;outline:0;-webkit-user-select:text;user-select:text}#nomN{display:flex;justify-content:space-between;margin-top:-6px!important;font-size:14px!important}.sheet p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}.big.alt#off{flex:0 0 136px}
 .sheet h2 small{float:right;font-size:13px;font-weight:400;color:var(--mute);line-height:26px}#bxL{height:204px;overflow-y:auto;scrollbar-gutter:stable;margin:-6px 0 0;border-top:1px solid var(--hair)}#bxL p{padding-top:16px}.bx{display:flex;width:100%;height:68px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--hair)}.bx:active{background:var(--soft)}.bx b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx small{color:var(--mute);font-size:13px}#vBox .big.alt{flex:none;width:100%}#bxW{position:relative}#bxO{position:absolute;left:0;bottom:0}
 </style>
-<div class="veil" id="vInf"><div class="sheet" role="dialog" aria-modal="true" aria-label="Radar Link"><h2 class="nom"><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h2><div class="kv"><span>Version</span><b id="ver">202612281250</b></div><button class="big" data-close>Fermer</button></div></div>
+<div class="veil" id="vInf"><div class="sheet" role="dialog" aria-modal="true" aria-label="Radar Link"><h2 class="nom"><svg viewBox="24 41.5 208 180.5" aria-hidden="true"><path d="M78.8 131.3A58 58 0 0 1 177.2 131.3M34.7 103.7A110 110 0 0 1 221.3 103.7" fill="none" stroke="#16181c" stroke-width="21" stroke-linecap="round"/><path d="M120 150.7C128 138 128 138 136 150.7L173 209.3C181 222 181 222 166 222L90 222C75 222 75 222 83 209.3Z" fill="#16181c"/></svg>Radar Link</h2><div class="kv"><span>Version</span><b id="ver">202612281359</b></div><button class="big" data-close>Fermer</button></div></div>
 <div class="veil" id="vNet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Boîtier"><h2>Boîtier</h2><div id="nm"><b id="boxName"></b><button id="ren">Renommer</button></div>
   <div class="acts"><button class="big alt" id="off">Déconnecter</button><button class="big" data-close>Fermer</button></div></div></div>
 <div class="veil" id="vNam"><div class="sheet" role="dialog" aria-modal="true" aria-label="Renommer le boîtier"><h2>Renommer le boîtier</h2><input id="nom" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nom du boîtier"><p id="nomN"><span>Sans accents</span><span id="nomC"></span></p><div class="acts"><button class="big alt" data-close>Annuler</button><button class="big" id="nomY">Enregistrer</button></div></div></div>
@@ -94,36 +94,38 @@ header{display:flex;align-items:center}
 const $ = id => document.getElementById(id), r1 = v => Math.round(v * 10) / 10, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const f1 = v => v.toFixed(1).replace('.', ','), fm = v => f1(v) + ' m';
 const ZONES = ['2 m', '8 m', '15 m', '20 m'], ZM = [2, 8, 15, 20];
-const store = { get(k, d) { try { const v = localStorage.getItem('rl.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('rl.' + k, JSON.stringify(v)); } catch { } } };
+try { for (const k of ['mast', 'pose', 'dist']) localStorage.removeItem('rl.' + k); } catch { }      // aucune hauteur n'est gardée dans le téléphone : copies des versions précédentes effacées
 
 // ---------- radar : réglages lus (distances en mètres depuis le radar) ----------
 let ok = false;                                                         // un radar est relié et ses réglages sont lus
 const radar = { p: { dist: 0, zone: 3, sens: 10, baud: 1 } };
 
 // ---------- état ----------
-// « mast » gardé = pose du dernier réglage appliqué ; « pose » = pose affichée, appliquée ou non
-const POSE = { min: 0, max: 5, def: 2 }, pose = (k, d) => { const v = store.get(k, d); return typeof v === 'number' && isFinite(v) ? r1(clamp(v, POSE.min, POSE.max)) : d; };      // hauteur du radar depuis le sol, en mètres ; 0 est une vraie valeur
-let mast = pose('mast', POSE.def), edit = { ...radar.p }, start = { ...edit, mast }, act = 'max';
+const POSE = { min: 0, max: 5, def: 2 };                                  // hauteur du radar depuis le sol, en mètres ; elle vient toujours du radar
+let mast = POSE.def, edit = { ...radar.p }, start = { ...edit, mast }, act = 'max';
 // réglages lus dans le radar : la pose changée sans appliquer garde le plafond à sa hauteur, la distance est à récrire
 // le radar ne connaît que sa distance limite ; la hauteur du radar est gardée ici. Distance lue différente de la dernière connue : c'est un autre chariot (ou la première fois). « inconnu » : on voit tout de suite ce que le radar sait vraiment, le plafond compté au-dessus de lui, et sa hauteur vaut « ? ». « demande » : l'utilisateur veut régler, l'app demande alors la hauteur
 let inconnu = false, demande = false;
-function demander() { demande = true; act = 'mast'; mast = pose('mast', POSE.def); ROUE.mast.p = val('mast') / ROUE.mast.u; draw(); }
+function demander() { demande = true; act = 'mast'; mast = POSE.def; ROUE.mast.p = val('mast') / ROUE.mast.u; draw(); }
 // plafond toujours montré au mètre entier : celui du dessous, donc un toit de cette hauteur est bien détecté par le radar. « eq » : la distance qui correspond à cette valeur ronde ; rien n'est à renvoyer pour autant
 function entier(p, m) { const c = Math.floor(r1(p.dist + m)), b = Math.ceil(r1(m + GAP)); radar.eq = c >= b ? r1(c - m) : p.dist; return r1(Math.max(c, b) - m); }
-function load(p, preset) {
-  const vu = store.get('dist', null), encore = inconnu && Math.abs(radar.p.dist - p.dist) < .05;
-  if (preset && (vu == null || Math.abs(vu - p.dist) > .05)) {
-    if (!encore) { mast = pose('mast', POSE.def); demande = false; deploi = 0; } inconnu = true; radar.p = { ...p }; edit = { ...p }; start = { ...p, mast }; act = 'mast'; ok = true; keep = null; touche = false;
+function load(p, preset, h) {                                            // h : hauteur lue dans le radar, null s'il ne la connaît pas
+  if (preset && h == null) {
+    if (!(inconnu && Math.abs(radar.p.dist - p.dist) < .05)) { mast = POSE.def; demande = false; deploi = 0; } inconnu = true; radar.p = { ...p }; edit = { ...p }; start = { ...p, mast }; act = 'mast'; ok = true; keep = null; touche = false;
     for (const k in ROUE) ROUE[k].p = val(k) / ROUE[k].u; draw(); return;
   }
-  inconnu = demande = false; const was = pose('mast', POSE.def); mast = pose('pose', was); radar.p = { ...p }; start = { ...p, mast: was };
+  inconnu = demande = false; if (h != null) mast = h; const was = mast; radar.p = { ...p }; start = { ...p, mast: was };
   if (preset) { start.zone = 3; start.sens = 10; start.dist = entier(p, was); }                       // zone 20 m et sensibilité 10 proposées d'office, rien n'est envoyé sans « Appliquer »
-  edit = { ...start, dist: r1(clamp(start.dist + was - mast, GAP, 25)) }; act = 'max'; ok = true; keep = null; touche = false;
+  edit = { ...start }; act = 'max'; ok = true; keep = null; touche = false;
   for (const k in ROUE) ROUE[k].p = val(k) / ROUE[k].u;
   draw();
 }
-// hauteur confirmée : rien n'est envoyé au radar, le plafond réellement réglé se déduit (distance + hauteur)
-function valide() { cale(); inconnu = demande = false; garde('mast', 0); store.set('mast', mast); store.set('pose', mast); store.set('dist', radar.p.dist); load(radar.p, true); act = 'max'; draw(); rangerH(mast); }
+// hauteur confirmée : elle est rangée dans le radar et relue ; la distance n'est pas récrite, le plafond réellement réglé se déduit (distance + hauteur)
+async function valide() {
+  if (busy || !box.tx) return; cale(); const h = mast, n = box.gen; busy = true; draw(); const y = await rangerH(h); if (!box.linking) busy = false; if (!ok || n !== box.gen) { draw(); return; }
+  demande = false; garde('mast', 0); load(radar.p, true, MEM.h ?? h); if (y) { saved = performance.now() + 2000; setTimeout(draw, 2010); draw(); } else perdue();
+}
+const perdue = () => say('Hauteur non enregistrée', 'Le radar ne l\'a pas gardée. ' + (MEM.h == null ? 'Elle sera redemandée.' : 'Réessaie.'));
 let live = null, busy = false;
 const hist = [];
 const val = k => k === 'mast' ? mast : r1(edit.dist + mast);
@@ -144,7 +146,7 @@ function set(k, v) {
   if (demande) { if (k !== 'mast') return false; mast = v; }              // autre chariot : la distance du radar est la vraie, c'est le plafond qui s'en déduit
   else if (k === 'mast') {                                               // les hauteurs de plafond ne bougent pas, la distance est recalculée
     if (!keep) hold();
-    mast = v; edit.dist = r1(clamp(keep.max - mast, GAP, 25)); store.set('pose', mast);
+    mast = v; edit.dist = r1(clamp(keep.max - mast, GAP, 25));
   } else edit.dist = r1(v - mast);
   try { navigator.vibrate && navigator.vibrate(k === 'max' ? 10 : Number.isInteger(v) ? 14 : 5); } catch { }
   draw(); return true;
@@ -437,14 +439,14 @@ function draw() {
   if (!enCours()) conseil = false; $('app').classList.toggle('conseil', conseil);
   for (const c of $('cells').children) { const ap = String(c.dataset.k === act); if (c.getAttribute('aria-pressed') !== ap) c.setAttribute('aria-pressed', ap); const on = ok; c.hidden = !on; const t = on ? num(val(c.dataset.k), c.dataset.k) + '<small>m</small>' : '—'; if (fresh('n' + c.dataset.k, t)) c.querySelector('b').innerHTML = t; }
   const ch = touche || changed().length > 0, w8 = !ok && box.wait, calm = ok && !demande && !ch && (!busy || !!box.linking);
-  { fresh('nomP', inconnu) && ($('cells').querySelector('[data-k=max] u').textContent = inconnu ? 'Au-dessus du radar' : 'Ralentit si plafond sous'); const T = ok && calm, b = $('apply'); if (T !== b.classList.contains('calm') || !b.firstChild) { b.textContent = ''; if (T) b.innerHTML = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8.5L7.500 14L18 2" pathLength="1" fill="none" stroke="#0d8a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Enregistré dans le radar'; } } if (!(ok && calm)) put($('apply'), ok ? busy && !box.linking ? 'Envoi…' : 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'); if (demande && ok) put($('apply'), 'Valider'); $('quest').hidden = !(demande && ok); $('apply').disabled = !w8 && busy || ok && !demande && (!ch || !!box.wait);
+  { fresh('nomP', inconnu) && ($('cells').querySelector('[data-k=max] u').textContent = inconnu ? 'Au-dessus du radar' : 'Ralentit si plafond sous'); const T = ok && calm, b = $('apply'); if (T !== b.classList.contains('calm') || !b.firstChild) { b.textContent = ''; if (T) b.innerHTML = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8.5L7.500 14L18 2" pathLength="1" fill="none" stroke="#0d8a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Enregistré dans le radar'; } } if (!(ok && calm)) put($('apply'), ok ? busy && !box.linking ? 'Envoi…' : 'Appliquer' : w8 ? 'Annuler' : busy ? 'Connexion…' : 'Se connecter'); if (demande && ok) put($('apply'), busy ? 'Envoi…' : 'Valider'); $('quest').hidden = !(demande && ok); $('apply').disabled = !w8 && busy || ok && !demande && (!ch || !!box.wait);
   $('undo').hidden = busy || !ok || !demande && !(touche || Math.abs(mast - start.mast) > .05 || Math.abs(edit.dist + mast - start.dist - start.mast) > .05 || edit.zone !== start.zone || edit.sens !== start.sens);
   // rien à envoyer : pas de bouton ; après un envoi réussi, la confirmation reste 2 s puis s'efface, sans que rien ne bouge
   $('apply').classList.toggle('calm', calm); $('apply').classList.toggle('vu', calm && performance.now() < saved); $('bas').classList.toggle('jauge', calm && performance.now() >= saved);
   put($('boxName'), box.dev && (box.dev.label || box.dev.name) || 'Boîtier CAN'); $('ren').disabled = !ok || busy || !!box.wait; status(); kick();
 }
 $('cells').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; act = c.dataset.k; if (!spin) keep = null; draw(); });
-$('undo').addEventListener('click', () => { if (demande) { cale(); demande = false; draw(); return; } touche = false; mast = start.mast; store.set('pose', mast); edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; draw(); });
+$('undo').addEventListener('click', () => { if (demande) { cale(); demande = false; draw(); return; } touche = false; mast = start.mast; edit = { dist: start.dist, zone: start.zone, sens: start.sens, baud: start.baud }; draw(); });
 
 // ---------- appliquer ----------
 const open = id => { openT = performance.now(); $(id).classList.add('on'); }, shut = () => document.querySelectorAll('.veil').forEach(v => v.classList.remove('on'));
@@ -546,20 +548,21 @@ async function send(b) {
 }
 const can = (id, d) => send([0x24, 1, 8, ...be(id), ...d]);
 // hauteur du radar rangée dans le radar lui-même : dans son filtre de distance, de 0 à 25 m + la hauteur. Il laisse donc passer tous les plafonds réglables (25 m au plus). Filtre coupé, le radar oublie ses valeurs (essai du 28/12/2026).
-// Ainsi, n'importe quel téléphone ou PC connaît la hauteur dès la connexion. Filtre déjà utilisé par quelqu'un d'autre, ou radar qui ne répond pas : on n'y touche pas, la hauteur reste gardée ici
+// Ainsi, n'importe quel téléphone ou PC connaît la hauteur dès la connexion. Jamais de copie dans le téléphone : filtre déjà utilisé par autre chose (on n'y touche pas) ou radar qui ne répond pas, la hauteur est inconnue
 const MEM = { h: null, libre: false };                                   // h : hauteur lue dans le radar ; libre : la place est vide ou déjà à nous
 async function lireH(ms = 500) {
   if (!MEMO) return false;
-  for (let k = 0; k < 2; k++) {
+  for (let k = 0; k < 3; k++) {
     const w = new Promise(f => { waitH = f; }); can(0x500, [0x21, 0, 0, 0, 0, 0, 0, 0]); const d = await Promise.race([w, sleep(ms)]);
     if (d) { const mi = d[2] << 8 | d[3], h = ((d[4] << 8 | d[5]) - 2500) / 100, m = d[1] === 1 && !mi && h >= POSE.min && h <= POSE.max; MEM.h = m ? r1(h) : null; MEM.libre = m || !(d[1] | mi | d[4] | d[5]); return true; }
   }
   waitH = null; MEM.h = null; MEM.libre = false; return false;
 }
-async function rangerH(h) {                                              // seulement après « Valider » ou « Appliquer » ; relue pour être sûr
-  if (!MEMO || !MEM.libre || !box.tx || MEM.h === h) return; const c = 2500 + Math.round(h * 100), n = box.gen;
+async function rangerH(h) {                                              // seulement après « Valider » ou « Appliquer » ; vrai seulement si le radar la rend
+  if (!MEMO || !box.tx) return false; const c = 2500 + Math.round(h * 100), n = box.gen;
+  if (!MEM.libre) await lireH(); if (n !== box.gen || !MEM.libre) return false; if (MEM.h === h) return true;
   can(0x500, [0xA1, 1, 0, 0, c >> 8, c & 255, 0, 0]); await sleep(1200);      // le radar ne confirme pas et se tait plus d'une seconde : on relit ensuite
-  if (n === box.gen) await lireH(1500);
+  if (n !== box.gen) return false; await lireH(800); return n === box.gen && MEM.h === h;
 }
 async function ask(d) {                                                  // lecture DD ou écriture CC : le radar répond en 0x404
   for (let k = 0; k < 2; k++) { const w = new Promise(f => { waitP = f; }); can(0x403, k ? [0xDD, 0, 0, 0, 0, 0, 0, 0] : d); const p = await Promise.race([w, sleep(1500)]); if (p) return p; }
@@ -607,8 +610,8 @@ async function link(dev, again) {
     await gatt(dev, again); status();
     const p = await (box.kb ? back(dev) : find(dev));
     if (box.user) return false;
-    if (await lireH()) { if (MEM.h != null) { store.set('mast', MEM.h); store.set('pose', MEM.h); store.set('dist', p.dist); } else if (MEM.libre) store.set('dist', null); } if (box.user) return false;      // hauteur écrite dans le radar : c'est elle qui compte ; place vide : chariot jamais réglé, même si sa distance nous est connue
-    linkTxt = ''; const tt = ok && touche, pend = ok && changed().length ? { edit: { ...edit }, mast } : null; load(p, true); touche = tt && !inconnu; wake();
+    await lireH(); if (box.user) return false;                            // la hauteur vient du radar, ou elle est inconnue
+    linkTxt = ''; const tt = ok && touche, pend = ok && changed().length ? { edit: { ...edit }, mast } : null; load(p, true, MEM.h); touche = tt && !inconnu; wake();
     if (pend && !inconnu) { edit = { ...pend.edit, baud: p.baud }; mast = pend.mast; draw(); }         // liaison revenue : le réglage en cours est gardé
     return true;
   } catch (e) {
@@ -731,7 +734,7 @@ async function why(e, ms, all) {
 async function forget() {
   try { localStorage.removeItem('rl.box'); localStorage.removeItem('rl.kin'); localStorage.removeItem('rl.rate'); localStorage.removeItem('rl.kb'); for (const d of await navigator.bluetooth.getDevices()) if (d !== box.dev && d.forget) await d.forget(); } catch { }
 }
-function drop() { hang(); box.dev = null; forget(); box.wait = null; if (lock) { lock.release().catch(() => {}); lock = null; } ok = inconnu = demande = false; fail(''); st.t = -1e9; hist.length = 0; strip(true); mast = pose('pose', pose('mast', POSE.def)); draw(); }
+function drop() { hang(); box.dev = null; forget(); box.wait = null; if (lock) { lock.release().catch(() => {}); lock = null; } ok = inconnu = demande = false; fail(''); st.t = -1e9; hist.length = 0; strip(true); mast = POSE.def; MEM.h = null; MEM.libre = false; draw(); }
 
 // nom écrit dans le boîtier lui-même : 14 01 longueur nom, 1 à 14 caractères simples ; réponse 14 01 81 = accepté
 const plain = t => t.normalize('NFD').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/[’‘]/g, "'").replace(/[^\x20-\x7e]/g, '').slice(0, 14);
@@ -752,13 +755,16 @@ function msg(t, p, all) { shut(); $('mAll').hidden = !all; $('mT').textContent =
 async function write() {
   if (!ok || busy || !box.tx) return; busy = true; draw(); const want = { ...edit };
   const p = await ask([0xCC, 0, want.zone, Math.round(want.dist * 10), want.sens, 0, radar.p.baud, 0]);
-  busy = false;
+  const same = !!p && p.zone === want.zone && Math.abs(p.dist - want.dist) < .05 && p.sens === want.sens, h = mast, n = box.gen; let haut = true;
+  if (same && Math.abs(h - start.mast) > .05) haut = await rangerH(h);   // hauteur changée : rien n'est dit enregistré avant de l'avoir relue
+  if (!box.linking) busy = false; if (!ok || n !== box.gen) { draw(); return; }
   if (!p) { say('Pas de réponse du radar', 'Le réglage n\'est peut-être pas passé. Réessaie.'); return; }
-  const same = p.zone === want.zone && Math.abs(p.dist - want.dist) < .05 && p.sens === want.sens; radar.p = p;
-  if (same) done(); else { start = { ...p, dist: entier(p, start.mast), mast: start.mast }; edit = { ...want }; say('Réglage refusé', 'Le radar a gardé un autre réglage. Réessaie.'); }
+  radar.p = p;
+  if (!same) { start = { ...p, dist: entier(p, start.mast), mast: start.mast }; edit = { ...want }; say('Réglage refusé', 'Le radar a gardé un autre réglage. Réessaie.'); }
+  else if (haut) done(); else { load(p, true, MEM.h ?? h); perdue(); }     // on montre ce que le radar contient vraiment
 }
 let saved = 0;
-function done() { radar.eq = edit.dist; store.set('dist', radar.p.dist); touche = false; act = 'max'; saved = performance.now() + 2000; setTimeout(draw, 2010); start = { ...edit, mast }; store.set('mast', mast); store.set('pose', mast); draw(); rangerH(mast); }
+function done() { radar.eq = edit.dist; touche = false; act = 'max'; saved = performance.now() + 2000; setTimeout(draw, 2010); start = { ...edit, mast }; draw(); }
 function say(t, p) { draw(); msg(t, p); }                               // problème : une fenêtre courte, impossible à manquer
 function status() {
   const on = ok && box.dev && box.dev.gatt.connected && !box.wait, mute = on && performance.now() - st.t > 1500;
@@ -774,7 +780,7 @@ async function wake() { try { if (ok && !document.hidden && navigator.wakeLock) 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // l'app s'ouvre depuis le téléphone ; une nouvelle version se télécharge en arrière-plan et s'affiche dès que l'app est au repos
-const VER = '4c7831c0e4';
+const VER = '981defa38f';
 { const sw = navigator.serviceWorker; if (sw && !window.RLN) {      // dans l'app Android, c'est l'app qui s'en charge
   let had = !!sw.controller, fresh = false;
   const chk = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}), go = () => { if (fresh && !ok && !busy && !document.querySelector('.veil.on')) location.reload(); };
