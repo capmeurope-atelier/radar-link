@@ -34,7 +34,7 @@ Le radar commande la réduction de vitesse : après chaque réglage, vérifier l
 - Trame CAN : `24 01 info id(4) données(8)`. Filtres : 0x400-0x4FF et 0x711.
 - Radar : état 0x4EA ou 0x711 (octet 4, bits 0-1 : 1 intérieur, 2 extérieur) ; 0x403 `DD` lecture, `CC 00 zone distance×10 sensibilité 00 débit 00` écriture ; réponse 0x404.
 - Hauteur du radar rangée dans le filtre de distance du radar : lecture 0x500 `21`, réponse 0x501 `A1 01 0000 maxi(2)` ; écriture 0x500 `A1 01 00 00 maxi(2) 00 00`, maxi = 2500 + hauteur en centimètres. Le filtre va donc de 0 à 25 m au moins : il laisse passer tous les plafonds réglables. Le radar ne confirme pas l'écriture et se tait plus d'une seconde : l'app relit. Filtre déjà utilisé par autre chose : l'app n'y touche pas. Remise d'origine : `A1 00 00 00 00 00 00 00`.
-- Essais sur le vrai radar (version 1.0.2.0) : 28/12/2026, valeur écrite et relue, réglages inchangés, remise d'origine confirmée ; filtre coupé, le radar oublie les valeurs. 23/12/2026, filtre de 26 à 27 m : gardé après coupure, toit à 9 m toujours détecté. RESTE À VÉRIFIER avec 0 à 27 m : détection sous un plafond bas, à l'arrêt et en roulant.
+- Essais sur le vrai radar (version 1.0.2.0) : 28/12/2026, valeur écrite et relue, réglages inchangés, remise d'origine confirmée ; filtre coupé, le radar oublie les valeurs. 23/12/2026, filtre de 26 à 27 m : gardé après coupure, toit à 9 m toujours détecté. 28/12/2026, sur le chariot, filtre de 0 à 27 m au moins : hauteur et limite gardées, lues pareil par le PC et l'app ; limite 5 m, plafond à 4,5 m : détecté, le chariot ralentit.
 
 ## App Android
 - Installation : page `installer/` (QR code). Android 8 et plus. Autorisation « Appareils à proximité » (« Position » et localisation activée avant Android 12).
